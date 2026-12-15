@@ -20,12 +20,22 @@ figcaption{display:grid;gap:1px;padding-top:10px}
 .n{font:600 17px/1.2 var(--mono);color:var(--acc)}
 .t{font:400 19px/1.2 Georgia,serif;letter-spacing:-.01em}
 .d{font:400 13px/1.45 system-ui,sans-serif;color:var(--grey)}
+/* Like and dislike. The buttons are added by the script at the end of the page; the counts are shared by every visitor. */
+.vote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.vote button{display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 12px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:600 13px/1 var(--mono);cursor:pointer}
+.vote button b{min-width:1.3em;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.vote button:hover:not(:disabled){box-shadow:3px 3px 0 var(--acc)}
+.vote button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vote button:disabled{cursor:default;color:var(--grey);border-color:var(--line)}
+.vote button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.vote .msg{font:400 12px/1.3 system-ui,sans-serif;color:var(--grey)}
 @media(max-width:1150px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <body>
 <h1>The ten kept versions, top of each page</h1>
 <p class="sub">Named by theme: field, broadsheet, quiet, drawing, figure, scroll. Stills of the first 1,200 pixels, so nothing moves here. Click a picture to open that version in the viewer.</p>
+<p class="sub" id="votehelp" hidden>Like or dislike each one. You get one vote per version from this browser, and it cannot be changed. The counts include everyone who has this link.</p>
 <div class="grid">
   <figure>
     <a href="website_versions.html#field_a"><img src="compare/hero_16.jpg" width="1200" height="1000" alt="field_a: Headline at the left, film at the right"></a>
@@ -68,5 +78,144 @@ figcaption{display:grid;gap:1px;padding-top:10px}
     <figcaption><span class="n">scroll_a</span><span class="t">Scroll story, dark film opening</span><span class="d">Was #3. Full-screen film opening, then count to five, word flash and turnaround.</span></figcaption>
   </figure>
 </div>
+<script>
+/* Like and dislike for each version.
+   The counts are kept by Abacus, a free public counter service, so every visitor sees the same numbers.
+   Each browser remembers its own votes and gets one per version. A vote cannot be taken back,
+   because the service only lets a visitor add to a count. */
+(function () {
+  'use strict';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'rv1cbfe5bbcf';
+  var STORE = 'axibo_review_votes_v1';
+  var KINDS = ['like', 'dislike'];
+  var LABEL = { like: 'Like', dislike: 'Dislike' };
+  var NOLOAD = 'Counts are not loading right now.';
+  var memory = {};
+
+  function myVotes() {
+    try { return JSON.parse(window.localStorage.getItem(STORE) || '{}') || {}; } catch (e) { return memory; }
+  }
+  function remember(id, kind) {
+    var v = myVotes(); v[id] = kind; memory = v;
+    try { window.localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {}
+  }
+
+  /* The service allows 30 requests in 10 seconds from one address. Run four at a time and wait when it says slow down. */
+  var queue = [], active = 0, waitUntil = 0, timer = null;
+  function ask(path) {
+    return new Promise(function (resolve, reject) {
+      queue.push({ path: path, tries: 0, resolve: resolve, reject: reject });
+      pump();
+    });
+  }
+  function pump() {
+    var wait = waitUntil - Date.now();
+    if (wait > 0) {
+      if (!timer) timer = setTimeout(function () { timer = null; pump(); }, wait + 50);
+      return;
+    }
+    while (active < 4 && queue.length) run(queue.shift());
+  }
+  function run(job) {
+    active++;
+    fetch(API + job.path, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) {
+        if (r.status === 429) {
+          if (job.tries < 3) { job.tries++; waitUntil = Date.now() + 10500; queue.unshift(job); return null; }
+          throw new Error('busy');
+        }
+        if (r.status === 404) return { value: 0 };
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      })
+      .then(function (d) { if (d) job.resolve(d); })
+      .catch(function (e) { job.reject(e); })
+      .then(function () { active--; pump(); });
+  }
+
+  var items = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.grid figure'), function (fig) {
+    var name = fig.querySelector('.n'), cap = fig.querySelector('figcaption');
+    if (!name || !cap) return;
+    var id = name.textContent.trim();
+    var box = document.createElement('div');
+    box.className = 'vote';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Your vote on ' + id);
+    var item = { id: id, counts: { like: null, dislike: null }, busy: false, seq: 0, buttons: {}, numbers: {} };
+    KINDS.forEach(function (kind) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.appendChild(document.createTextNode(LABEL[kind]));
+      var n = document.createElement('b');
+      n.textContent = '–';
+      b.appendChild(n);
+      b.addEventListener('click', function () { vote(item, kind); });
+      item.buttons[kind] = b; item.numbers[kind] = n;
+      box.appendChild(b);
+    });
+    item.msg = document.createElement('span');
+    item.msg.className = 'msg';
+    item.msg.setAttribute('aria-live', 'polite');
+    box.appendChild(item.msg);
+    cap.appendChild(box);
+    items.push(item);
+    draw(item);
+  });
+  var help = document.getElementById('votehelp');
+  if (help && items.length) help.hidden = false;
+
+  function draw(item) {
+    var mine = myVotes()[item.id];
+    KINDS.forEach(function (kind) {
+      var c = item.counts[kind];
+      item.numbers[kind].textContent = c === null ? '–' : String(c);
+      item.buttons[kind].setAttribute('aria-pressed', mine === kind ? 'true' : 'false');
+      item.buttons[kind].disabled = !!mine || item.busy;
+      item.buttons[kind].setAttribute('aria-label', LABEL[kind] + ' ' + item.id + (c === null ? '' : ', ' + c + ' so far'));
+    });
+    if (mine && !item.msg.textContent) item.msg.textContent = 'Your vote is in.';
+  }
+
+  function vote(item, kind) {
+    if (item.busy || myVotes()[item.id]) return;
+    item.busy = true;
+    item.seq++;
+    item.msg.textContent = 'Saving…';
+    draw(item);
+    ask('/hit/' + NS + '/' + item.id + '_' + kind).then(function (d) {
+      item.counts[kind] = Number(d.value) || 0;
+      remember(item.id, kind);
+      item.busy = false;
+      item.msg.textContent = 'Your vote is in.';
+      draw(item);
+    }, function () {
+      item.busy = false;
+      item.msg.textContent = 'Could not save your vote. Please try again.';
+      draw(item);
+    });
+  }
+
+  function refresh() {
+    items.forEach(function (item) {
+      KINDS.forEach(function (kind) {
+        var seq = item.seq;
+        ask('/get/' + NS + '/' + item.id + '_' + kind).then(function (d) {
+          if (item.seq !== seq) return; /* a vote was cast since this was asked, so the answer may be out of date */
+          item.counts[kind] = Number(d.value) || 0;
+          if (item.msg.textContent === NOLOAD) item.msg.textContent = '';
+          draw(item);
+        }, function () {
+          if (item.counts[kind] === null && !item.msg.textContent) item.msg.textContent = NOLOAD;
+        });
+      });
+    });
+  }
+  refresh();
+  /* Keep the numbers current while the page is open and in view. */
+  setInterval(function () { if (document.visibilityState === 'visible' && !queue.length) refresh(); }, 60000);
+})();
+</script>
 </body>
 </html>
