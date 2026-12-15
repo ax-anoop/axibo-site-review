@@ -29,6 +29,15 @@
     one('.subtitle').textContent='One platform, eighteen months in the making.';
     one('#film-heading').textContent='The AXIBO film';
   }
+  if (layout === 'single') {
+    one('#headline').firstChild.nodeValue = 'Five humanoids in 18 months';
+    one('.opening').textContent = 'Different jobs call for different robots. In Waterloo, Canada, we machine parts, design electronics and write software for one shared platform. Our goal is a dark factory where robots build robots.';
+    one('.first').textContent = 'Junior orders and shipping planned for January 2027';
+    // Keep tab order in step with the lineup and its two actions.
+    const lineup = one('#lineup');
+    lineup.prepend(one('#headline'));
+    lineup.append(one('.titles'));
+  }
   const robots = all('.model'), studio = one('#studio'), timeline = one('.timeline');
   const hint = timeline.textContent;
   let index = 2;

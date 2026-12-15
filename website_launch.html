@@ -16,11 +16,11 @@
   <link rel="stylesheet" href="field/field_e_nav.css">
   <script src="field/field_e_nav.js" defer></script>
   <link rel="stylesheet" href="field/collection.css">
-  <link rel="stylesheet" href="field/launch.css">
-  <script defer src="field/launch.js"></script>
+  <link rel="stylesheet" href="field/launch.css?v=2">
+  <script defer src="field/launch.js?v=2"></script>
   <script>
     const layout = new URLSearchParams(location.search).get('view');
-    document.documentElement.className = ['gallery','press','split','cinema'].includes(layout) ? layout : 'original';
+    document.documentElement.className = ['gallery','press','split','cinema','single'].includes(layout) ? layout : 'original';
   </script>
 </head>
 <body id="top">

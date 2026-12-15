@@ -57,6 +57,7 @@ iframe{flex:1 1 auto;min-height:0;width:100%;border:0;background:#141414}
     { id: 'launch_press', file: 'website_launch.html?view=press', name: 'Launch 3 · Press', note: 'One-page launch · Press' },
     { id: 'launch_split', file: 'website_launch.html?view=split', name: 'Launch 4 · Split', note: 'One-page launch · Split' },
     { id: 'launch_cinema', file: 'website_launch.html?view=cinema', name: 'Launch 5 · Cinema', note: 'One-page launch · Cinema' },
+    { id: 'launch_single', file: 'website_launch.html?view=single', name: 'Launch 6 · One screen', note: 'The lineup, film and Junior on one screen.' },
     { id: 'broadsheet_a',  was: 'calmer',        file: 'website_v8.html',                   name: 'broadsheet_a · Calmer, only the film moves',  note: 'Was #14. Dec 14. The broadsheet with its layout kept. Only the film moves; each fact is printed once.' },
     { id: 'broadsheet_b',  was: 'broadsheet',    file: 'website_v5.html',                   name: 'broadsheet_b · Original, with motion',        note: 'Was #6. Dec 14. A paper in pages: count spread, stop press, listings, coupon.' },
     { id: 'quiet_a',       was: 'quiet',         file: 'website_v7a.html',                  name: 'quiet_a · Quiet front page',                  note: 'Was #8. Dec 14. The newspaper kept and quietened: nameplate, one lead story, column rules.' },
@@ -84,7 +85,7 @@ iframe{flex:1 1 auto;min-height:0;width:100%;border:0;background:#141414}
     const v = VERSIONS[(i + VERSIONS.length) % VERSIONS.length];
     sel.value = v.id; note.textContent = v.note; solo.href = v.file;
     const family = document.getElementById('family');
-    const launch = v.id.startsWith('launch_'); const studies = launch || v.id.startsWith('collection_'); family.textContent = studies ? 'Compare 5' : 'Compare E';
+    const launch = v.id.startsWith('launch_'); const studies = launch || v.id.startsWith('collection_'); family.textContent = launch ? 'Compare 6' : studies ? 'Compare 5' : 'Compare E';
     family.hidden = !studies && !['field_e_press','field_e','field_e_drawing','field_e_mono'].includes(v.id);
     family.href = launch ? 'website_launch_compare.html' : studies ? 'website_collection_compare.html' : 'website_field_e_compare.html' + (v.id === 'field_e_mono' ? '?mono' : '');
     if (frame.getAttribute('src') !== v.file) frame.setAttribute('src', v.file);
