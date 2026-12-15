@@ -2,7 +2,6 @@
 .careers {
   --paper:white;
   --ink:#141513;
-  --acc:#c63b1b;
   --grey:#62635f;
   --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
   color:var(--ink);background:var(--paper);font:400 16px/1.55 var(--mono);letter-spacing:-.025em;

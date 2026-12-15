@@ -1,10 +1,10 @@
 /* This control belongs to the design review only. */
 .masthead .site-links #vote-open {
   padding:0 1em; margin-left:1.2em; min-height:34px;
-  color:white; background:#b63d1d; border-radius:3px;
+  color:white; background:var(--acc); border-radius:3px;
 }
 #vote-open::before {display:none}
-.masthead .site-links #vote-open:hover {background:#912c12;text-decoration:none}
+.masthead .site-links #vote-open:hover {background:var(--acc-hover);text-decoration:none}
 @media(max-width:920px){
   .masthead .site-links #vote-open {padding:0 .75em;margin-left:.8em;min-height:32px}
   .site-links > *+*::before {margin-inline:.55em}
@@ -28,8 +28,8 @@
   flex:1;display:flex;align-items:center;justify-content:center;gap:.8em;
   height:48px; border:1px solid #a3a39f; border-radius:3px;
 }
-#review .votes button:enabled:hover {border-color:#b63d1d;color:#b63d1d}
+#review .votes button:enabled:hover {border-color:var(--acc);color:var(--acc)}
 #review .votes button:disabled {color:#72726e;cursor:default}
-#review .votes button[aria-pressed=true] {color:white;background:#b63d1d;border-color:#b63d1d}
+#review .votes button[aria-pressed=true] {color:white;background:var(--acc);border-color:var(--acc)}
 #review output {display:block;min-height:2.6em;padding-top:.6em;font-size:12px}
-#review a {display:inline-block;color:#ad3719;text-decoration:underline;text-underline-offset:4px}
+#review a {display:inline-block;color:var(--acc);text-decoration:underline;text-underline-offset:4px}

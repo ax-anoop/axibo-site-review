@@ -1,0 +1,8 @@
+/* AXIBO wordmark proof, 1 December 2026. Shared by the six designs, ballot and Careers. */
+:root {
+  --acc: #D52B1E;
+  --hot: var(--acc);
+  --acc-hover: color-mix(in srgb, var(--acc) 84%, black);
+}
+::selection {color:white;background:var(--acc)}
+.enquiry .write span {color:var(--acc)}

@@ -2,7 +2,7 @@
 @font-face{font-family:"DM Mono";src:url(dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root {
   --mono:"DM Mono",ui-monospace,monospace;
-  --ink:#151515; --paper:white; --grey:#666; --acc:#c44725;
+  --ink:#151515; --paper:white; --grey:#666;
   --edge:clamp(18px,3.1vw,84px);
   --space:clamp(14px,3vh,45px);
   --copy:clamp(14px,min(1.22vw,1.85vh),23px);
@@ -34,7 +34,7 @@ h1 span,h1 em {color:var(--acc)}
 .actions {justify-content:center;margin:0;gap:clamp(10px,1.05vw,24px)}
 main button:is(.solid,.watch) {display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:clamp(44px,5.85vh,76px);gap:.92em;font:400 var(--btn)/1.15 var(--mono);padding:0 1.35em;letter-spacing:-.024em}
 .solid {background:var(--acc);color:white}
-.solid:hover {background:#962e12}
+.solid:hover {background:var(--acc-hover)}
 .watch {border:1px solid currentColor}
 .watch .ic {color:var(--acc)}
 .watch small {font:inherit;color:var(--grey)}

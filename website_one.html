@@ -10,7 +10,8 @@
   <link rel="preload" as="font" href="field/dm-mono-400.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field/edition.css">
   <link rel="stylesheet" href="field/field_e_nav.css">
-  <link rel="stylesheet" href="field/one.css">
+  <link rel="stylesheet" href="field/one.css?v=3">
+  <link rel="stylesheet" href="field/flag-red.css?v=3">
   <script>
     const layout = 'one';
     const requestedView = new URLSearchParams(location.search).get('view');
@@ -18,7 +19,7 @@
       ['gallery','waterloo','drawing','cinema','junior'].includes(requestedView) ? requestedView : 'reference';
   </script>
   <script src="field/field_e_nav.js" defer></script>
-  <link rel="stylesheet" href="field/one-review.css?v=2">
+  <link rel="stylesheet" href="field/one-review.css?v=3">
   <script src="field/one.js" defer></script>
   <script src="field/one-votes.js?v=2" defer></script>
   <script src="field/launch.js?v=2" defer></script>
@@ -51,9 +52,9 @@
   <a class="nameplate" href="#top" aria-label="AXIBO home"><svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg></a>
   <nav class="site-links" aria-label="Main">
     <button type="button" data-enquiry="reserve" aria-haspopup="dialog">Reserve</button>
-    <a href="website_field_e_careers.html">Careers</a>
+    <a href="website_field_e_careers.html?v=3">Careers</a>
     <button type="button" data-enquiry="contact" aria-haspopup="dialog">Contact</button>
-    <a id="vote-open" href="website_one_compare.html?v=2" aria-haspopup="dialog">Vote</a>
+    <a id="vote-open" href="website_one_compare.html?v=3" aria-haspopup="dialog">Vote</a>
   </nav>
 </header>
 <main id="main" aria-labelledby="headline">
@@ -126,7 +127,7 @@
       <button type="button" disabled><span>Dislike</span><strong>–</strong></button>
     </div>
   <output role="status"></output>
-  <a href="website_one_compare.html?v=2">Compare all six designs →</a>
+  <a href="website_one_compare.html?v=3">Compare all six designs →</a>
 </dialog>
 </body>
 </html>
