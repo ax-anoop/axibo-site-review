@@ -1,0 +1,113 @@
+/* Field E uses the Field D grid, artwork and controls. The only full-width
+   ornament is the newspaper masthead. */
+:root {
+  --paper:#f8f6ee;
+  --ink:#1e1d19;
+  --acc:#c53a20;
+  --line:#c9c7bc;
+}
+.masthead {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  height:auto;
+  padding-block:clamp(23px,2.4vw,42px);
+  border-bottom:4px double;
+}
+.dateline {
+  display:flex;
+  align-items:center;
+  gap:clamp(10px,1vw,17px);
+  font:400 clamp(18px,1.55vw,25px)/1.1 var(--serif);
+  letter-spacing:-.02em;
+}
+.dateline svg {width:1.16em;height:1.16em;color:var(--acc)}
+.dateline time {
+  display:block;
+  margin-top:5px;
+  font-size:clamp(9px,.69vw,11px);
+  letter-spacing:.1em;
+  color:var(--grey);
+}
+.nameplate .wordmark {width:clamp(235px,25.5vw,415px);height:auto}
+#index-toggle {
+  justify-self:end;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:44px;
+  font-size:15px;
+  font-weight:500;
+}
+#index-toggle span {display:grid;gap:6px}
+#index-toggle span:before,#index-toggle span:after {
+  content:"";
+  width:24px;
+  height:1.5px;
+  background:currentColor;
+}
+#index-toggle[aria-expanded="true"] span:before {transform:translateY(3.75px) rotate(45deg)}
+#index-toggle[aria-expanded="true"] span:after {transform:translateY(-3.75px) rotate(-45deg)}
+#sections {
+  display:none;
+  grid-column:1/-1;
+  gap:0 20px;
+  margin:clamp(16px,2vw,35px) 0 -12px;
+  padding-top:9px;
+  border-top:1px solid var(--line);
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+#index-toggle[aria-expanded="true"] ~ #sections {display:flex}
+#sections :is(a,button) {display:flex;gap:9px;align-items:center;min-height:44px}
+#sections .ic,.watch .ic {color:var(--acc)}
+#sections button:hover,#index-toggle:hover {color:var(--acc)}
+.lead {padding-block:clamp(61px,6.8vw,113px)}
+#headline {
+  white-space:normal;
+  font-size:min(4.54vw,76px);
+  letter-spacing:-.037em;
+  line-height:1.02;
+}
+#headline em {color:inherit;letter-spacing:inherit}
+.intro p {
+  font:400 clamp(20px,1.67vw,28px)/1.35 var(--serif);
+  color:#4a4942;
+  letter-spacing:-.012em;
+  max-width:19.2em;
+  text-wrap:balance;
+}
+.actions {margin-top:clamp(25px,2.25vw,39px)}
+.eyebrow.micro {font-size:clamp(10px,.74vw,12px);color:var(--grey);letter-spacing:.12em}
+.platform.inset {padding-block:clamp(36px,3.5vw,58px);border-top:1px solid;border-bottom:0}
+.chapters h3 {font-size:clamp(28px,2.65vw,45px);letter-spacing:-.035em}
+.chapters p {line-height:1.52}
+.future {display:grid;grid-template-columns:42% 50%;justify-content:space-between}
+.future h2 {grid-row:span 2;line-height:1.04;text-wrap:pretty}
+.future p {margin-top:0}
+.future p+p {margin-top:1em}
+@media (min-width:761px) and (max-width:1050px) {
+  #headline {font-size:4.76vw}
+  .intro p {font-size:clamp(18px,1.84vw,20px)}
+  .lead {padding-block:54px}
+  #sections {gap:0 11px;font-size:13px}
+}
+@media (max-width:760px) {
+  .masthead {padding:0;grid-template-columns:1fr auto;border-width:1px}
+  .nameplate {grid-area:1/1/2/-1;display:grid;place-items:center;padding:24px 0 19px;border-bottom:3px double}
+  .nameplate .wordmark {width:min(54vw,250px)}
+  .dateline {gap:7px;font-size:16px}
+  .dateline svg {width:16px;height:16px}
+  .dateline time {display:none}
+  #index-toggle {font-size:13px;gap:9px}
+  #index-toggle span:before,#index-toggle span:after {width:19px}
+  #index-toggle[aria-expanded="true"] ~ #sections {display:grid;grid-template-columns:1fr 1fr;gap:0 16px;font-size:14px;margin:0;padding-block:7px}
+  #sections button {grid-column:1/-1}
+  .lead {padding-block:34px 36px}
+  #headline {font-size:min(11.16vw,71px);line-height:1.02;text-align:center}
+  .plate {margin-block:24px 21px}
+  .intro p {max-width:26em;font-size:clamp(19px,4.9vw,22px)}
+  .actions {margin-top:19px}
+  .chapters h3 {font-size:32px}
+  .future {display:block}
+  .future h2 {margin-bottom:21px}
+}
