@@ -4,43 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>AXIBO · One-screen editions</title>
+<title>AXIBO · One-screen editions · Vote</title>
 <style>
 @font-face{font-family:DM;src:url(field/dm-mono-400.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box}
-:root{--gutter:clamp(14px,2.7vw,60px);--row:clamp(14px,2.5vh,40px)}
+:root{--bar:40px;--gutter:clamp(14px,2.7vw,60px);--row:clamp(10px,1.8vh,32px)}
 body{margin:auto;width:min(100%,2400px);padding:0 var(--gutter) var(--row);height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);font:400 clamp(13px,1vw,20px)/1.25 DM,monospace;letter-spacing:-.03em;color:#121312;background:#f4f4f1}
-header,h1,span{display:flex;align-items:center;justify-content:space-between}
+header,h1,a span{display:flex;align-items:center;justify-content:space-between}
 header{height:clamp(60px,10vh,110px)}
 h1{gap:1em;margin:0;font:inherit;font-size:clamp(16px,1.34vw,26px)}
 h1 svg{width:5.8em}
 h1 i{color:#aaa;font-style:normal}
-p{color:#5a5a59;margin:0;font-size:.9em}
+p{color:#52534f;margin:0;font-size:.9em;text-align:right}
+p small{display:block;margin-top:.4em;color:#6b6b67;font:inherit;font-size:.92em}
 main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--row) calc(.72 * var(--gutter))}
-a{display:grid;grid-template-rows:minmax(0,1fr) auto;text-decoration:none;color:inherit;gap:clamp(6px,1.2vh,18px);min-height:0}
+article{position:relative;min-width:0;min-height:0}
+a{height:100%;display:grid;grid-template-rows:minmax(0,1fr) var(--bar);text-decoration:none;color:inherit;gap:clamp(3px,.7vh,10px);min-height:0}
 picture{display:flex;justify-content:center;align-items:center;background:white;outline:1px solid #dddeda}
 img{width:100%;height:100%;object-fit:contain}
-span{gap:.85em}
+a span{gap:.6em;justify-self:start}
 b{font-weight:400;color:#8b8881}
-span:after{content:"↗";margin-left:auto;color:#bf4020}
+a span:after{content:"↗";color:#bf4020}
 a:is(:hover,:focus-visible) picture{outline-color:#bf4020}
 a:is(:hover,:focus-visible){color:#b33819}
 @media (max-aspect-ratio:11/10){
 main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
 header{height:clamp(50px,8vh,88px)}
 }
-@media(max-width:760px),(pointer:coarse){p{display:none}}
+/* Keep the review controls separate from the link to the full-size design. */
+.votes{display:flex;position:absolute;bottom:0;right:0;height:var(--bar);gap:5px;align-items:center}
+button{display:flex;align-items:center;justify-content:center;gap:.55em;min-width:52px;height:100%;margin:0;padding:0 .85em;border:1px solid #c9c9c3;border-radius:3px;color:#292925;background:transparent;cursor:pointer;font:inherit;font-size:.93em;touch-action:manipulation}
+button svg{height:1.2em;width:1.2em;flex-shrink:0;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;fill:none}
+button[data-vote=dislike] svg{transform:rotate(180deg)}
+button:focus-visible,a:focus-visible{outline:2px solid #b63d1d;outline-offset:2px}
+button:disabled{cursor:default;color:#72726e}
+button[aria-busy=true]{cursor:wait}
+button[aria-pressed=true]{background:#ba401f;color:white;border-color:#ba401f}
+@media (hover:hover){button:hover:enabled{border-color:#ba401f;color:#ba401f;background:#fff}}
+output{position:fixed;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);background:#22221f;color:white;padding:10px 16px;font-size:13px;text-align:center;max-width:94vw;width:max-content;pointer-events:none}
+output:empty{display:none}
+@media(max-width:1199px){button span{display:none}}
+@media(max-width:760px),(pointer:coarse){p small{display:none}}
+@media(max-width:760px){
+:root{--bar:38px}
+button{min-width:44px;padding:0 .55em;gap:.45em;font-size:12px}
+.votes{gap:3px}
+a span:after{display:none}
+}
+@media(max-width:665px){
+header{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;height:clamp(56px,8vh,76px)}
+h1{font-size:clamp(14px,4vw,17px);gap:.7em}
+p{font-size:11px}
+a b{display:none}
+}
 @media(max-width:600px){
-:root{--row:clamp(10px,2vh,18px)}
+:root{--row:clamp(7px,1.15vh,14px)}
 body{font-size:12px}
-span{gap:.45em}
+a span{gap:.45em}
+}
+@media(max-width:370px),(max-height:450px) and (max-width:620px){
+:root{--bar:35px;--gutter:10px}
+button{min-width:38px;padding:0 4px;gap:4px;font-size:11px}
+a span{font-size:11px}
+}
+@media(max-width:510px) and (min-aspect-ratio:11/10){
+main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
 }
 @media(max-height:450px){
-:root{--row:8px}
-header{height:40px}
+:root{--row:6px;--bar:32px}
+header{height:38px;flex-direction:row;align-items:center;justify-content:space-between}
+h1{font-size:14px;gap:.6em}
+p{font-size:10px}
+p small{display:none}
+a b{display:none}
 body{font-size:11px}
 }
+@media(max-height:450px) and (max-width:530px){
+header{flex-direction:column;align-items:flex-start;height:46px;justify-content:center}
+}
 </style>
+<script src="field/one-votes.js" defer></script>
 </head>
 <body>
 <header>
@@ -51,51 +94,72 @@ body{font-size:11px}
       <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
       <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
     </svg><i>/</i> One-screen editions</h1>
-<p>Open a design, then use ← → to switch</p>
+<p>Vote once per design. Votes are final.<small>Open a design, then use ← → to switch.</small></p>
 </header>
 <main>
-  <a href="website_one.html?view=reference">
-    <picture>
-      <source media="(max-aspect-ratio:2/3)" srcset="field/one-reference-mobile.jpg">
-      <img src="field/one-reference.jpg" alt="" width="1440" height="900">
-    </picture>
-    <span><b>01</b>Reference</span>
-  </a>
-  <a href="website_one.html?view=gallery">
-    <picture>
-      <source media="(max-aspect-ratio:2/3)" srcset="field/one-gallery-mobile.jpg">
-      <img src="field/one-gallery.jpg" alt="" width="1440" height="900">
-    </picture>
-    <span><b>02</b>Gallery</span>
-  </a>
-  <a href="website_one.html?view=waterloo">
-    <picture>
-      <source media="(max-aspect-ratio:2/3)" srcset="field/one-waterloo-mobile.jpg">
-      <img src="field/one-waterloo.jpg" alt="" width="1440" height="900">
-    </picture>
-    <span><b>03</b>Waterloo</span>
-  </a>
-  <a href="website_one.html?view=drawing">
-    <picture>
-      <source media="(max-aspect-ratio:2/3)" srcset="field/one-drawing-mobile.jpg">
-      <img src="field/one-drawing.jpg" alt="" width="1440" height="900">
-    </picture>
-    <span><b>04</b>Drawing</span>
-  </a>
-  <a href="website_one.html?view=cinema">
-    <picture>
-      <source media="(max-aspect-ratio:2/3)" srcset="field/one-cinema-mobile.jpg">
-      <img src="field/one-cinema.jpg" alt="" width="1440" height="900">
-    </picture>
-    <span><b>05</b>Cinema</span>
-  </a>
-  <a href="website_one.html?view=junior">
-    <picture>
-      <source media="(max-aspect-ratio:2/3)" srcset="field/one-junior-mobile.jpg">
-      <img src="field/one-junior.jpg" alt="" width="1440" height="900">
-    </picture>
-    <span><b>06</b>Junior</span>
-  </a>
+  <article>
+    <a href="website_one.html?view=reference">
+      <picture>
+        <source media="(max-aspect-ratio:2/3)" srcset="field/one-reference-mobile.jpg">
+        <img src="field/one-reference.jpg" alt="" width="1440" height="900">
+      </picture>
+      <span><b>01</b>Reference</span>
+    </a>
+  </article>
+  <article>
+    <a href="website_one.html?view=gallery">
+      <picture>
+        <source media="(max-aspect-ratio:2/3)" srcset="field/one-gallery-mobile.jpg">
+        <img src="field/one-gallery.jpg" alt="" width="1440" height="900">
+      </picture>
+      <span><b>02</b>Gallery</span>
+    </a>
+  </article>
+  <article>
+    <a href="website_one.html?view=waterloo">
+      <picture>
+        <source media="(max-aspect-ratio:2/3)" srcset="field/one-waterloo-mobile.jpg">
+        <img src="field/one-waterloo.jpg" alt="" width="1440" height="900">
+      </picture>
+      <span><b>03</b>Waterloo</span>
+    </a>
+  </article>
+  <article>
+    <a href="website_one.html?view=drawing">
+      <picture>
+        <source media="(max-aspect-ratio:2/3)" srcset="field/one-drawing-mobile.jpg">
+        <img src="field/one-drawing.jpg" alt="" width="1440" height="900">
+      </picture>
+      <span><b>04</b>Drawing</span>
+    </a>
+  </article>
+  <article>
+    <a href="website_one.html?view=cinema">
+      <picture>
+        <source media="(max-aspect-ratio:2/3)" srcset="field/one-cinema-mobile.jpg">
+        <img src="field/one-cinema.jpg" alt="" width="1440" height="900">
+      </picture>
+      <span><b>05</b>Cinema</span>
+    </a>
+  </article>
+  <article>
+    <a href="website_one.html?view=junior">
+      <picture>
+        <source media="(max-aspect-ratio:2/3)" srcset="field/one-junior-mobile.jpg">
+        <img src="field/one-junior.jpg" alt="" width="1440" height="900">
+      </picture>
+      <span><b>06</b>Junior</span>
+    </a>
+  </article>
 </main>
+<template id="ballot">
+  <div class="votes" role="group">
+    <button type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10H3v11h4zm0 0 4-5 1-3h1c2 0 2.6 1.6 2.1 3.6L14 9h5.6a2 2 0 0 1 2 2.4l-1.7 8a2 2 0 0 1-2 1.6H7"/></svg>
+      <span></span><strong>–</strong>
+    </button>
+  </div>
+</template>
+<output role="status"></output>
 </body>
 </html>
