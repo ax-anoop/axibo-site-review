@@ -41,8 +41,10 @@ h2 span{font:400 10px Martian,monospace;letter-spacing:.07em;color:var(--active)
 iframe{border:0;position:absolute;inset:0;transform-origin:0 0}
 .expand{display:block;position:absolute;inset:0}
 .expand:hover,.expand:focus-visible{box-shadow:inset 0 0 0 2px var(--active);outline:0}
-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 0 40px;margin:0 2.5vw;color:var(--muted);font-size:13px}
+footer{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 0 40px;margin:0 2.5vw;color:var(--muted);font-size:13px}
 footer a:hover{color:white}
+footer span{margin-right:auto}
+footer #other-set{color:var(--active);margin-right:1em}
 footer a{white-space:nowrap}
 body.phone .canvas{max-width:clamp(230px,calc((100dvh - var(--bar) - 140px) * .462),390px);aspect-ratio:390/844}
 body.phone main{max-width:1400px}
@@ -90,6 +92,7 @@ body.focus.phone .canvas{height:min(844px,calc(100dvh - var(--bar)))}
     <button data-show="press">Newspaper</button>
     <button data-show="original">Original</button>
     <button data-show="drawing">Drawing</button>
+    <button data-show="mono">Mono</button>
   </nav>
   <div class="tools">
     <label title="Try the same Field E layout with a different typeface"><input type="checkbox" id="type">Original in sans</label>
@@ -100,10 +103,6 @@ body.focus.phone .canvas{height:min(844px,calc(100dvh - var(--bar)))}
   </div>
 </header>
 <main>
-  <figure data-id="press">
-    <figcaption><h2><span>01</span><button data-show="press">Newspaper</button></h2><a href="website_field_e_press.html" target="_blank" rel="noopener">Open ↗</a></figcaption>
-    <div class="canvas"><iframe title="Newspaper" src="website_field_e_press.html" inert></iframe><button class="expand" data-show="press" aria-label="Explore Newspaper"></button></div>
-  </figure>
   <figure data-id="original">
     <figcaption><h2><span>02</span><button data-show="original">Original</button></h2><a href="website_field_e.html" target="_blank" rel="noopener">Open ↗</a></figcaption>
     <div class="canvas"><iframe title="Original" src="website_field_e.html" inert></iframe><button class="expand" data-show="original" aria-label="Explore Original"></button></div>
@@ -113,9 +112,35 @@ body.focus.phone .canvas{height:min(844px,calc(100dvh - var(--bar)))}
     <div class="canvas"><iframe title="Drawing" src="website_field_e_drawing.html" inert></iframe><button class="expand" data-show="drawing" aria-label="Explore Drawing"></button></div>
   </figure>
 </main>
-<footer><span>Choose a preview to explore it. Press 1, 2 or 3 to switch, and Esc to compare.</span><a href="website_versions.html#field_e">All designs ↗</a></footer>
+<template id="press-card">
+  <figure data-id="press">
+    <figcaption><h2><span>01</span><button data-show="press">Newspaper</button></h2><a href="website_field_e_press.html" target="_blank" rel="noopener">Open ↗</a></figcaption>
+    <div class="canvas"><iframe title="Newspaper" src="website_field_e_press.html" inert></iframe><button class="expand" data-show="press" aria-label="Explore Newspaper"></button></div>
+  </figure>
+</template>
+<template id="mono-card">
+  <figure data-id="mono">
+    <figcaption><h2><span>04</span><button data-show="mono">Mono</button></h2><a href="website_field_e_mono.html" target="_blank" rel="noopener">Open ↗</a></figcaption>
+    <div class="canvas"><iframe title="Mono" src="website_field_e_mono.html" inert></iframe><button class="expand" data-show="mono" aria-label="Explore Mono"></button></div>
+  </figure>
+</template>
+<footer><span>Choose a preview to explore it. Press <span id="numbers">1, 2 or 3</span> to switch, and Esc to compare.</span><a href="?mono" id="other-set">Compare with Mono →</a><a href="website_versions.html#field_e">All designs ↗</a></footer>
 <script>
-const figures=[...document.querySelectorAll('figure')];
+// Keep the three existing review numbers and their links. The second set compares 02, 03 and 04.
+const monoSet=new URLSearchParams(location.search).has('mono');
+const stage=document.querySelector('main');
+if(monoSet){
+  document.querySelector('.tabs [data-show=press]').remove();
+  stage.append(document.getElementById('mono-card').content);
+  document.getElementById('numbers').textContent='2, 3 or 4';
+  const other=document.getElementById('other-set');
+  other.href='website_field_e_compare.html';
+  other.textContent='← Compare with Newspaper';
+} else {
+  document.querySelector('.tabs [data-show=mono]').remove();
+  stage.prepend(document.getElementById('press-card').content);
+}
+const figures=[...document.querySelectorAll('main figure')];
 const original=document.querySelector('[data-id=original]');
 const toggle=document.getElementById('type');
 const phoneByDefault=matchMedia('(max-width: 810px)').matches;
@@ -162,7 +187,7 @@ function typography(){
     style.textContent=toggle.checked?':root{--serif:Archivo,Arial,sans-serif;font-synthesis:style}':'';
   }
   const link=original.querySelector('a');
-  link.href=toggle.checked?'website_field_e_compare.html#original/sans':'website_field_e.html';
+  link.href=toggle.checked?location.pathname+location.search+'#original/sans':'website_field_e.html';
 }
 function show(){
   document.body.classList.toggle('focus',view!=='all');
@@ -202,7 +227,8 @@ function shortcut(event){
   if(event.key==='Escape' && event.target.closest?.('.masthead') && event.target.ownerDocument.querySelector('#index-toggle:focus'))return;
   const key=event.key;
   if(key==='Escape'&&view!=='all')select('all');
-  if(['1','2','3'].includes(key))select(figures[+key-1].dataset.id);
+  const match=figures.find(card=>card.querySelector('h2 span').textContent==='0'+key);
+  if(match)select(match.dataset.id);
 }
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>select(b.dataset.show));
 document.querySelectorAll('[data-phone]').forEach(b=>b.onclick=()=>select(view,Boolean(+b.dataset.phone),false));

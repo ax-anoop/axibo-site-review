@@ -1,0 +1,187 @@
+/* The open Waterloo page with the figure annotations from Drawing. */
+@font-face {font-family:"DM Mono";src:url(dm-mono-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face {font-family:"DM Mono";src:url(dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face {font-family:"DM Mono";src:url(dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root {
+  --ink:#141513;
+  --grey:#595952;
+  --acc:#c63b1b;
+  --paper:#f9f8f3;
+  --line:#c6c6bc;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --draft:var(--mono);
+  --serif:var(--mono);
+  --step:clamp(48px,5.1vw,86px);
+  background:var(--paper);
+  font-family:var(--mono);
+  letter-spacing:-.025em;
+}
+.wrap {width:89%;max-width:1500px}
+.masthead {padding:clamp(24px,2.3vw,39px) 0;border-bottom:4px double var(--ink)}
+.nameplate .wordmark {width:clamp(228px,24vw,400px)}
+.dateline,#index-toggle {
+  font:400 clamp(13px,1.05vw,17px)/1.2 var(--mono);
+  letter-spacing:-.025em;
+  text-transform:none;
+}
+.dateline time {margin-top:6px;font-size:.72em}
+.dateline svg {width:1.7em;height:1.7em}
+#sections {background:none;padding:9px 0 0;border:0;border-top:1px solid var(--line);font-size:14px}
+#sections :is(a,button) {font-weight:400}
+main .wrap:before,main .wrap:after {content:none}
+main section.wrap,main .wrap.inset {
+  padding:var(--step) 0;
+  border:0;
+  border-top:1px solid var(--ink);
+}
+main .wrap + .wrap {margin-top:0}
+main .wrap.lead {border:0;grid-template-columns:40% 57%;padding-block:clamp(58px,6.35vw,108px)}
+#headline,h2,.chapters h3 {
+  font-family:var(--mono);
+  font-weight:300;
+  line-height:1.12;
+  letter-spacing:-.04em;
+}
+#headline {font-size:min(3.24vw,54px);color:#111;text-wrap:wrap}
+#headline span {color:var(--acc)}
+.intro p {
+  font:300 clamp(17px,1.42vw,24px)/1.52 var(--mono);
+  letter-spacing:-.031em;
+  color:var(--grey);
+  text-wrap:pretty;
+  max-width:21em;
+  margin-top:clamp(18px,1.68vw,29px);
+}
+.actions {gap:clamp(18px,2.05vw,34px)}
+.solid,.actions .solid,.watch,.actions .watch,.under,.return {font-size:clamp(14px,1.04vw,17px);letter-spacing:-.034em;font-weight:400}
+.solid {background:var(--ink);color:white}
+.solid:hover {background:var(--acc)}
+.solid .ic {color:var(--hot)}
+.watch small {font-size:.78em}
+.model span {font-size:clamp(11px,.88vw,15px);letter-spacing:.08em}
+.model:not(.feature) img {filter:saturate(.62)}
+.model:is(:hover,:focus-visible,.preview-hover) img {filter:none}
+/* Keep the drafting grid on the illustrated parts of the page. */
+.plate:after {
+  content:"";
+  position:absolute;
+  inset:-4px 0 var(--cap);
+  z-index:-2;
+  background:var(--dots);
+  opacity:.55;
+  mask-image:linear-gradient(transparent,#000 17%,#000);
+  pointer-events:none;
+}
+.reference b {font-size:clamp(11px,9.5cqw,14px)}
+.plate:before,.ground {border-color:#71736d}
+.junior {grid-template-columns:51% 42%;align-items:center}
+.study,.views {width:100%;min-width:0}
+.views {
+  display:grid;
+  position:relative;
+  place-items:center;
+  aspect-ratio:1.36;
+  min-height:320px;
+  background:var(--dots);
+}
+.views figure {position:absolute;inset:0;width:100%;height:100%}
+.views .portrait img {width:100%;height:100%;object-fit:cover}
+.views .elev:not([hidden]) {
+  display:grid;
+  padding:4% 8% 0;
+  grid-template-rows:minmax(0,1fr) 10px auto;
+}
+.fig {width:auto;height:100%;max-width:72%;margin:auto}
+.key {margin:1.1em auto .9em;font-size:clamp(10px,.85vw,13px);gap:6px 3vw;letter-spacing:.02em}
+.view-bar,.view-bar div {display:flex;align-items:center;gap:20px}
+.view-bar {justify-content:space-between;padding-top:7px}
+.view-bar .micro {font-size:11px;color:var(--grey)}
+.view-bar button {font-size:14px;color:var(--grey);min-height:44px}
+.view-bar button[aria-pressed=true] {text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:6px;color:var(--ink)}
+.view-bar button:hover {color:var(--acc)}
+.profile h2 {font-size:min(6.5vw,110px)}
+.story h2,.specs h2,.future h2 {font-size:min(3.75vw,64px)}
+.profile p,.story p,.specs>div>p,.chapters p,.future p,#pricing p {
+  font-size:clamp(16px,1.23vw,20px);
+  letter-spacing:-.032em;
+  line-height:1.55;
+  font-weight:300;
+  color:#363834;
+}
+.platform .eyebrow {
+  position:static;
+  width:auto;
+  height:auto;
+  clip-path:none;
+  font-weight:400;
+  letter-spacing:.105em;
+  color:var(--grey);
+}
+.chapters h3 {font-size:clamp(22px,2.12vw,35px)}
+.datasheet {font-size:clamp(15px,1.16vw,18px)}
+footer {border-top:1px solid}
+#studio-name {font-size:clamp(33px,3.8vw,56px)}
+#pricing h2 {font-size:clamp(32px,3.6vw,50px)}
+@media (min-width:761px) and (max-width:1100px) {
+  .wrap {width:92%}
+  #sections {font-size:12px;gap:0 13px}
+  main .wrap.lead {grid-template-columns:41% 56%;padding-block:52px}
+  #headline {font-size:3.46vw}
+  .intro p {font-size:clamp(15px,1.7vw,17px);max-width:20em}
+  .actions {gap:17px}
+  .actions .solid,.actions .watch {font-size:13px}
+  .actions .solid {padding:0 1.1em}
+  .watch small {display:none}
+  .model span {font-size:clamp(9px,1.07vw,12px)}
+  .junior {grid-template-columns:48% 47%}
+  .profile h2 {font-size:7.5vw}
+  .story h2,.specs h2,.future h2 {font-size:4.18vw}
+  .chapters>div {padding-right:2vw}
+  .chapters>div+div {padding-left:2vw}
+  .chapters p,.story p,.profile p,.future p {font-size:15px}
+  .datasheet dl>div {grid-template-columns:26% 1fr}
+  .view-bar,.view-bar div {gap:14px}
+}
+@media (max-width:760px) {
+  :root {--step:37px}
+  .wrap {width:89%;max-width:568px}
+  .masthead {padding:0;border-bottom:1px solid}
+  .nameplate {padding:23px 0 19px;border-bottom:3px double}
+  .nameplate .wordmark {width:min(53vw,254px)}
+  .dateline,#index-toggle {font-size:13px}
+  .dateline svg {width:17px;height:17px}
+  #index-toggle[aria-expanded=true] ~ #sections {font-size:12px}
+  main .wrap.lead {grid-template-columns:100%;padding-block:35px 34px}
+  #headline {font-size:min(8.12vw,52px);text-align:center}
+  .plate {margin:30px 0 20px}
+  .model span {font-size:clamp(9px,2.47vw,12px);letter-spacing:.02em}
+  .reference b {font-size:10px}
+  .intro p {font-size:clamp(16px,4.15vw,20px);max-width:29em;margin-top:0;line-height:1.47}
+  .actions {gap:6vw;margin-top:22px}
+  .actions .solid {padding:0 1em}
+  .junior {grid-template-columns:100%;gap:18px}
+  .profile {grid-row:auto}
+  .views {min-height:298px}
+  .views .elev:not([hidden]) {padding-inline:6%}
+  .view-bar,.view-bar div {gap:12px}
+  .view-bar .micro {font-size:10px}
+  .view-bar button {font-size:13px}
+  .key {font-size:10px;gap:6px 10px}
+  .profile h2 {font-size:min(15vw,80px)}
+  .story h2,.specs h2,.future h2 {font-size:min(9.5vw,51px)}
+  .chapters h3 {font-size:26px}
+  .datasheet dl>div {grid-template-columns:29% 71%;font-size:14px}
+  .footnote {font-size:12px}
+  footer .return {font-size:13px}
+}
+@media (max-width:409px) {
+  .watch small {display:none}
+  .actions {gap:17px}
+  .actions .solid,.actions .watch {font-size:13px}
+  .address {font-size:13px}
+  .key {font-size:10px}
+}
+@media (max-width:1180px) {
+  .fig svg circle[r="37"] {r:52px}
+  .fig svg text {font-size:55px}
+}
