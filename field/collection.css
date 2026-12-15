@@ -1,0 +1,101 @@
+/* Shared geometry for the five front pages. */
+:root {--acc:#c64a2b}
+.masthead.wrap {width:97%;max-width:1960px;display:flex;justify-content:space-between;padding:0;border:0;min-height:clamp(48px,3.3vw,72px)}
+.masthead .nameplate {padding:0;border:0}
+.masthead .wordmark {width:clamp(100px,5.2vw,135px)}
+.dateline {display:none}
+.masthead .site-links {font-size:clamp(13px,.8vw,17px)}
+main #lineup {display:flex;flex-direction:column;align-items:center;width:97%;max-width:1960px;padding:clamp(36px,3.4vw,74px) 0 5vw;gap:clamp(38px,2.9vw,66px)}
+.titles {align-self:flex-start}
+#headline,.subtitle {font:400 clamp(26px,1.9vw,44px)/1.13 var(--mono);letter-spacing:-.045em;text-align:left}
+.subtitle {color:#707070}
+.titles .actions {margin-top:clamp(22px,1.65vw,38px);gap:12px;justify-content:flex-start}
+.titles .actions button {font:400 clamp(13px,.78vw,17px)/1.1 var(--mono);letter-spacing:-.02em;padding:0 1.3em;min-height:3.35em;gap:.85em;white-space:nowrap}
+.titles .solid {background:var(--acc)}
+.titles .solid:hover {background:#151515}
+.titles .watch {border:1px solid}
+.titles .watch small {font-size:1em;color:#707070}
+.titles .watch svg {color:var(--acc)}
+.lead .plate {width:clamp(640px,48vw,1050px);max-width:100%;margin:0;aspect-ratio:auto;--cap:clamp(40px,2.7vw,64px);background:none}
+.plate:before,.plate:after {display:none}
+.plate .model:before {display:block;opacity:.55}
+.plate .model:after {aspect-ratio:1/1.64}
+.plate .model img {height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:none}
+.plate .model:nth-child(3) img {height:80%}
+.plate .model:nth-child(4) img {height:90%}
+.plate .model span {mask-size:var(--brand,54%) auto}
+.plate .model:nth-child(3) {--brand:45%}
+.plate .model:nth-child(5) {--brand:40%}
+.opening {width:min(100%,clamp(590px,34vw,820px));font:400 clamp(15px,.89vw,20px)/1.62 var(--mono);text-align:center;color:#696969;letter-spacing:-.024em;text-wrap:pretty}
+.opening strong {color:#151515;font-weight:400}
+.gallery main #lineup {padding-top:5vw}
+.gallery .plate {order:-1;width:min(66vw,1080px)}
+.gallery .titles,.film .titles {align-self:center}
+.gallery :is(#headline,.subtitle),.film :is(#headline,.subtitle) {text-align:center}
+.gallery #headline {font:500 clamp(34px,3.75vw,80px)/1.05 Archivo,sans-serif}
+.gallery .subtitle {margin-top:14px;font-size:clamp(15px,1.25vw,25px)}
+.gallery .actions,.film .actions {justify-content:center}
+.gallery .opening {display:none}
+.press .masthead.wrap {width:90%;display:grid;grid-template-columns:1fr auto 1fr;padding:22px 0;border-bottom:4px double}
+.press .dateline {display:flex}
+.press .wordmark {width:clamp(180px,17vw,310px)}
+.press #lineup.lead {width:90%;max-width:1500px}
+.press #headline {font:400 clamp(42px,5.3vw,100px)/1 Newsreader,serif;letter-spacing:-.05em}
+.press .subtitle {font-size:clamp(14px,1.12vw,21px);margin-top:10px}
+.press .titles {width:100%;position:relative}
+.press .plate {width:min(71vw,1160px)}
+.press .opening {font:400 22px/1.36 Newsreader,serif;max-width:640px}
+@media(min-width:1150px){.press .actions {position:absolute;right:0;bottom:0}.press #headline {font-size:min(4.4vw,74px)}}
+.split .masthead.wrap,.split main #lineup {width:91%;max-width:1680px}
+.split .masthead.wrap {padding:20px 0;border-bottom:1px solid #ccc}
+.split .wordmark {width:143px}
+.split #headline {font:400 clamp(39px,4.45vw,84px)/1.04 Archivo,sans-serif;letter-spacing:-.05em;text-wrap:balance}
+.split .subtitle {font-size:clamp(15px,1.2vw,22px);line-height:1.5;margin-top:22px}
+.split .opening {display:none}
+@media(min-width:960px){
+.split main #lineup {display:grid;grid-template-columns:37% 60%;gap:3%;padding-block:clamp(93px,10vw,180px)}
+.split .titles {align-self:center}
+.split .plate {width:100%}
+}
+.film main #lineup {width:100%;max-width:none;padding-top:0}
+.film .masthead.wrap {position:absolute;top:0;left:4%;width:92%;max-width:none;color:white;z-index:3;padding-top:15px}
+.film .titles {width:100%;display:grid;justify-items:center;align-content:center;color:white;min-height:clamp(390px,46vh,680px);padding:85px 18px 35px;background:linear-gradient(#0009,#0006,#0009),url(../v3/hero_poster.jpg) center 46%/cover}
+.film #headline {font-size:clamp(35px,4.1vw,85px);color:white}
+.film .subtitle {font-size:clamp(15px,1.28vw,26px);color:white;margin-top:12px}
+.film .titles .watch,.film .titles .watch small,.film .titles .watch svg {color:white}
+.film .watch:hover {background:#ffffff24}
+.film .plate {width:min(56vw,880px)}
+@media(max-width:960px){
+.masthead.wrap, main #lineup {width:92%}
+.masthead .wordmark {width:108px}
+.press .masthead.wrap {display:flex}
+.press .dateline {display:none}
+.lead .plate {width:min(100%,660px)}
+.press .nameplate {grid-area:auto}
+.masthead.wrap {min-height:63px}
+}
+@media(max-width:760px){
+.masthead .site-links {font-size:12px}
+.masthead .wordmark {width:clamp(82px,26vw,125px)}
+main #lineup {gap:31px;padding:30px 0 46px}
+#headline,.subtitle {font-size:clamp(19px,5.22vw,30px)}
+.titles .actions button {font-size:12px;padding-inline:10px;gap:7px;min-height:44px}
+.titles .actions {gap:9px}
+.lead .plate {--cap:34px}
+.plate .model span {mask-size:94% auto}
+.plate .model:nth-child(3) span {mask-size:82% auto}
+.plate .model:nth-child(5) span {mask-size:72% auto}
+.opening {font-size:14px}
+.press .masthead.wrap {padding:10px 0}
+.film .plate,.film .opening {max-width:92%}
+.split .titles {max-width:470px}
+}
+@media(max-width:370px){.titles .watch small {display:none}.masthead .site-links {font-size:11px}}
+.titles .watch .ic {fill:currentColor;transform:none}
+.film .titles {background-image:linear-gradient(#000a,#0008,#0009),url(../v3/hero_poster.jpg)}
+.film .site-links > :is(:hover,:focus-visible) {color:white;text-decoration:underline}
+@media(max-width:760px){
+  .gallery #headline,.film .subtitle {text-wrap:balance}
+  .titles .watch small {display:block;font-size:11px}
+}
+@media(max-width:370px){.titles .watch small {display:none}}
