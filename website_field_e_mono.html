@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="field/edition.css">
   <link rel="stylesheet" href="field/field_e.css">
   <link rel="stylesheet" href="field/field_e_drawing.css">
-  <link rel="stylesheet" href="field/field_e_mono.css?v=2">
+  <link rel="stylesheet" href="field/field_e_mono.css?v=3">
   <link rel="stylesheet" href="field/field_e_stories.css">
   <script src="field/edition.js" defer></script>
+  <link rel="stylesheet" href="field/field_e_nav.css">
+  <script src="field/field_e_nav.js" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
@@ -39,19 +41,13 @@
 <header class="wrap masthead">
   <div class="dateline">
     <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#leaf"/></svg>
-    <div>Waterloo, Canada<time class="micro" datetime="2026-12">December 2026</time></div>
+    <div><span class="town">Waterloo, </span>Canada<time class="micro" datetime="2026-12">December 2026</time></div>
   </div>
   <a class="nameplate" href="#top" aria-label="AXIBO home"><svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg></a>
-  <button id="index-toggle" type="button" aria-expanded="false" aria-controls="sections">Contents<span aria-hidden="true"></span></button>
-  <nav id="sections" aria-label="Contents">
-    <a href="#lineup">The robots</a>
-    <a href="#junior">Junior</a>
-    <a href="#motion">Motion replay</a>
-    <a href="#specs">Specifications</a>
-    <a href="#platform">The platform</a>
-    <a href="#applications">Outlook</a>
-    <a href="#stories">Stories</a>
-    <button data-pricing aria-haspopup="dialog">Request pricing <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></button>
+  <nav class="site-links" aria-label="Main">
+    <button type="button" data-enquiry="reserve" aria-haspopup="dialog">Reserve</button>
+    <a href="website_field_e_careers.html">Careers</a>
+    <button type="button" data-enquiry="contact" aria-haspopup="dialog">Contact</button>
   </nav>
 </header>
 <main id="main">
@@ -61,27 +57,22 @@
     </div>
     <figure class="plate" aria-label="Studio prototypes. Select a robot for a closer look.">
       <button class="model" data-model="0" aria-haspopup="dialog" aria-label="Inspect Clanker">
-        <i class="reference" aria-hidden="true"><b>1</b></i>
         <img src="v3/clanker.webp" alt="All-black biped" width="422" height="1000">
         <span>Clanker</span>
       </button>
       <button class="model" data-model="1" aria-haspopup="dialog" aria-label="Inspect North">
-        <i class="reference" aria-hidden="true"><b>2</b></i>
         <img src="v3/north.webp" alt="Biped in a fabric suit" width="456" height="1000">
         <span>North</span>
       </button>
       <button class="model feature" data-model="2" aria-haspopup="dialog" aria-label="Inspect Junior">
-        <i class="reference" aria-hidden="true"><b>3</b></i>
         <img src="v3/junior_line.webp" alt="Orange and white research humanoid" width="393" height="1000" fetchpriority="high">
         <span>Junior</span>
       </button>
       <button class="model" data-model="3" aria-haspopup="dialog" aria-label="Inspect Axle">
-        <i class="reference" aria-hidden="true"><b>4</b></i>
         <img src="v3/axle.webp" alt="Black robot on a wheeled base" width="402" height="1000">
         <span>Axle</span>
       </button>
       <button class="model" data-model="4" aria-haspopup="dialog" aria-label="Inspect Clad">
-        <i class="reference" aria-hidden="true"><b>5</b></i>
         <img src="v3/clad.webp" alt="Tan humanoid with protective panels" width="432" height="1000">
         <span>Clad</span>
       </button>
@@ -282,9 +273,9 @@
   <div class="address"><span>contact@axibo.com</span><button id="copy" aria-live="polite">Copy address</button></div>
 </dialog>
 <script>
-  // A story opened inside a review frame should leave its comparison in place.
+  // A page opened inside a review frame should leave its comparison in place.
   if (self !== top) {
-    for (const link of document.querySelectorAll('#stories a')) {
+    for (const link of document.querySelectorAll('#stories a, .site-links a')) {
       link.target = '_blank';
       link.rel = 'noopener';
     }

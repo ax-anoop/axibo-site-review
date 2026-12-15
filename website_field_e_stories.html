@@ -12,6 +12,8 @@
   <style>
     @font-face {font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
   </style>
+  <link rel="stylesheet" href="field/field_e_nav.css">
+  <script src="field/field_e_nav.js" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
@@ -28,7 +30,11 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
     <a class="journal-home" href="website_field_e_mono.html" aria-label="AXIBO home"><svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg></a>
-    <a class="journal-return" href="website_field_e_mono.html#stories">← Back to AXIBO</a>
+    <nav class="site-links" aria-label="Main">
+      <button type="button" data-enquiry="reserve" aria-haspopup="dialog">Reserve</button>
+      <a href="website_field_e_careers.html">Careers</a>
+      <button type="button" data-enquiry="contact" aria-haspopup="dialog">Contact</button>
+    </nav>
   </header>
   <main id="main" class="wrap">
     <h1>Stories from Waterloo</h1>

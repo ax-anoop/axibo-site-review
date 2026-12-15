@@ -1,4 +1,4 @@
-/* The open Waterloo page with the figure annotations from Drawing. */
+/* The Waterloo page with five individual wordmarks and an optional drawing of Junior. */
 @font-face {font-family:"DM Mono";src:url(dm-mono-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face {font-family:"DM Mono";src:url(dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face {font-family:"DM Mono";src:url(dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -19,15 +19,13 @@
 .wrap {width:89%;max-width:1500px}
 .masthead {padding:clamp(24px,2.3vw,39px) 0;border-bottom:4px double var(--ink)}
 .nameplate .wordmark {width:clamp(228px,24vw,400px)}
-.dateline,#index-toggle {
+.dateline {
   font:400 clamp(13px,1.05vw,17px)/1.2 var(--mono);
   letter-spacing:-.025em;
   text-transform:none;
 }
 .dateline time {margin-top:6px;font-size:.72em}
 .dateline svg {width:1.7em;height:1.7em}
-#sections {background:none;padding:9px 0 0;border:0;border-top:1px solid var(--line);font-size:14px}
-#sections :is(a,button) {font-weight:400}
 main .wrap:before,main .wrap:after {content:none}
 main section.wrap,main .wrap.inset {
   padding:var(--step) 0;
@@ -58,9 +56,31 @@ main .wrap.lead {border:0;grid-template-columns:40% 57%;padding-block:clamp(58px
 .solid:hover {background:var(--acc)}
 .solid .ic {color:var(--hot)}
 .watch small {font-size:.78em}
-.model span {font-size:clamp(11px,.88vw,15px);letter-spacing:.08em}
 .model:not(.feature) img {filter:saturate(.62)}
 .model:is(:hover,:focus-visible,.preview-hover) img {filter:none}
+/* Keep the name as text for the studio viewer. The original white marks
+   have different amounts of transparent space around their artwork. */
+.plate .model[data-model="0"] {--mark:url(marks/clanker.png);--size:clamp(70px,59%,111px)}
+.plate .model[data-model="1"] {--mark:url(marks/north.png);--size:clamp(67px,56%,106px)}
+.plate .model[data-model="2"] {--mark:url(marks/junior.png);--size:clamp(57px,48%,90px)}
+.plate .model[data-model="3"] {--mark:url(marks/axle.png);--size:clamp(72px,60%,114px)}
+.plate .model[data-model="4"] {--mark:url(marks/clad.png);--size:clamp(47px,41%,78px)}
+@supports (mask-image:linear-gradient(black,black)) or (-webkit-mask-image:linear-gradient(black,black)) {
+  .plate .model span {
+    width:100%;
+    height:100%;
+    padding:0;
+    font-size:0;
+    background:#151515;
+    -webkit-mask:var(--mark) center calc(50% + 7px) / min(var(--size),102%) auto no-repeat;
+    mask:var(--mark) center calc(50% + 7px) / min(var(--size),102%) auto no-repeat;
+    transition:background-color 180ms ease;
+  }
+  .plate .model:is(:hover,:focus-visible,.preview-hover) span {background-color:var(--acc)}
+}
+@media (max-width:1100px) {
+  .plate .model span {-webkit-mask-position:center calc(50% + 6px);mask-position:center calc(50% + 6px)}
+}
 /* Keep the drafting grid on the illustrated parts of the page. */
 .plate:after {
   content:"";
@@ -72,7 +92,6 @@ main .wrap.lead {border:0;grid-template-columns:40% 57%;padding-block:clamp(58px
   mask-image:linear-gradient(transparent,#000 17%,#000);
   pointer-events:none;
 }
-.reference b {font-size:clamp(11px,9.5cqw,14px)}
 .plate:before,.ground {border-color:#71736d}
 .junior {grid-template-columns:51% 42%;align-items:center}
 .study,.views {width:100%;min-width:0}
@@ -124,7 +143,6 @@ footer {border-top:1px solid}
 #pricing h2 {font-size:clamp(32px,3.6vw,50px)}
 @media (min-width:761px) and (max-width:1100px) {
   .wrap {width:92%}
-  #sections {font-size:12px;gap:0 13px}
   main .wrap.lead {grid-template-columns:41% 56%;padding-block:52px}
   #headline {font-size:3.46vw}
   .intro p {font-size:clamp(15px,1.7vw,17px);max-width:20em}
@@ -132,7 +150,6 @@ footer {border-top:1px solid}
   .actions .solid,.actions .watch {font-size:13px}
   .actions .solid {padding:0 1.1em}
   .watch small {display:none}
-  .model span {font-size:clamp(9px,1.07vw,12px)}
   .junior {grid-template-columns:48% 47%}
   .profile h2 {font-size:7.5vw}
   .story h2,.specs h2,.future h2 {font-size:4.18vw}
@@ -148,14 +165,11 @@ footer {border-top:1px solid}
   .masthead {padding:0;border-bottom:1px solid}
   .nameplate {padding:23px 0 19px;border-bottom:3px double}
   .nameplate .wordmark {width:min(53vw,254px)}
-  .dateline,#index-toggle {font-size:13px}
+  .dateline {font-size:13px}
   .dateline svg {width:17px;height:17px}
-  #index-toggle[aria-expanded=true] ~ #sections {font-size:12px}
   main .wrap.lead {grid-template-columns:100%;padding-block:35px 34px}
   #headline {font-size:min(8.12vw,52px);text-align:center}
   .plate {margin:30px 0 20px}
-  .model span {font-size:clamp(9px,2.47vw,12px);letter-spacing:.02em}
-  .reference b {font-size:10px}
   .intro p {font-size:clamp(16px,4.15vw,20px);max-width:29em;margin-top:0;line-height:1.47}
   .actions {gap:6vw;margin-top:22px}
   .actions .solid {padding:0 1em}
