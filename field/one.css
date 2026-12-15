@@ -281,6 +281,19 @@ main button:is(.solid,.watch) {display:inline-flex;align-items:center;justify-co
   .first {margin-top:7px}
 }
 
+/* Leave space for the full introduction and the lineup on short phones. */
+@media (max-width:520px) and (max-height:635px) {
+  [data-view] main {row-gap:1.35dvh;padding-bottom:1.7dvh}
+  [data-view] main .opening {font-size:12px;line-height:1.32;text-wrap:pretty}
+  [data-view=waterloo] main .opening {font-size:15px;line-height:1.18}
+  [data-view=junior] main .opening {font-size:13px}
+  [data-view=cinema] main {grid-template-rows:24dvh minmax(0,1fr) auto auto}
+  [data-view=cinema] .heading {padding-top:7dvh}
+  [data-view=cinema] .watch {margin-top:0}
+  [data-view=cinema] .purchase {gap:3px}
+  [data-view=cinema] .first {max-width:none;font-size:10px}
+}
+
 /* Compact landscape: keep all five robots together on the right. */
 @media (max-height:550px) and (min-width:521px) {
   :root[data-view] {--edge:3vw;--space:2vh;--tiny:10px;--btn:12px;--lineup-width:100cqw;--cap:28px}
@@ -326,6 +339,12 @@ main button:is(.solid,.watch) {display:inline-flex;align-items:center;justify-co
   [data-view] .solid span,[data-view] .watch small {display:none}
   [data-view=cinema] .purchase {flex-direction:row}
   [data-view=cinema] .heading h1 {font-size:20px}
+}
+
+@media (min-width:521px) and (max-width:685px) and (max-height:400px) {
+  [data-view] main {grid-template-columns:50% minmax(0,1fr);row-gap:1.5dvh}
+  [data-view] main .opening {line-height:1.2}
+  [data-view=waterloo] main .opening {line-height:1.1}
 }
 
 /* Use the same relative heights when stepping through the portraits. */

@@ -4,33 +4,14 @@
   const el = selector => document.querySelector(selector);
   const title = el('#headline'), copy = el('.opening'), lineup = el('.lineup');
   const purchase = el('.purchase'), film = el('.watch');
-  const editions = {
-    gallery: [
-      'Five humanoids in 18 months',
-      'Different jobs call for different robots. In Waterloo, Canada, we machine parts, design electronics and write software for one shared platform. Our goal is a dark factory where robots build robots.'
-    ],
-    waterloo: [
-      'How one humanoid became five',
-      'We set out to build one humanoid in Waterloo. Eighteen months later, five share our electronics and control software. We machine their parts here, too. Our next ambition is a dark factory where our robots build the next generation.'
-    ],
-    drawing: [
-      'One platform for many kinds of robots',
-      'Some jobs call for legs. Others call for wheels. In 18 months we built five humanoids in Waterloo, Canada. We design their electronics, write their software and machine parts in our shop. Our goal is for robots to run that shop after hours.'
-    ],
-    cinema: [
-      'Five robots in 109 seconds',
-      'One platform, five humanoids in 18 months. In Waterloo, Canada, we machine parts, design electronics and write the software our robots share. Our goal is a dark factory where robots build robots.'
-    ],
-    junior: [
-      'Junior ships first',
-      'Five humanoids in 18 months, all on one platform. We build our own electronics, software and mechanical parts in Waterloo, Canada. Our goal is a dark factory where robots build robots. Junior brings that platform to research labs.'
-    ]
+  // All six versions use the same introduction in website_one.html.
+  const headlines = {
+    gallery: 'Five humanoids in 18 months',
+    drawing: 'One platform for many kinds of robots',
+    cinema: 'Five robots in 109 seconds',
+    junior: 'Junior ships first'
   };
-  if (editions[view]) {
-    const [heading, paragraph] = editions[view];
-    title.firstChild.nodeValue = heading;
-    copy.textContent = paragraph;
-  }
+  if (headlines[view]) title.firstChild.nodeValue = headlines[view];
   if (view === 'waterloo') {
     const italic = document.createElement('em');
     italic.textContent = 'five';
