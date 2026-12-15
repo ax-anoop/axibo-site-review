@@ -1,0 +1,35 @@
+/* This control belongs to the design review only. */
+.masthead .site-links #vote-open {
+  padding:0 1em; margin-left:1.2em; min-height:34px;
+  color:white; background:#b63d1d; border-radius:3px;
+}
+#vote-open::before {display:none}
+.masthead .site-links #vote-open:hover {background:#912c12;text-decoration:none}
+@media(max-width:920px){
+  .masthead .site-links #vote-open {padding:0 .75em;margin-left:.8em;min-height:32px}
+  .site-links > *+*::before {margin-inline:.55em}
+}
+@media(max-width:410px){
+  [data-view] .masthead .wordmark {width:24vw}
+  .site-links > *+*::before {margin-inline:4px}
+}
+@media(max-width:345px){
+  .masthead .site-links #vote-open {padding:0 .65em;margin-left:.65em}
+}
+#review {
+  width:min(420px,92vw);padding:0 clamp(16px,4vw,26px) 21px;
+  font:400 14px/1.4 var(--mono);letter-spacing:-.025em;
+}
+#review .dialogbar {padding:8px 0;gap:8px}
+#review-title {margin:0;font:inherit;font-size:clamp(17px,4vw,21px);letter-spacing:-.05em}
+#review p {margin:18px 0 14px;font:inherit;font-size:13px;color:#555}
+#review .votes {display:flex;gap:10px}
+#review .votes button {
+  flex:1;display:flex;align-items:center;justify-content:center;gap:.8em;
+  height:48px; border:1px solid #a3a39f; border-radius:3px;
+}
+#review .votes button:enabled:hover {border-color:#b63d1d;color:#b63d1d}
+#review .votes button:disabled {color:#72726e;cursor:default}
+#review .votes button[aria-pressed=true] {color:white;background:#b63d1d;border-color:#b63d1d}
+#review output {display:block;min-height:2.6em;padding-top:.6em;font-size:12px}
+#review a {display:inline-block;color:#ad3719;text-decoration:underline;text-underline-offset:4px}

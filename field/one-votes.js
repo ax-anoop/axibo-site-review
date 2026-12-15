@@ -3,7 +3,9 @@
   'use strict';
   const api = 'https://abacus.jasoncameron.dev';
   const poll = 'rvf7e09bb9e7';
+  const review = document.querySelector('#review');
   const status = document.querySelector('output');
+  status.textContent = '';
   const buttons = [];
   let timeout;
   function notify(text) {
@@ -40,17 +42,27 @@
     button.setAttribute('aria-label', button.title + ', ' + value + ' votes');
   }
 
-  for (const card of document.querySelectorAll('main article')) {
-    const id = new URL(card.querySelector('a').href).searchParams.get('view');
-    const name = card.querySelector('a span').lastChild.textContent;
+  for (const card of document.querySelectorAll('main article, #review')) {
+    const id = review ? document.documentElement.dataset.view
+      : new URL(card.querySelector('a').href).searchParams.get('view');
+    const name = id[0].toUpperCase() + id.slice(1);
+    if (review) review.querySelector('h2 span').textContent = name;
     const key = 'axibo:' + poll + ':' + id;
-    const box = document.querySelector('#ballot').content.firstElementChild.cloneNode(true);
+    let box = card.querySelector('.votes');
+    // Previously cached versions of the comparison page used a template.
+    if (!box) {
+      box = document.querySelector('#ballot').content.firstElementChild.cloneNode(true);
+      box.append(box.firstElementChild.cloneNode(true));
+      card.append(box);
+    }
     box.setAttribute('aria-label', 'Vote on ' + name);
-    box.append(box.firstElementChild.cloneNode(true));
     let saving = false;
     let vote;
     function render() {
       try { vote = localStorage.getItem(key) || vote; } catch { /* Storage is optional. */ }
+      if (review && vote) {
+        review.querySelector('p').textContent = vote === 'like' ? 'You liked this design.' : 'You disliked this design.';
+      }
       for (const button of box.children) {
         const chosen = button.dataset.vote === vote;
         button.setAttribute('aria-pressed', String(chosen));
@@ -92,19 +104,22 @@
       });
       buttons.push(button);
     }
-    card.append(box);
     render();
     window.addEventListener('storage', event => {
       if (event.key === key) { render(); refresh(); }
     });
-    window.addEventListener('pageshow', render);
+    window.addEventListener('pageshow', event => {
+      const previous = vote;
+      render();
+      if (event.persisted && previous !== vote) refresh();
+    });
   }
 
   // Limit concurrent reads when multiple people open the review from the same office.
   let refreshing = false;
   let lastRead = 0;
   async function refresh() {
-    if (refreshing || document.hidden) return;
+    if (refreshing || document.hidden || (review && !review.open)) return;
     refreshing = true;
     let failed = false;
     const queue = buttons.slice();
@@ -120,7 +135,17 @@
     refreshing = false;
     if (failed && !status.textContent) notify('Some counts are unavailable. Retrying in a minute.');
   }
-  refresh();
+  if (review) {
+    document.querySelector('#vote-open').addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      review.showModal();
+      document.querySelector('.playback video').pause();
+      if (Date.now() - lastRead > 10000) refresh();
+    });
+  } else {
+    refresh();
+  }
   setInterval(refresh, 60000);
   window.addEventListener('online', refresh);
   document.addEventListener('visibilitychange', () => {
