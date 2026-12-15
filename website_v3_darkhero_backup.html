@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AXIBO · Website prototype v3</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="v3/hero_poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Martian+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* IDEA   a front page whose lead photograph is the launch film, then the film's own beats retold by scrolling:
+          the count to five, the Junior reveal, the turnaround
+   COLOUR ink #141414, paper #f7f6f1, studio grey #cfcdc6, one accent switchable: flag red or burnt orange
+   TYPE   Newsreader headlines, Archivo text, Martian Mono labels (same three faces as the Portal and the film) */
+:root{--ink:#141414;--paper:#f7f6f1;--paper2:#efeee8;--stage:#cfcdc6;--mut:#5a5852;--line-d:#3a3835;--acc:#D52B1E;--acc-d:#F0473A;--pad:clamp(16px,4vw,56px)}
+:root[data-acc=orange]{--acc:#c94a17;--acc-d:#F26A2E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block}
+h1,h2,h3,blockquote{font-family:Newsreader,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.018em}
+em{font-style:italic}
+p{margin:0 0 12px}
+.mono{font:500 11px/1.4 "Martian Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:600 12px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform 80ms linear,box-shadow 80ms linear}
+.btn:hover{box-shadow:5px 5px 0 var(--acc)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--acc)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.acc:hover{box-shadow:5px 5px 0 #fff}
+.btn.light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.tri{width:0;height:0;border-left:13px solid var(--acc);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.chip{display:inline-block;font:500 10px "Martian Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid currentColor;margin:0 6px 6px 0}
+.chip.dec{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;height:58px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--pad);color:#fff;transition:background .2s linear,color .2s linear}
+.nav.solid{background:var(--paper);color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}
+.nav .wm{width:118px;height:auto}
+.nav nav{display:none;gap:26px}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--acc-d)}
+.nav.solid nav a:hover{color:var(--acc)}
+@media(min-width:900px){.nav nav{display:flex}}
+.nav .btn{min-height:38px;padding:8px 16px}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;background:#0d0d0d;color:#fff;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.74) contrast(1.06) saturate(.92)}
+.scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 34%,rgba(10,10,10,.12) 62%,rgba(10,10,10,.38) 100%)}
+.reg{position:absolute;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;opacity:.8}
+.reg::before,.reg::after{content:"";position:absolute;background:currentColor}
+.reg::before{width:1.5px;left:50%;margin-left:-.75px;top:-6px;bottom:-6px}
+.reg::after{height:1.5px;top:50%;margin-top:-.75px;left:-6px;right:-6px}
+.hero .r1{top:76px;left:var(--pad)}.hero .r2{top:76px;right:var(--pad)}
+.hero-in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4.5vh,52px)}
+.term{color:#eceae4;margin:0 0 clamp(12px,2.2vh,22px);min-height:1.4em;display:flex;align-items:center;gap:2px;font-size:12px}
+.caret{display:inline-block;width:.62em;height:1.15em;background:var(--acc-d);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1 .lead{display:block;font-size:clamp(25px,3.5vw,60px);line-height:1.04;max-width:33ch;text-wrap:balance}
+h1 em{display:block;color:var(--acc-d);font-size:clamp(46px,8.3vw,156px);line-height:.9;letter-spacing:-.03em;margin-top:.14em;text-wrap:balance}
+.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 32px;margin-top:clamp(18px,3.2vh,36px);border-top:1px solid rgba(255,255,255,.4);padding-top:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.ears{display:grid;grid-template-columns:repeat(2,auto);gap:8px 28px;margin:0}
+@media(min-width:1100px){.ears{grid-template-columns:repeat(4,auto)}}
+.ears div{display:flex;flex-direction:column;gap:2px}
+.ears dt{font:500 9px "Martian Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#b9b5ac}
+.ears dd{margin:0;font:600 13px Archivo,sans-serif}
+.hv{position:absolute;top:71px;right:calc(var(--pad) + 34px);background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:6px 10px;cursor:pointer;font:500 9px "Martian Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.hv:hover{background:rgba(255,255,255,.14)}
+
+/* ticker */
+.ticker{background:var(--acc);color:#fff;overflow:hidden;white-space:nowrap;padding:11px 0;font:500 12px "Martian Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.tk{display:inline-flex;animation:tk 46s linear infinite}
+.tk span{padding:0 22px}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* the count */
+.count{position:relative;background:var(--stage);color:var(--ink)}
+.js .count{height:430vh}
+.pin{position:relative;overflow:hidden;padding:84px var(--pad) 0;min-height:100vh;min-height:100svh}
+.js .pin{position:sticky;top:0;height:100vh;height:100svh}
+.pin-top{display:flex;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);padding-top:7px;position:relative;z-index:3}
+.num{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:1;font:italic 400 min(72svh,56vw)/.8 Newsreader,serif;color:var(--acc);letter-spacing:-.04em;transition:opacity .3s linear;user-select:none}
+.cap{position:relative;z-index:3;margin-top:14px;min-height:150px}
+.cap>div{transition:opacity .28s linear}
+.js .cap>div{position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.js .cap[data-s="0"] .s0,.js .cap[data-s=n] .sn,.js .cap[data-s=f] .sf{opacity:1;pointer-events:auto}
+.cap h2{font-size:clamp(38px,5.4vw,88px);line-height:.96}
+.cap h2 em{color:var(--acc)}
+.cap .sub{margin-top:10px;color:var(--mut)}
+.cap .sn .sub b{color:var(--acc);font-weight:500}
+html:not(.js) .cap .s0,html:not(.js) .cap .sn{display:none}
+.row{position:absolute;left:0;right:0;bottom:11svh;height:min(63svh,37vw);display:flex;justify-content:center;align-items:flex-end;gap:1.6vw;z-index:2}
+.bot{margin:0;height:100%;position:relative;flex:0 0 auto;transition:opacity .5s linear,transform .6s cubic-bezier(.2,.7,.2,1),filter .5s linear}
+.bot img{height:100%;width:auto;position:relative;z-index:1}
+.bot::after{content:"";position:absolute;left:8%;right:8%;bottom:-2.2%;height:6%;background:radial-gradient(ellipse at center,rgba(20,20,20,.42),transparent 68%);z-index:0}
+.bot figcaption{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:16px;white-space:nowrap}
+.js .bot{opacity:.15;filter:brightness(0)}
+.js .bot.in{opacity:1;filter:none}
+.js .bot figcaption{opacity:0;transition:opacity .3s linear}
+.js .bot.in figcaption{opacity:1}
+.js .count.fin .bot:not(.jr){filter:grayscale(1);opacity:.42}
+.js .count.fin .bot.jr{transform:scale(1.1);transform-origin:50% 100%;z-index:3}
+.js .count.fin .num{opacity:.16}
+.bot.jr figcaption{color:var(--acc)}
+@media(max-width:700px){
+  .row{height:auto;gap:0;bottom:13svh}
+  .bot{flex:0 0 31vw;height:auto;margin-left:-13.75vw}
+  .num{top:50%;font-size:76vw}
+  .pin-top span+span{display:none}
+  .bot:first-child{margin-left:0}
+  .bot img{width:100%;height:auto}
+  .bot.jr{z-index:2}
+  .bot figcaption{font-size:8px;letter-spacing:.08em}
+  .cap{min-height:120px}
+}
+
+/* reveal */
+.reveal{position:relative;background:var(--ink);color:var(--paper);min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:90px var(--pad) 60px;overflow:hidden}
+.flash{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 clamp(54px,12vw,210px)/1 Newsreader,serif;letter-spacing:-.03em;text-align:center;pointer-events:none}
+.reveal-in{width:100%;max-width:1320px}
+.code{margin:0;font:500 clamp(12px,4.1vw,62px)/1.32 "Martian Mono",monospace;letter-spacing:-.02em;white-space:pre-wrap;min-height:3.96em}
+.code b{color:var(--acc-d);font-weight:500}
+.code .cm{color:#a8a39a}
+.reveal-sub{margin-top:clamp(22px,4vh,44px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;border-top:1px solid var(--line-d);padding-top:18px;transition:opacity .5s linear}
+.reveal-sub p{font:400 clamp(20px,2vw,28px)/1.25 Newsreader,serif;max-width:30ch;margin:0}
+.js .reveal:not(.done) .reveal-sub{opacity:0}
+
+/* turnaround */
+.turn{background:var(--ink);color:var(--paper);padding:0 var(--pad) 10vh}
+.turn-g{max-width:1320px;margin:0 auto;display:grid;gap:0 5vw}
+.turn-fig{position:sticky;top:58px;height:54svh;z-index:2;background:var(--ink);margin:0;display:grid;grid-template-rows:auto 1fr auto;padding:10px 0 8px}
+.turn-meta{display:flex;justify-content:space-between;gap:10px;color:#a8a39a;border-top:1px solid var(--line-d);padding-top:7px}
+.stage{position:relative;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse 60% 22% at 50% 96%,rgba(255,255,255,.13),transparent 70%)}
+.stage .pn{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:italic 400 min(58svh,44vw)/.8 Newsreader,serif;color:var(--acc-d);letter-spacing:-.04em;opacity:.9;user-select:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .22s linear;pointer-events:none;-webkit-user-drag:none}
+.stage img.on{opacity:1}
+.views{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.views button{font:500 10px "Martian Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border:1px solid #6b675f;background:transparent;color:var(--paper);padding:6px 9px;min-height:34px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.views span{margin-left:auto;color:#a8a39a}
+.step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;padding:26px 0;border-top:1px solid var(--line-d)}
+.step .mono{color:#a8a39a;margin-bottom:14px}
+.step h3{font-size:clamp(34px,4.5vw,74px);line-height:.98;margin-bottom:16px;text-wrap:balance}
+.step p{color:#d9d6cf;max-width:42ch;font-size:18px}
+.step .chips{margin-top:8px}
+.fine{color:#a8a39a;font-size:14px;max-width:60ch;margin-top:8px}
+@media(min-width:860px){
+  .turn-g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .turn-fig{top:0;height:100vh;height:100svh;padding:76px 0 26px}
+  .step{min-height:88svh}
+  .step:first-child{border-top:0}
+}
+
+/* paper sections */
+.paper{background:var(--paper);color:var(--ink)}
+.sec{padding:clamp(48px,8vw,110px) 0}
+.sec+.sec{padding-top:0}
+.kick{display:flex;justify-content:space-between;gap:12px;border-top:3px solid currentColor;padding-top:7px;margin-bottom:14px}
+.sec h2{font-size:clamp(38px,5.2vw,84px);line-height:.96;text-wrap:balance}
+.sec h2 em{color:var(--acc)}
+.cols{display:grid;gap:30px 5vw}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.ph{position:relative;overflow:hidden;border:1.5px solid var(--ink);background:#c9ccd0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.details{display:grid;grid-template-columns:9fr 4fr;gap:10px;margin-top:22px;max-width:620px}
+.details figure{margin:0}
+.details .h{aspect-ratio:3/2}.details .v{aspect-ratio:2/3}
+.details figcaption{padding-top:7px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--ink);vertical-align:top}
+th{font:500 10px "Martian Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+td:first-child{font-weight:600;white-space:nowrap;padding-right:20px}
+td.st{white-space:nowrap;font:500 11px "Martian Mono",monospace;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+td.st b{color:var(--acc);font-weight:500}
+.three{display:grid;gap:22px;margin-top:26px}
+@media(min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.desk{border-top:3px solid var(--ink);padding-top:9px}
+.desk .n{font:italic 400 64px/1 Newsreader,serif;color:var(--acc);display:block;margin:8px 0 6px}
+.desk h3{font-size:28px;line-height:1.1;margin:0 0 6px}
+.desk p{max-width:34ch}
+
+/* mission */
+.mission{background:var(--ink);color:var(--paper);padding:clamp(56px,9vw,120px) 0}
+.mission blockquote{font-size:clamp(46px,9.4vw,170px);line-height:.9;letter-spacing:-.03em;margin:6px 0 clamp(28px,5vw,60px);text-wrap:balance}
+.mission blockquote em{color:var(--acc-d)}
+.mission .cols{align-items:end}
+@media(min-width:900px){.mission .cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.mission p{color:#d9d6cf;max-width:46ch}
+.filmfig{margin:0}
+.filmfig .ph{aspect-ratio:16/9;border-color:#4a4743;cursor:pointer}
+.filmfig figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a8a39a;padding-top:8px}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);padding:14px 20px;min-height:56px;cursor:pointer;box-shadow:5px 5px 0 var(--acc)}
+.play:hover{box-shadow:8px 8px 0 var(--acc)}
+
+/* reserve */
+.disp article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--ink)}
+.disp .d{font:400 22px/1.1 Newsreader,serif}
+form{display:grid;gap:12px;background:#fff;border:2px solid var(--ink);padding:18px;box-shadow:8px 8px 0 var(--acc);margin-top:18px}
+label{display:grid;gap:5px;font:500 10px "Martian Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+input,select{font:16px Archivo,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;padding:11px;width:100%}
+.two-f{display:grid;gap:12px}
+@media(min-width:560px){.two-f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ok{border-left:4px solid var(--acc);background:var(--paper2);padding:10px 12px;font-size:14.5px}
+footer{background:var(--paper);color:var(--ink);padding:0 0 110px}
+footer .big{width:100%;height:auto;margin:0 0 18px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:10px}
+
+/* film dialog */
+dialog{border:0;padding:0;background:transparent;width:min(1240px,94vw);max-width:none;color:var(--paper)}
+dialog::backdrop{background:rgba(8,8,8,.92)}
+.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px}
+.dlg-bar button{background:transparent;color:var(--paper);border:1px solid #6b675f;padding:8px 12px;cursor:pointer;min-height:36px}
+.dlg-box{position:relative;aspect-ratio:16/9;background:#000;border:1.5px solid #4a4743}
+.dlg-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* prototype accent switch */
+.switch{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;background:#151515;color:#f2efe9;border:1px solid #3a3835;box-shadow:4px 4px 0 var(--acc);padding:7px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px)}
+.switch .mono{color:#a8a39a;padding:0 4px;font-size:9px}
+.switch button{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 11px;border:1px solid #4a4743;background:transparent;color:#f2efe9;font:600 12px Archivo,sans-serif;cursor:pointer}
+.switch button i{width:14px;height:14px;display:block}
+.switch button[aria-pressed=true]{background:#f2efe9;color:#151515;border-color:#f2efe9}
+@media(max-width:700px){.switch{padding:5px;gap:5px}.switch .mono{display:none}.switch button{font-size:0;gap:0;padding:7px;min-height:32px}.switch button i{width:16px;height:16px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tk,.caret{animation:none}
+  .btn,.bot,.stage img,.cap>div,.num{transition:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wm" viewBox="0 0 511 84.3">
+      <polygon points="79.1,83.6 65.5,83.6 39.5,13.6 13.6,83.6 0,83.6 31.8,0.9 47.3,0.9" fill="currentColor"/>
+      <polygon class="wm-x" points="171.7,41.5 202.2,83.6 187.1,83.6 162.9,49.2 138.8,83.6 123.6,83.6 154,41.5 125.4,0.9 140.3,0.9 162.9,33.5 185.6,0.9 200.5,0.9" fill="var(--wmx,var(--acc))"/>
+      <rect x="251.9" y="0.9" width="12.9" height="82.7" fill="currentColor"/>
+      <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
+      <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a href="#top" aria-label="AXIBO, back to top"><svg class="wm" viewBox="0 0 511 84.3" style="--wmx:var(--acc-d)"><use href="#wm"/></svg></a>
+  <nav class="mono" aria-label="Main">
+    <a href="#lineup">Line-up</a><a href="#junior">Junior</a><a href="#spec">Data sheet</a><a href="#research">Research tools</a><a href="#mission">Mission</a>
+  </nav>
+  <a class="btn acc" href="#reserve">Reserve Junior</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <video id="hv" autoplay muted loop playsinline preload="auto" poster="v3/hero_poster.jpg" src="v3/hero.mp4" aria-label="Silent clips from the AXIBO launch film"></video>
+  <div class="scrim"></div>
+  <span class="reg r1"></span><span class="reg r2"></span>
+  <button class="hv" id="hv-toggle" type="button" aria-pressed="false">Pause film</button>
+  <div class="hero-in">
+    <p class="term mono" aria-label="Location: Waterloo, Canada"><span id="term-t" aria-hidden="true">LOCATION: Waterloo, Canada</span><i class="caret" aria-hidden="true"></i></p>
+    <h1><span class="lead">Eighteen months ago, we set out to build a humanoid here at home.</span> <em>We ended up building five.</em></h1>
+    <div class="hero-row">
+      <div class="ctas">
+        <button class="btn light" type="button" data-film><span class="tri" aria-hidden="true"></span>Watch the film · 1:49</button>
+        <a class="btn acc" href="#reserve">Reserve a Junior</a>
+      </div>
+      <dl class="ears">
+        <div><dt>No.</dt><dd>001</dd></div>
+        <div><dt>Edition</dt><dd>Launch</dd></div>
+        <div><dt>Junior ships</dt><dd>December 2026</dd></div>
+        <div><dt>Made in</dt><dd>Waterloo, Canada</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section class="count" id="lineup" aria-label="The line-up: five robots">
+  <div class="pin">
+    <div class="pin-top mono"><span>The line-up</span><span>Five robots · one shop in Waterloo</span></div>
+    <div class="cap" id="cap" data-s="0">
+      <div class="s0"><h2>Count them.</h2><p class="sub mono">Keep scrolling</p></div>
+      <div class="sn"><h2 id="cap-name">North</h2><p class="sub mono"><span id="cap-no">No. 1 of 5</span> <b id="cap-d"></b></p></div>
+      <div class="sf"><h2>One platform. <em>Multiple embodiments.</em></h2><p class="sub mono">In colour: the one you can order</p></div>
+    </div>
+    <div class="num" id="num" aria-hidden="true"></div>
+    <div class="row">
+      <figure class="bot" data-k="clanker"><img src="v3/clanker.webp" alt="Clanker, a black humanoid robot"><figcaption class="mono">Clanker</figcaption></figure>
+      <figure class="bot" data-k="north"><img src="v3/north.webp" alt="North, a grey fabric-skinned humanoid robot"><figcaption class="mono">North</figcaption></figure>
+      <figure class="bot jr" data-k="junior"><img src="v3/junior_line.webp" alt="Junior, a white and orange humanoid robot"><figcaption class="mono">Junior</figcaption></figure>
+      <figure class="bot" data-k="axle"><img src="v3/axle.webp" alt="Axle, a black humanoid upper body on a wheeled base"><figcaption class="mono">Axle</figcaption></figure>
+      <figure class="bot" data-k="clad"><img src="v3/clad.webp" alt="Clad, a tan rugged humanoid robot"><figcaption class="mono">Clad</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="junior" aria-label="Junior">
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="reveal-in">
+    <pre class="code" id="code" aria-label="AXIBO Junior: the one you develop on">AXIBO.<b>JUNIOR</b> {
+  <span class="cm">// THE ONE YOU DEVELOP ON</span>
+}</pre>
+    <div class="reveal-sub">
+      <p>Junior is AXIBO's humanoid for labs that teach robots to work.</p>
+      <div class="ctas"><a class="btn acc" href="#reserve">Reserve a Junior</a><a class="btn ghost" href="#spec">Read the data sheet</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="turn" aria-label="Junior, turned around">
+  <div class="turn-g">
+    <figure class="turn-fig">
+      <div class="turn-meta mono"><span id="plate">Plate 01 · Front</span><span>Junior · AX-JNR</span></div>
+      <div class="stage" id="stage" tabindex="0" role="group" aria-label="Junior turnaround. Drag, or use the arrow keys, to turn the robot.">
+        <span class="pn" id="pn" aria-hidden="true">1</span>
+        <img class="on" src="v3/junior_front.webp" alt="Junior, front view" draggable="false">
+        <img src="v3/junior_tq.webp" alt="Junior, three-quarter view" draggable="false" loading="lazy">
+        <img src="v3/junior_right.webp" alt="Junior, right side view" draggable="false" loading="lazy">
+        <img src="v3/junior_back.webp" alt="Junior, back view" draggable="false" loading="lazy">
+        <img src="v3/junior_left.webp" alt="Junior, left side view" draggable="false" loading="lazy">
+      </div>
+      <div class="views" id="views">
+        <button type="button" data-i="0" aria-pressed="true">Front</button><button type="button" data-i="1" aria-pressed="false">Three-quarter</button><button type="button" data-i="2" aria-pressed="false">Right</button><button type="button" data-i="3" aria-pressed="false">Back</button><button type="button" data-i="4" aria-pressed="false">Left</button>
+        <span class="mono">Drag to turn</span>
+      </div>
+    </figure>
+    <div class="steps" id="steps">
+      <article class="step" data-v="0"><div class="mono">01 / 05 · Perception</div><h3>It sees in colour and depth.</h3><p>Head RGB cameras at 1920 × 1080 and 30 fps, plus Intel RealSense depth.</p><div class="chips"><span class="chip">Target</span></div></article>
+      <article class="step" data-v="1"><div class="mono">02 / 05 · Arms</div><h3>Shoulders and wrists built for reach.</h3><p>Larger shoulder joints for useful reach and payload. Spherical wrists for dexterous placement.</p><div class="chips"><span class="chip dec">Decided</span></div></article>
+      <article class="step" data-v="2"><div class="mono">03 / 05 · Power</div><h3>Swap a pack. Keep working.</h3><p>Two swappable power-tool battery packs. Replace one while the other carries the load. The runtime target is 60 minutes of mixed walking and manipulation.</p><div class="chips"><span class="chip dec">Packs decided</span><span class="chip">Runtime target</span></div></article>
+      <article class="step" data-v="3"><div class="mono">04 / 05 · Electronics</div><h3>Our electronics in every joint.</h3><p>AXIBO motor electronics throughout, designed in house in Kitchener–Waterloo.</p><div class="chips"><span class="chip dec">Decided</span></div></article>
+      <article class="step" data-v="4"><div class="mono">05 / 05 · Software</div><h3>From your hands to a trained policy.</h3><p>An SDK with teleoperation, data collection and policy-training tools, on the same robot that collected the data.</p><div class="chips"><span class="chip">In development</span></div><p class="fine">Studio photographs, retouched. Figures on this page are design targets until validation testing is complete.</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="paper">
+  <section class="sec" id="spec"><div class="wrap cols">
+    <div>
+      <div class="kick mono"><span>Data sheet</span><span>Rev. draft</span></div>
+      <h2>What a lab gets <em>in the box</em></h2>
+      <p style="margin-top:16px;max-width:46ch">Junior is built for research groups who need a full-size humanoid they can open up, change and run every day. Every line says whether it is decided or still a target, because buyers of research hardware deserve the difference.</p>
+      <div class="details">
+        <figure><div class="ph h"><img src="stills/junior_head-closeup.jpg" alt="Junior's head, close up" loading="lazy"></div><figcaption class="mono">Plate 06 · Head</figcaption></figure>
+        <figure><div class="ph v"><img src="stills/junior_hand-closeup.jpg" alt="Junior's hand and forearm, close up" loading="lazy"></div><figcaption class="mono">Plate 07 · Hand</figcaption></figure>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>System</th><th>Specification</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Power</td><td>Two swappable power-tool battery packs; swap one at a time while the other carries the load</td><td class="st"><b>Decided</b></td></tr>
+          <tr><td>Runtime</td><td>60 minutes of mixed walking and manipulation, cameras and compute running</td><td class="st">Target</td></tr>
+          <tr><td>Perception</td><td>Head RGB cameras at 1920 × 1080, 30 fps, plus Intel RealSense depth</td><td class="st">Target</td></tr>
+          <tr><td>Arms</td><td>Larger shoulder joints, spherical wrists</td><td class="st"><b>Decided</b></td></tr>
+          <tr><td>End effectors</td><td>Simple grippers with wrist cameras; modular mounting at key points</td><td class="st"><b>Decided</b></td></tr>
+          <tr><td>Electronics</td><td>AXIBO motor electronics throughout</td><td class="st"><b>Decided</b></td></tr>
+          <tr><td>Software</td><td>SDK with teleoperation, data collection and policy-training tools</td><td class="st">In development</td></tr>
+          <tr><td>Delivery</td><td>First customer units ship December 2026</td><td class="st">Scheduled</td></tr>
+          <tr><td>Price</td><td>On request</td><td class="st">Open</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div></section>
+
+  <section class="sec" id="research"><div class="wrap">
+    <div class="kick mono"><span>Research tools</span><span>Three desks</span></div>
+    <h2>From a person's hands to a <em>trained policy</em></h2>
+    <div class="three">
+      <div class="desk"><div class="mono">Desk 01</div><span class="n">1</span><h3>Teleoperation</h3><p>Drive both arms in real time to demonstrate tasks and recover from failures.</p></div>
+      <div class="desk"><div class="mono">Desk 02</div><span class="n">2</span><h3>Data collection</h3><p>Record synchronised camera, depth and joint streams, ready for training.</p></div>
+      <div class="desk"><div class="mono">Desk 03</div><span class="n">3</span><h3>Policy training</h3><p>Train and deploy vision-language-action policies on the same robot that collected the data.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<section class="mission" id="mission"><div class="wrap">
+  <div class="kick mono"><span>Mission</span><span>Kitchener–Waterloo</span></div>
+  <blockquote>Our mission is to make sure <em>Canada leads.</em></blockquote>
+  <div class="cols">
+    <figure class="filmfig">
+      <div class="ph" data-film><img src="stills/lineup.jpg" alt="Five AXIBO robots lined up under a red maple leaf; Junior steps forward" loading="lazy"><button type="button" class="play" aria-label="Play the launch film with sound"><span class="tri" aria-hidden="true"></span><span class="mono">Play the film with sound</span></button></div>
+      <figcaption class="mono"><span>The launch film · 1:49</span><span>All made in Waterloo, Canada</span></figcaption>
+    </figure>
+    <div>
+      <p>Canada trains some of the best robotics engineers in the world and then watches the hardware get built elsewhere. AXIBO exists to build it here: the joints, the electronics and the robot, designed in Kitchener–Waterloo.</p>
+      <p>A country that can build its own humanoids can decide for itself how they are used. That is the whole idea.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="paper">
+  <section class="sec"><div class="wrap cols">
+    <div>
+      <div class="kick mono"><span>Dispatches</span><span>From the desk</span></div>
+      <h2>Latest from AXIBO</h2>
+      <div class="disp" style="margin-top:18px">
+        <article><div class="d">Dec 2026</div><div><b>The launch film.</b> Five robots, eighteen months, one shop in Waterloo.</div></article>
+        <article><div class="d">Dec 2026</div><div><b>First Juniors ship.</b> The first units leave Kitchener–Waterloo for research labs.</div></article>
+        <article><div class="d">Hiring</div><div><b>Mechatronics generalists.</b> Engineers who move between mechanical and electrical design. Come build with us.</div></article>
+      </div>
+    </div>
+    <div id="reserve">
+      <div class="kick mono"><span>Reserve</span><span>Research labs</span></div>
+      <h2>Put a Junior <em>in your lab</em></h2>
+      <form id="f" novalidate>
+        <div class="two-f">
+          <label for="nm">Name<input id="nm" autocomplete="name" placeholder="Dr. Avery Chen"></label>
+          <label for="org">Institution<input id="org" autocomplete="organization" placeholder="University lab or company"></label>
+        </div>
+        <label for="em">Email<input id="em" type="email" autocomplete="email" placeholder="you@lab.edu"></label>
+        <label for="use">Main use<select id="use"><option>Manipulation research</option><option>Locomotion research</option><option>Data collection</option><option>Teaching</option><option>Other</option></select></label>
+        <button class="btn acc" type="submit">Request a reservation</button>
+        <div class="ok" id="ok" hidden>Prototype only: nothing was sent. On the live site this would go to the sales inbox.</div>
+      </form>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <svg class="big" viewBox="0 0 511 84.3" role="img" aria-label="AXIBO"><use href="#wm"/></svg>
+  <div class="foot mono"><span>43.45° N · 80.49° W</span><span>Fait au Canada · Made in Canada</span><span>© 2026 AXIBO Inc.</span></div>
+</div></footer>
+
+<dialog id="dlg" aria-label="AXIBO launch film">
+  <div class="dlg-bar mono"><span>AXIBO · Launch film · <a href="https://www.youtube.com/watch?v=_uaJH_6F8Lc" target="_blank" rel="noopener">Open on YouTube ↗</a></span><button type="button" class="mono" id="dlg-x">Close ✕</button></div>
+  <div class="dlg-box" id="dlg-box"></div>
+</dialog>
+
+<div class="switch" role="group" aria-label="Prototype controls: accent colour">
+  <span class="mono">Prototype · accent</span>
+  <button type="button" id="b-red" aria-pressed="true" aria-label="Flag red accent"><i style="background:#D52B1E"></i>Flag red</button>
+  <button type="button" id="b-orange" aria-pressed="false" aria-label="Burnt orange accent"><i style="background:#c94a17"></i>Burnt orange</button>
+</div>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* accent */
+  const setAcc = (k) => {
+    document.documentElement.setAttribute('data-acc', k);
+    $('#b-red').setAttribute('aria-pressed', String(k === 'red'));
+    $('#b-orange').setAttribute('aria-pressed', String(k === 'orange'));
+    try { localStorage.setItem('axibo-accent', k); } catch (e) {}
+  };
+  let acc = 'red';
+  try { const s = localStorage.getItem('axibo-accent'); if (s === 'orange' || s === 'red') acc = s; } catch (e) {}
+  setAcc(acc);
+  $('#b-red').addEventListener('click', () => setAcc('red'));
+  $('#b-orange').addEventListener('click', () => setAcc('orange'));
+
+  /* ticker */
+  const words = ['All made in Waterloo, Canada', 'Five robots', 'Eighteen months', 'One platform', 'Multiple embodiments', 'Junior ships December 2026'];
+  $('#tk').innerHTML = [0, 1, 2, 3].map(() => words.map((w) => '<span>' + w + '</span><span>✦</span>').join('')).join('');
+
+  /* hero film */
+  const hv = $('#hv'), hvT = $('#hv-toggle');
+  const setPlay = (on) => { if (on) { const p = hv.play(); if (p) p.catch(() => {}); } else hv.pause(); hvT.textContent = on ? 'Pause film' : 'Play film'; hvT.setAttribute('aria-pressed', String(!on)); };
+  hvT.addEventListener('click', () => setPlay(hv.paused));
+  if (still) setPlay(false);
+  const term = $('#term-t'), line = term.textContent;
+  if (!still) { term.textContent = ''; let i = 0; const tick = () => { term.textContent = line.slice(0, ++i); if (i < line.length) setTimeout(tick, 42); }; setTimeout(tick, 500); }
+
+  /* nav */
+  const nav = $('#nav'), hero = $('#top');
+  const navState = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - 70);
+
+  /* the count */
+  const count = $('#lineup'), cap = $('#cap'), num = $('#num');
+  const order = [{ k: 'north', n: 'North', d: 'Fabric' }, { k: 'clanker', n: 'Clanker', d: '' }, { k: 'clad', n: 'Clad', d: 'Rugged' }, { k: 'axle', n: 'Axle', d: 'Wheeled' }, { k: 'junior', n: 'Junior', d: 'Ships December 2026' }];
+  const marks = [0.05, 0.2, 0.35, 0.5, 0.65], finAt = 0.83;
+  const bots = Object.fromEntries($$('.bot').map((b) => [b.dataset.k, b]));
+  let cn = -1, cf = null;
+  const paintCount = (n, fin) => {
+    if (n === cn && fin === cf) return;
+    cn = n; cf = fin;
+    order.forEach((o, i) => bots[o.k].classList.toggle('in', i < n));
+    count.classList.toggle('fin', fin);
+    num.textContent = n ? String(n) : '';
+    if (n) { const o = order[n - 1]; $('#cap-name').textContent = o.n; $('#cap-no').textContent = 'No. ' + n + ' of 5'; $('#cap-d').textContent = o.d ? '· ' + o.d : ''; }
+    cap.dataset.s = fin ? 'f' : n ? 'n' : '0';
+  };
+  const countState = () => {
+    const r = count.getBoundingClientRect(), total = r.height - innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    let n = 0; marks.forEach((m, i) => { if (p >= m) n = i + 1; });
+    paintCount(n, p >= finAt);
+  };
+  if (still) { document.documentElement.classList.remove('js'); document.documentElement.classList.add('js-still'); num.textContent = '5'; }
+
+  /* reveal */
+  const reveal = $('#junior'), flash = $('#flash'), code = $('#code');
+  const flashWords = ['Open', 'Affordable', 'Safe', 'Smart', 'Curious', 'Quiet', 'Trainable', 'Private', 'Secure', 'Soft', 'Precise', 'Fast', 'Modular', 'Compact', 'Friendly'];
+  const plain = code.textContent;
+  const typed = (n) => {
+    // rebuild the markup for the first n characters of the plain text
+    const a = 'AXIBO.', b = 'JUNIOR', c = ' {\n  ', d = '// THE ONE YOU DEVELOP ON', e = '\n}';
+    let out = '', left = n;
+    for (const [txt, open, close] of [[a, '', ''], [b, '<b>', '</b>'], [c, '', ''], [d, '<span class="cm">', '</span>'], [e, '', '']]) {
+      if (left <= 0) break;
+      const part = txt.slice(0, left); left -= part.length; out += open + part + close;
+    }
+    return out + '<i class="caret" aria-hidden="true"></i>';
+  };
+  let revealed = false;
+  const runReveal = () => {
+    if (revealed) return; revealed = true;
+    code.innerHTML = '';
+    let i = 0;
+    const next = () => {
+      if (i < flashWords.length) { flash.textContent = flashWords[i++]; setTimeout(next, 115); }
+      else if (i === flashWords.length) { flash.textContent = 'Sovereign'; i++; setTimeout(next, 620); }
+      else if (i === flashWords.length + 1) { flash.textContent = '& Fun'; i++; setTimeout(next, 760); }
+      else { flash.textContent = ''; let n = 0; const type = () => { code.innerHTML = typed(++n); if (n < plain.length) setTimeout(type, 34); else reveal.classList.add('done'); }; type(); }
+    };
+    next();
+  };
+  if (still || !('IntersectionObserver' in window)) reveal.classList.add('done');
+  else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); runReveal(); } }, { threshold: 0.55 }); io.observe(reveal); }
+
+  /* turnaround */
+  const stage = $('#stage'), imgs = $$('img', stage), vbtns = $$('#views button'), steps = $$('.step'), plate = $('#plate'), pn = $('#pn');
+  const names = ['Front', 'Three-quarter', 'Right', 'Back', 'Left'];
+  let cur = 0, stepIdx = -1;
+  const show = (i) => {
+    cur = ((i % imgs.length) + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => { if (k === cur) im.loading = 'eager'; im.classList.toggle('on', k === cur); });
+    vbtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
+    plate.textContent = 'Plate 0' + (cur + 1) + ' · ' + names[cur];
+    pn.textContent = String(cur + 1);
+  };
+  vbtns.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
+  let x0 = null, i0 = 0;
+  stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; i0 = cur; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e) => { if (x0 === null) return; show(i0 + Math.round((e.clientX - x0) / (stage.clientWidth / 6))); });
+  const end = () => { x0 = null; };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); } });
+  const stepState = () => {
+    const y = innerHeight * (innerWidth >= 860 ? 0.6 : 0.82);
+    let a = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < y) a = i; });
+    if (a !== stepIdx) { stepIdx = a; show(Number(steps[a].dataset.v)); }
+  };
+
+  /* scroll loop */
+  let raf = 0;
+  const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; navState(); if (!still) countState(); stepState(); }); };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  navState(); if (!still) countState(); stepState();
+
+  /* film dialog */
+  const dlg = $('#dlg'), box = $('#dlg-box');
+  const openFilm = () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/_uaJH_6F8Lc?autoplay=1&rel=0&playsinline=1';
+    f.title = 'AXIBO launch film';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(f); hv.pause(); dlg.showModal();
+  };
+  $$('[data-film]').forEach((b) => b.addEventListener('click', openFilm));
+  dlg.addEventListener('close', () => { box.replaceChildren(); if (!still && hvT.getAttribute('aria-pressed') !== 'true') setPlay(true); });
+  $('#dlg-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); $('#ok').hidden = false; });
+}
+</script>
+</html>

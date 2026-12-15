@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AXIBO Website Prototype · v10a film beside the headline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23c8331e'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="v3/hero_poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Martian+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* BRIEF the Field edition's level of newspaper theme, plain copy, and the launch film at the top.
+   IDEA the Field edition front, with the film where the line-up was: headline, drop-cap introduction and two actions at the left, the film plate at the right.
+   THEME nameplate with place and date, folio index, double rules, folio labels, plates with register marks, figure captions, one drop cap.
+   COLOUR paper #f7f4eb, ink #191916, one accent #c8331e. TYPE Newsreader, Archivo, Martian Mono.
+   MOTION only the film plate, with a Pause button. Built by build_v10.py; rules after "this variation" are its own. */
+:root{color-scheme:light;--paper:#f7f4eb;--ink:#191916;--grey:#56544f;--line:#b9b5a9;--acc:#c8331e;--serif:Newsreader,Georgia,serif;--sans:Archivo,system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;--gutter:clamp(23px,2.55vw,42px);--step:clamp(36px,3.9vw,62px);--copy:clamp(18px,1.4vw,22px);--pp:clamp(13px,1.55vw,24px);background:#1d1e1b;padding:clamp(7px,1.45vw,28px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:1460px;padding:0 clamp(15px,3.4vw,55px);background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath opacity='.06' filter='url(%23g)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;box-shadow:0 4px 15px #0002;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.04em;text-wrap:balance}
+h1 em,h2 em,h3 em{color:var(--acc);font-style:italic;letter-spacing:-.03em}
+p,figure,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+.micro{font:400 clamp(10px,.75vw,12px)/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* nameplate: place and date, wordmark, one ask, then the index */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.place{display:flex;align-items:center;gap:14px;font:400 clamp(19px,1.6vw,25px)/1.1 var(--serif);letter-spacing:-.025em}
+.place svg{width:clamp(24px,2.05vw,33px);height:auto;aspect-ratio:1;fill:var(--acc)}
+.place .micro{display:block;margin-top:5px;color:var(--grey);font-size:10px}
+.nameplate{padding-block:clamp(24px,2.35vw,43px) clamp(20px,2vw,35px)}
+.nameplate svg{width:clamp(275px,28.6vw,435px);height:auto;color:var(--ink)}
+.ask{justify-self:end;display:inline-flex;align-items:center;gap:18px;border:1px solid var(--ink);padding:12px 16px;font:500 14px/1.15 var(--sans);transition:box-shadow .15s}
+.ask .ic{color:var(--acc);width:15px;height:15px}
+.ask:hover,.solid:hover{box-shadow:3px 3px 0 var(--acc)}
+nav.idx{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:0 18px;flex-wrap:wrap;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
+nav.idx a{display:inline-flex;align-items:center;gap:11px;min-height:39px}
+nav.idx b{color:var(--acc);font-weight:500}
+nav.idx a:hover{color:var(--acc)}
+
+/* lead */
+.lead{padding-block:clamp(28px,3.9vw,62px)}
+.issue{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,2.15vw,36px);letter-spacing:.135em;font-size:10px}
+.issue i{width:3em;height:1px;background:var(--acc)}
+h1{font-size:clamp(40px,4.75vw,72px);line-height:.98}
+h1.long{font-size:clamp(28px,3.55vw,54px);line-height:1.05;letter-spacing:-.032em;text-wrap:pretty}
+h1.long em{font-style:normal;color:var(--grey);letter-spacing:inherit}
+.intro{font:400 clamp(19px,1.56vw,24px)/1.39 var(--serif);letter-spacing:-.006em;max-width:23em;text-wrap:pretty}
+.intro.cap{margin-top:clamp(18px,1.55vw,25px)}
+.intro.cap::first-letter{float:left;padding:.075em .07em 0 0;color:var(--acc);font:400 3.04em/.82 var(--serif)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(20px,2vw,32px)}
+.solid{display:inline-flex;align-items:center;gap:22px;min-height:48px;padding:0 20px;background:var(--ink);color:var(--paper);font:500 15px/1 var(--sans);transition:box-shadow .15s}
+.solid .ic{color:#ff7857}
+.watch{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:500 15px/1 var(--sans)}
+.watch .ic{color:var(--acc);fill:currentColor;stroke:none;width:13px;height:13px}
+.watch small{font:400 11px var(--mono);color:var(--grey);letter-spacing:.04em}
+.watch:hover{color:var(--acc)}
+.under{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(18px,1.8vw,28px);padding-bottom:7px;border-bottom:1px solid var(--ink);font:500 15px/1 var(--sans)}
+.under .ic{color:var(--acc)}
+.under:hover{color:var(--acc);border-color:var(--acc)}
+
+/* plates and captions */
+.plate{position:relative;border:1px solid var(--ink);background:radial-gradient(circle,#57462818 .75px,transparent .95px) 0 0/5px 5px,#eae7dc9c;padding:var(--pp)}
+.plate.marks::after{content:"";position:absolute;inset:10px 10px auto;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg stroke='%23534f45' fill='none' stroke-width='.9'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M0 11h22M11 0v22'/%3E%3C/g%3E%3C/svg%3E") left top/18px 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg stroke='%23534f45' fill='none' stroke-width='.9'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M0 11h22M11 0v22'/%3E%3C/g%3E%3C/svg%3E") right top/18px 18px no-repeat;pointer-events:none}
+.plate.film{padding-top:clamp(36px,3vw,42px)}
+.vid{position:relative;aspect-ratio:16/9;background:#1a1a1a;border:1px solid var(--ink);overflow:hidden}
+.vid video{width:100%;height:100%;object-fit:cover}
+.pause{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--paper);padding:6px 10px;font-size:10px;letter-spacing:.1em}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font:italic 400 clamp(15px,1.25vw,19px)/1.25 var(--serif);letter-spacing:-.01em;text-align:left}
+figcaption b{font:400 clamp(9px,.69vw,10px)/1.55 var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--acc);margin-right:9px;vertical-align:2px}
+.capl{display:inline-flex;align-items:center;gap:6px;font:400 clamp(9px,.69vw,10px)/1.55 var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--grey);white-space:nowrap}
+.capl .ic{color:var(--acc);width:11px;height:11px}
+button.capl:hover,a.capl:hover{color:var(--acc)}
+
+/* sections: double rule, folio label */
+.sec{border-top:4px double var(--ink);padding-block:18px var(--step)}
+.eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:clamp(20px,2.1vw,32px)}
+.eyebrow span{display:inline-flex;align-items:center;gap:11px;color:var(--acc)}
+.eyebrow span::after{content:"";width:1px;height:1.25em;background:var(--line)}
+.eyebrow::after{content:"";order:2;flex:1;height:1px;background:var(--line);margin-left:6px}
+.eyebrow small{order:3;font:inherit;color:var(--grey);margin-left:6px}
+.story{display:grid;grid-template-columns:1.13fr 1fr;gap:6%;align-items:end;margin-bottom:clamp(20px,2.2vw,32px)}
+.story h2,.specs h2,.reserve h2{font-size:clamp(40px,5vw,76px);line-height:.98}
+.story p{font:400 clamp(17px,1.32vw,20px)/1.39 var(--serif);text-wrap:pretty}
+.chapters{display:grid;grid-template-columns:repeat(3,1fr)}
+.chapters>div{padding-right:var(--gutter)}
+.chapters>div+div{padding-left:var(--gutter);border-left:1px solid var(--line)}
+.chapters>div:last-child{padding-right:0}
+.chapters .micro{display:block;color:var(--acc);margin-bottom:10px}
+.chapters h3{font-size:clamp(30px,3.07vw,47px);line-height:1.02;margin-bottom:12px;letter-spacing:-.035em}
+.chapters p{font:400 var(--copy)/1.39 var(--serif);text-wrap:pretty}
+.chapters .n{font:italic 400 clamp(72px,8.6vw,132px)/.86 var(--serif);color:var(--acc);letter-spacing:-.05em;margin-bottom:14px}
+
+/* the five */
+.lineup .plate{padding-bottom:0}
+.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:end;justify-items:center;height:clamp(200px,31vw,470px);padding-top:clamp(22px,2.4vw,34px)}
+.bot{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.bot::before{content:"";position:absolute;left:4%;right:4%;bottom:-1%;height:4%;background:radial-gradient(closest-side,rgba(25,25,22,.32),rgba(25,25,22,0))}
+.bot img{position:relative;height:88%;width:auto;max-width:none;filter:grayscale(1) contrast(1.06);mix-blend-mode:multiply;transition:filter .2s}
+.bot.jr img{height:100%;filter:none;mix-blend-mode:normal}
+@media(hover:hover){.bot:not(.jr):hover img{filter:none;mix-blend-mode:normal}}
+.names{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;height:clamp(34px,3.25vw,48px);margin:0 calc(var(--pp)*-1);padding:0 var(--pp);border-top:1px solid var(--ink);background:var(--paper);font-size:clamp(8px,.73vw,11px)}
+.names .jr{color:var(--acc);font-weight:500}
+.names .jr::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:.15em}
+
+/* Junior */
+.split{display:grid;grid-template-columns:49% 46%;justify-content:space-between;align-items:center}
+.portrait img{width:100%;height:auto;aspect-ratio:1.41;object-fit:cover;border:1px solid var(--ink)}
+.profile h2{font-size:clamp(64px,7.5vw,118px);line-height:.92}
+.profile h2 em{display:block;font-size:.42em;line-height:1.08;margin-top:.22em;letter-spacing:-.025em}
+.profile p{font:400 var(--copy)/1.39 var(--serif);max-width:25em;margin-top:.85em;text-wrap:pretty}
+.turnfig .plate{padding-bottom:0}
+.turn{position:relative;aspect-ratio:4/5;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.turn img{position:absolute;left:0;right:0;top:5%;height:91%;width:100%;object-fit:contain;object-position:50% 100%;opacity:0;-webkit-user-drag:none;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(25,25,22,.26))}
+.turn img.on{opacity:1}
+.turn .calls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .15s linear}
+.turn:not([data-v="0"]) .calls{opacity:0}
+.views{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:clamp(40px,3.25vw,48px);margin:0 calc(var(--pp)*-1);padding:6px var(--pp);border-top:1px solid var(--ink);background:var(--paper)}
+.views button{font:400 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:7px 9px}
+.views button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.six li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 var(--sans)}
+.six li:first-child{border-top:2px solid var(--ink)}
+.six i{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:700 11px/22px var(--sans);font-style:normal;text-align:center}
+
+/* data sheet */
+.specs{display:grid;grid-template-columns:1fr 1.3fr;gap:6%;align-items:start}
+.specs>div>p,.reserve>div>p{font:400 var(--copy)/1.39 var(--serif);max-width:24em;margin-top:.7em;text-wrap:pretty}
+.specs .solid{margin-top:clamp(20px,2vw,30px)}
+.sheet .hd{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:2px solid var(--ink);color:var(--grey)}
+.sheet .r{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.sheet dt{font:600 14px/1.4 var(--sans)}
+.sheet dd{font:400 14.5px/1.4 var(--sans)}
+.sheet .st{font:400 10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+.sheet .st.d{color:var(--acc)}
+.keyline{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;color:var(--grey);font-size:10px;letter-spacing:.08em}
+.keyline b{color:var(--acc);font-weight:400}
+
+/* mission */
+.future h2{font-size:clamp(34px,4.55vw,69px);line-height:1.02;text-align:center;max-width:17em;margin:clamp(24px,3vw,46px) auto}
+.columns{display:grid;grid-template-columns:repeat(2,1fr);border-block:1px solid var(--line);padding-block:var(--gutter)}
+.columns article{padding-right:var(--gutter)}
+.columns article+article{border-left:1px solid var(--line);padding:0 0 0 var(--gutter)}
+.columns h3,.closing h3,.hire h3{font:500 10.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.columns h3{color:var(--acc)}
+.columns p,.hire p{font:400 var(--copy)/1.39 var(--serif);margin-top:12px;text-wrap:pretty}
+.closing{display:grid;grid-template-columns:1fr 4.6fr;align-items:baseline;gap:var(--gutter);padding-top:var(--gutter)}
+.closing p{font:italic 400 clamp(21px,2.05vw,32px)/1.25 var(--serif);letter-spacing:-.02em;max-width:42em}
+
+/* reserve */
+.reserve{display:grid;grid-template-columns:1fr 1.3fr;gap:6%;align-items:start}
+.hire{margin-top:clamp(24px,2.6vw,40px);padding-top:14px;border-top:1px solid var(--line);max-width:28em}
+.f{display:grid;gap:20px;padding-top:6px}
+.f label{display:grid;gap:3px;font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.f input,.f select{font:400 19px/1.3 var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:6px 0;width:100%}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--gutter)}
+.f .solid{justify-self:start}
+.ok{border-left:3px solid var(--acc);background:#eae7dc;padding:9px 12px;font-size:14.5px}
+
+footer{border-top:4px double var(--ink);padding-block:26px 30px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 34px;align-items:center}
+footer .wm{width:112px;height:auto;color:var(--ink)}
+footer p{font:400 13px/1.45 var(--sans);color:var(--grey);max-width:64ch}
+footer p b{color:var(--ink);font-weight:600}
+.proto{padding:0 0 18px;color:var(--grey);font-size:9px}
+
+dialog{border:0;padding:0;background:transparent;width:min(1200px,94vw);max-width:none;color:#f2efe9}
+dialog::backdrop{background:rgba(8,8,8,.92)}
+.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;font-size:10px}
+.dlg-bar a{text-decoration:underline;text-underline-offset:3px}
+.dlg-bar button{border:1px solid #6b675f;padding:9px 12px}
+.dlg-box{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #4a4743}
+.dlg-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+@media(max-width:1000px){
+  .chapters p,.profile p,.columns p,.specs>div>p,.reserve>div>p,.hire p{font-size:17px}
+}
+@media(max-width:760px){
+  :root{--step:32px;--gutter:22px}
+  .mast{grid-template-columns:1fr auto}
+  .nameplate{grid-column:1/-1;grid-row:1;justify-self:center;padding:22px 0 16px}
+  .nameplate svg{width:min(57vw,266px)}
+  .place,.ask{grid-row:2;border-top:3px solid var(--ink);min-height:42px}
+  .place{gap:7px;font:400 9.5px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  .place svg{width:14px}
+  .place .micro{display:none}
+  .ask{border-width:3px 0 0;padding:0;gap:6px;font-size:13px;justify-self:stretch;justify-content:flex-end}
+  .ask:hover{box-shadow:none}
+  nav.idx{border-top-width:1px;justify-content:flex-start;gap:0 16px;padding:3px 0;font-size:9.5px}
+  nav.idx a{min-height:30px;gap:6px}
+  .story,.split,.specs,.reserve,.chapters,.columns,.closing{grid-template-columns:minmax(0,1fr)}
+  .story{gap:12px}
+  .story h2,.specs h2,.reserve h2{font-size:min(11.6vw,60px)}
+  .chapters{gap:22px}
+  .chapters>div,.chapters>div+div{padding:0;border:0}
+  .chapters h3{font-size:32px;margin-bottom:7px}
+  .split{gap:24px}
+  .profile h2{font-size:min(19vw,88px)}
+  .specs,.reserve{gap:26px}
+  .sheet .r{grid-template-columns:minmax(0,1fr) auto}
+  .sheet dd:not(.st){grid-column:1/-1;grid-row:2}
+  .future h2{font-size:min(11vw,52px);margin:22px auto}
+  .columns{gap:22px}
+  .columns article,.columns article+article{padding:0;border:0}
+  .closing{gap:10px}
+  .f .two{grid-template-columns:minmax(0,1fr)}
+  footer{grid-template-columns:minmax(0,1fr)}
+  figcaption{font-size:15px;flex-wrap:wrap;gap:3px 10px}
+  .capl{flex:none}
+  .intro{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+/* ============ this variation ============ */
+.lead{display:grid;grid-template-columns:43% 53%;justify-content:space-between;align-items:center}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr);gap:22px}.lead .titles{display:contents}.lead .issue{order:-3;justify-content:center;margin:0}.lead h1{order:-2;text-align:center;font-size:min(11.4vw,64px)}.lead .filmfig{order:-1}}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wm" viewBox="0 0 511 84.3">
+      <polygon points="79.1,83.6 65.5,83.6 39.5,13.6 13.6,83.6 0,83.6 31.8,0.9 47.3,0.9" fill="currentColor"/>
+      <polygon points="171.7,41.5 202.2,83.6 187.1,83.6 162.9,49.2 138.8,83.6 123.6,83.6 154,41.5 125.4,0.9 140.3,0.9 162.9,33.5 185.6,0.9 200.5,0.9" fill="var(--acc)"/>
+      <rect x="251.9" y="0.9" width="12.9" height="82.7" fill="currentColor"/>
+      <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
+      <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
+    </symbol>
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></symbol>
+    <symbol id="leaf" viewBox="0 0 32 32"><polygon points="16,1 18.6,6.2 21.8,4.6 20.4,13.2 24.6,9.4 25.6,12.4 30.4,11.4 28.6,16.4 30.6,17.6 22.6,23.6 23.6,26.4 16.8,25.4 17,31 15,31 15.2,25.4 8.4,26.4 9.4,23.6 1.4,17.6 3.4,16.4 1.6,11.4 6.4,12.4 7.4,9.4 11.6,13.2 10.2,4.6 13.4,6.2"/></symbol>
+  </defs>
+</svg>
+<header class="mast" id="top">
+  <div class="place"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#leaf"/></svg><div>Waterloo, Canada<span class="micro">December 2026</span></div></div>
+  <a class="nameplate" href="#top" aria-label="AXIBO"><svg viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg></a>
+  <a class="ask" href="#reserve">Reserve a Junior <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a>
+  <nav class="idx micro" aria-label="In this edition">
+    <a href="#lineup"><b>A1</b> The line-up</a>
+    <a href="#junior"><b>B1</b> Junior</a>
+    <a href="#spec"><b>B2</b> Data sheet</a>
+    <a href="#research"><b>B3</b> Research tools</a>
+    <a href="#mission"><b>C1</b> Mission</a>
+    <a href="#reserve"><b>C2</b> Reserve</a>
+  </nav>
+</header>
+<main>
+  <section class="lead">
+    <div class="titles">
+      <div class="issue micro">Launch edition <i aria-hidden="true"></i><span>No. 01</span></div>
+      <h1>Five humanoids<br>in <em>eighteen months.</em></h1>
+      <div>
+        <p class="intro cap">AXIBO builds humanoid robots in Waterloo, Canada. Junior, the newest, is a research humanoid for labs.</p>
+        <div class="actions"><a class="solid" href="#junior">Meet Junior <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a><button class="watch" type="button" data-film><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg> Watch film <small>01:49</small></button></div>
+      </div>
+    </div>
+    <figure class="filmfig">
+      <div class="plate marks film">
+        <div class="vid"><video id="hv" autoplay muted loop playsinline preload="auto" poster="v3/hero_poster.jpg" src="v3/hero.mp4" aria-label="Silent clips from the AXIBO launch film"></video><button class="pause micro" id="hv-toggle" type="button" aria-pressed="false">Pause</button></div>
+      </div>
+      <figcaption><span><b>Fig. 1</b> From the launch film.</span><button class="capl" type="button" data-film>Watch with sound <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></button></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="lineup">
+    <div class="eyebrow micro"><span>A1</span> The line-up</div>
+    <div class="story">
+      <h2>One platform. <em>Multiple embodiments.</em></h2>
+      <p>The plan was one humanoid. Eighteen months later there are five in the shop. They share one platform and come in different bodies: North wears fabric, Axle rides on wheels and Clad is the rugged one.</p>
+    </div>
+    <figure class="lineup">
+      <div class="plate marks">
+        <div class="row5">
+        <div class="bot"><img loading="lazy" decoding="async" src="v3/clanker.webp" width="422" height="1000" alt="Clanker, a black humanoid robot"></div>
+        <div class="bot"><img loading="lazy" decoding="async" src="v3/north.webp" width="456" height="1000" alt="North, a grey fabric-skinned humanoid robot"></div>
+        <div class="bot jr"><img loading="lazy" decoding="async" src="v3/junior_line.webp" width="393" height="1000" alt="Junior, a white and orange humanoid robot"></div>
+        <div class="bot"><img loading="lazy" decoding="async" src="v3/axle.webp" width="402" height="1000" alt="Axle, a humanoid upper body on a wheeled base"></div>
+        <div class="bot"><img loading="lazy" decoding="async" src="v3/clad.webp" width="432" height="1000" alt="Clad, a tan rugged humanoid robot"></div>
+        </div>
+        <ol class="names micro"><li>Clanker</li><li>North</li><li class="jr">Junior</li><li>Axle</li><li>Clad</li></ol>
+      </div>
+      <figcaption><span><b>Fig. 2</b> Five humanoids in eighteen months. Junior, in colour, is the one you can reserve.</span><span class="capl">All made in Waterloo</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec split" id="junior">
+    <figure class="portrait">
+      <img src="stills/junior_head-closeup.jpg" width="900" height="598" alt="Junior's orange head and forward-facing cameras" loading="lazy">
+      <figcaption><span><b>Fig. 3</b> Junior, studio prototype.</span><span class="capl">Photograph retouched</span></figcaption>
+    </figure>
+    <div class="profile">
+      <div class="eyebrow micro"><span>B1</span> The newest of the five</div>
+      <h2>Junior.<em>A research humanoid, built in Canada.</em></h2>
+      <p>Junior is built for research groups who need a full-size humanoid they can open up, change and run every day.</p>
+      <p>Two battery packs keep it running: change one while the other carries the load. The grippers are simple on purpose, and the mounts are modular so a lab can fit its own.</p>
+      <a class="under" href="#spec">Read the data sheet <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec specs" id="spec">
+    <div>
+      <div class="eyebrow micro"><span>B2</span> Data sheet</div>
+      <h2>What a lab gets <em>in the box.</em></h2>
+      <p>Every line says whether it is decided or still a target. Figures are design targets until validation testing is complete.</p>
+      <a class="solid" href="#reserve">Reserve a Junior <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+    <dl class="sheet" id="sheet">
+      <div class="hd micro"><span>Junior · research model</span><span>Rev. draft</span></div>
+      <div class="r"><dt>Power</dt><dd>Two swappable power-tool battery packs; swap one while the other carries the load</dd><dd class="st d">▲ Decided</dd></div>
+      <div class="r"><dt>Runtime</dt><dd>60 minutes of mixed walking and manipulation, cameras and compute running</dd><dd class="st">◆ Target</dd></div>
+      <div class="r"><dt>Perception</dt><dd>Head RGB cameras at 1920 × 1080, 30 fps, plus Intel RealSense depth</dd><dd class="st">◆ Target</dd></div>
+      <div class="r"><dt>Arms</dt><dd>Larger shoulder joints, spherical wrists</dd><dd class="st d">▲ Decided</dd></div>
+      <div class="r"><dt>End effectors</dt><dd>Simple grippers with wrist cameras; modular mounting at key points</dd><dd class="st d">▲ Decided</dd></div>
+      <div class="r"><dt>Electronics</dt><dd>AXIBO motor electronics throughout</dd><dd class="st d">▲ Decided</dd></div>
+      <div class="r"><dt>Software</dt><dd>SDK with teleoperation, data collection and policy-training tools</dd><dd class="st">● In development</dd></div>
+      <div class="r"><dt>Delivery</dt><dd>First customer units ship December 2026</dd><dd class="st">○ Scheduled</dd></div>
+      <div class="r"><dt>Price</dt><dd>On request</dd><dd class="st">○ Open</dd></div>
+      <div class="keyline micro"><span><b>▲</b> Decided</span><span>◆ Target</span><span>● In development</span><span>○ Scheduled or open</span></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="research">
+    <div class="eyebrow micro"><span>B3</span> Research tools<small>In development</small></div>
+    <div class="chapters">
+      <div><span class="micro">01</span><h3>Teleoperation.</h3><p>Drive both arms in real time to demonstrate tasks and recover from failures.</p></div>
+      <div><span class="micro">02</span><h3>Data collection.</h3><p>Record synchronised camera, depth and joint streams, ready for training.</p></div>
+      <div><span class="micro">03</span><h3>Policy training.</h3><p>Train and deploy vision-language-action policies on the same robot that collected the data.</p></div>
+    </div>
+  </section>
+
+  <section class="sec future" id="mission">
+    <div class="eyebrow micro"><span>C1</span> Mission</div>
+    <h2>Our mission is to make sure <em>Canada leads.</em></h2>
+    <div class="columns">
+      <article><h3>Today</h3><p>Canada trains some of the best robotics engineers in the world and then watches the hardware get built elsewhere.</p></article>
+      <article><h3>Our answer</h3><p>AXIBO exists to build it here: the joints, the electronics and the robot, designed in Kitchener–Waterloo.</p></article>
+    </div>
+    <div class="closing"><h3>The idea</h3><p>A country that can build its own humanoids can decide for itself how they are used.</p></div>
+  </section>
+
+  <section class="sec reserve" id="reserve">
+    <div>
+      <div class="eyebrow micro"><span>C2</span> Reserve</div>
+      <h2>Put a Junior <em>in your lab.</em></h2>
+      <p>First units ship in December 2026. Price on request.</p>
+      <div class="hire"><h3>Hiring</h3><p>Mechatronics generalists: engineers who move between mechanical and electrical design. Come build with us.</p></div>
+    </div>
+    <form class="f" id="f" novalidate>
+      <div class="two">
+        <label for="nm">Name<input id="nm" autocomplete="name" placeholder="Dr. Avery Chen"></label>
+        <label for="org">Institution<input id="org" autocomplete="organization" placeholder="University lab or company"></label>
+      </div>
+      <label for="em">Email<input id="em" type="email" autocomplete="email" placeholder="you@lab.edu"></label>
+      <label for="use">Main use<select id="use"><option>Manipulation research</option><option>Locomotion research</option><option>Data collection</option><option>Teaching</option><option>Other</option></select></label>
+      <button class="solid" type="submit">Request a reservation <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></button>
+      <div class="ok" id="ok" hidden>Prototype only: nothing was sent. On the live site this would go to the sales inbox.</div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <svg class="wm" viewBox="0 0 511 84.3" role="img" aria-label="AXIBO"><use href="#wm"/></svg>
+  <p><b>About the pictures.</b> Studio photographs are retouched. The launch film was made with real footage of prototype robots. Generative AI was used to enhance lighting and set design.</p>
+  <a class="capl" href="#top">Back to top <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
+</footer>
+<p class="proto micro">Prototype · draft copy · not live</p>
+
+<dialog id="dlg" aria-label="AXIBO launch film">
+  <div class="dlg-bar micro"><span>AXIBO · Launch film · <a href="https://www.youtube.com/watch?v=_uaJH_6F8Lc" target="_blank" rel="noopener">Open on YouTube</a></span><button type="button" class="micro" id="dlg-x">Close ✕</button></div>
+  <div class="dlg-box" id="dlg-box"></div>
+</dialog>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the film: the one thing that moves, and it can be paused */
+  const hv = $('#hv'), hvT = $('#hv-toggle');
+  const setPlay = (on) => {
+    if (on) { const p = hv.play(); if (p) p.catch(() => {}); } else hv.pause();
+    hvT.textContent = on ? 'Pause' : 'Play'; hvT.setAttribute('aria-pressed', String(!on));
+  };
+  hvT.addEventListener('click', () => setPlay(hv.paused));
+  if (still) setPlay(false);
+
+  /* Junior turnaround: only when the reader drags or presses */
+  const turn = $('#turn');
+  if (turn) {
+    const imgs = $$('img', turn), btns = $$('#views button');
+    let cur = 0;
+    const show = (i) => {
+      cur = ((i % imgs.length) + imgs.length) % imgs.length;
+      imgs.forEach((im, k) => im.classList.toggle('on', k === cur));
+      btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
+      turn.dataset.v = String(cur);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
+    let x0 = null, i0 = 0;
+    turn.addEventListener('pointerdown', (e) => { x0 = e.clientX; i0 = cur; turn.setPointerCapture(e.pointerId); });
+    turn.addEventListener('pointermove', (e) => { if (x0 === null) return; show(i0 + Math.round((e.clientX - x0) / (turn.clientWidth / 5))); });
+    const end = () => { x0 = null; };
+    turn.addEventListener('pointerup', end); turn.addEventListener('pointercancel', end);
+    turn.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); } });
+  }
+
+  /* full film, with sound */
+  const dlg = $('#dlg'), box = $('#dlg-box');
+  const openFilm = () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/_uaJH_6F8Lc?autoplay=1&rel=0&playsinline=1';
+    f.title = 'AXIBO launch film';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(f); hv.pause(); dlg.showModal();
+  };
+  $$('[data-film]').forEach((b) => b.addEventListener('click', openFilm));
+  dlg.addEventListener('close', () => { box.replaceChildren(); if (!still && hvT.getAttribute('aria-pressed') !== 'true') setPlay(true); });
+  $('#dlg-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); $('#ok').hidden = false; });
+}
+</script>
+</html>

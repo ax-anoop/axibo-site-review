@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AXIBO website · all versions</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
+<style>
+/* A plain viewer: one bar with a dropdown, and the chosen version below it. The versions themselves are untouched files. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#141414;color:#f2efe9;font:13px/1.3 ui-monospace,"SF Mono",Menlo,monospace}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid #3a3835}
+label{letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#a8a39a}
+select,button,a.b{font:inherit;color:#f2efe9;background:#1e1e1d;border:1px solid #4a4743;border-radius:0;min-height:32px;padding:5px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+select{max-width:100%;min-width:0;flex:0 1 330px;padding-right:6px}
+button{min-width:34px;justify-content:center}
+select:hover,button:hover,a.b:hover{border-color:#f2efe9}
+select:focus-visible,button:focus-visible,a.b:focus-visible{outline:2px solid #F0473A;outline-offset:2px}
+#note{flex:1 1 0;min-width:0;color:#a8a39a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+iframe{flex:1 1 auto;min-height:0;width:100%;border:0;background:#141414}
+@media(max-width:720px){label,#note{display:none}.bar{gap:6px}select{flex:1 1 auto}}
+</style>
+
+<div class="bar">
+  <label for="v">Version</label>
+  <select id="v"></select>
+  <button id="prev" type="button" aria-label="Previous version" title="Previous version  [">‹</button>
+  <button id="next" type="button" aria-label="Next version" title="Next version  ]">›</button>
+  <span id="note"></span>
+  <a class="b" id="solo" target="_blank" rel="noopener" title="Open this version in its own tab">Open alone ↗</a>
+</div>
+<iframe id="f" title="AXIBO website version" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+
+<script>
+{
+  /* Dec 15, 2026: Anoop narrowed the dropdown to these ten and asked for names that describe the theme: theme_letter, grouped by theme.
+     `was` is the earlier link name, which still opens the same version. Add a line here for each new version. */
+  const VERSIONS = [
+    { id: 'field_a',       was: 'film-beside',   file: 'website_v10a.html',                 name: 'field_a · Film beside the headline',          note: 'Was #16. Dec 14. The Field edition front with the film in the picture plate. Plain copy.' },
+    { id: 'field_b',       was: 'film-tally',    file: 'website_v10c.html',                 name: 'field_b · Film and tally',                    note: 'Was #18. Dec 14. Film at the left; what AXIBO is and three numbers at the right. Junior shares a spread with its data sheet.' },
+    { id: 'field_c',       was: 'film-centred',  file: 'website_v10d.html',                 name: 'field_c · Film centred',                      note: 'Was #19. Dec 14. Symmetrical: film in the middle, headline centred beneath, Junior in the middle column.' },
+    { id: 'field_d',       was: 'field-first',   file: 'website_field_first.html',          name: 'field_d · Earlier edition, line-up on top',   note: 'Was #13. The earlier Field edition with a small masthead, SDK replay and the C6 launch film.' },
+    { id: 'broadsheet_a',  was: 'calmer',        file: 'website_v8.html',                   name: 'broadsheet_a · Calmer, only the film moves',  note: 'Was #14. Dec 14. The broadsheet with its layout kept. Only the film moves; each fact is printed once.' },
+    { id: 'broadsheet_b',  was: 'broadsheet',    file: 'website_v5.html',                   name: 'broadsheet_b · Original, with motion',        note: 'Was #6. Dec 14. A paper in pages: count spread, stop press, listings, coupon.' },
+    { id: 'quiet_a',       was: 'quiet',         file: 'website_v7a.html',                  name: 'quiet_a · Quiet front page',                  note: 'Was #8. Dec 14. The newspaper kept and quietened: nameplate, one lead story, column rules.' },
+    { id: 'drawing_a',     was: 'sheet',         file: 'website_v7b.html',                  name: 'drawing_a · Drawing sheet',                   note: 'Was #9. Dec 14. The portal look: ruled sheets, figure numbers, Junior with numbered balloons. Orange.' },
+    { id: 'figure_a',      was: 'figure',        file: 'website_v7c.html',                  name: 'figure_a · Standing figure',                  note: 'Was #10. Dec 14. Junior stays at the left and turns one view per section as you read.' },
+    { id: 'scroll_a',      was: 'dark',          file: 'website_v3_darkhero_backup.html',   name: 'scroll_a · Scroll story, dark film opening',  note: 'Was #3. Dec 14. Same as 4 with the full-screen film opening.' }
+  ];
+  /* Shelved on Dec 15, 2026: not in the dropdown, files untouched. To bring one back, move its line up into VERSIONS. */
+  const SHELVED = [
+    { id: 'film-across', file: 'website_v10b.html',                 name: '17 · Film across',               note: 'Dec 14. The film runs the full width under the index; the plain statement is the headline beneath it.' },
+    { id: 'film-junior', file: 'website_v10e.html',                 name: '20 · Film and Junior',           note: 'Dec 14. Two pictures at the top: the film and Junior in its own plate. Sections alternate sides.' },
+    { id: 'field',       file: 'website_field.html',                name: '15 · Field edition, in print',   note: 'A newspaper front page for the platform, Junior and the applications we plan to build.' },
+    { id: 'clean',       file: 'website_v6.html',                   name: '7 · Clean',                      note: 'Dec 14. Plain words, one column, one film shot that plays once.' },
+    { id: 'outline',     file: 'website_v7d.html',                  name: '11 · Silhouettes',               note: 'Dec 14. Five figures on one floor line; four in ink, Junior in colour.' },
+    { id: 'facts',       file: 'website_v7e.html',                  name: '12 · Fact sheet',                note: 'Dec 14. The whole site as one ruled list of facts. One photograph.' },
+    { id: 'frontpage',   file: 'website_v4.html',                   name: '5 · Front page, whole page',     note: 'Dec 14. Everything in the Dec 1 look, film in Plate 01.' },
+    { id: 'scroll',      file: 'website_v3.html',                   name: '4 · Scroll story, paper opening', note: 'Dec 14. Count to five, word flash, turnaround. Front-page opening.' },
+    { id: 'stills',      file: 'website_prototype_stills.html',     name: '2 · Dec 1 page with film stills', note: 'Dec 14. The original with robot stills and the film.' },
+    { id: 'original',    file: 'website_prototype.html',            name: '1 · Dec 1 original',             note: 'Dec 1. The first newspaper page, red or orange.' }
+  ];
+  const sel = document.getElementById('v'), frame = document.getElementById('f'), note = document.getElementById('note'), solo = document.getElementById('solo');
+  for (const v of VERSIONS) { const o = document.createElement('option'); o.value = v.id; o.textContent = v.name; sel.append(o); }
+  const index = (id) => Math.max(0, VERSIONS.findIndex((v) => v.id === id || v.was === id));
+  const show = (i, push) => {
+    const v = VERSIONS[(i + VERSIONS.length) % VERSIONS.length];
+    sel.value = v.id; note.textContent = v.note; solo.href = v.file;
+    if (frame.getAttribute('src') !== v.file) frame.setAttribute('src', v.file);
+    if (push && location.hash.slice(1) !== v.id) history.replaceState(null, '', '#' + v.id);
+    document.title = 'AXIBO website · ' + v.name;
+  };
+  const step = (d) => show(index(sel.value) + d, true);
+  sel.addEventListener('change', () => show(index(sel.value), true));
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  const keys = (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target && e.target.tagName ? e.target.tagName : '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t)) return;
+    if (e.key === '[') step(-1);
+    if (e.key === ']') step(1);
+  };
+  addEventListener('keydown', keys);
+  /* the versions are same-origin files, so the same keys work while a version has focus */
+  frame.addEventListener('load', () => { try { frame.contentWindow.addEventListener('keydown', keys); } catch (e) {} });
+  addEventListener('hashchange', () => show(index(location.hash.slice(1)), false));
+  show(index(location.hash.slice(1)), false);
+}
+</script>
+</html>
