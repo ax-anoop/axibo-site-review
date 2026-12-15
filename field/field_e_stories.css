@@ -1,0 +1,131 @@
+/* A newspaper column uses the original Field typefaces with Mono's small labels. */
+.dispatch-head,.dispatches h3,.journal h1,.journal h2 {
+  color:#242520;
+  font-family:Newsreader,Georgia,serif;
+}
+.dispatch-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:clamp(32px,3.65vw,62px);
+}
+.dispatch-head h2,.journal h1 {
+  font:400 clamp(38px,3.52vw,60px)/1.06 Newsreader,Georgia,serif;
+  letter-spacing:-.012em;
+}
+.dispatch-link,.dispatch-meta,.journal-index a,.journal-return {
+  font:400 clamp(12px,.89vw,15px)/1.5 var(--mono);
+  letter-spacing:.085em;
+  text-transform:uppercase;
+}
+.dispatch-link {
+  display:inline-flex;
+  align-items:center;
+  gap:.65em;
+  padding:8px 0 4px;
+  border-bottom:2px solid var(--acc);
+  white-space:nowrap;
+}
+.dispatch-link span {font:400 1.35em/1 Arial,sans-serif}
+.dispatch-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(20px,2.65vw,46px);
+}
+.dispatch-photo {aspect-ratio:4/3;overflow:hidden}
+.dispatch-photo img {width:100%;height:100%;object-fit:cover}
+.dispatch-photo img[src$="workbench-assembly.png"] {object-position:19% center}
+.dispatch-photo img[src$="junior_hand-closeup.jpg"] {object-position:center 57%}
+.dispatch-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.85em;
+  color:#696b67;
+  margin:clamp(17px,1.45vw,25px) 0;
+}
+.dispatch-meta span {color:#999c95}
+.dispatches h3 {
+  font-size:clamp(24px,2.03vw,35px);
+  font-weight:400;
+  line-height:1.15;
+  letter-spacing:-.008em;
+  text-wrap:pretty;
+}
+.dispatch h3+p {
+  font:400 clamp(16px,1.2vw,20px)/1.55 Archivo,Arial,sans-serif;
+  letter-spacing:0;
+  color:#555950;
+  margin-top:.75em;
+  text-wrap:pretty;
+}
+.dispatch:is(:hover,:focus-visible) h3,.dispatch-link:hover,.journal a:hover {color:var(--acc)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .dispatch-photo img {transition:transform .4s ease}
+  .dispatch:hover img {transform:scale(1.035)}
+}
+@media (min-width:761px) and (max-width:990px) {
+  .dispatch-meta {font-size:10px;letter-spacing:.05em;gap:.6em}
+}
+@media (max-width:760px) {
+  .dispatch-head {margin-bottom:24px;flex-wrap:wrap;gap:5px 12px}
+  .dispatch-head h2 {font-size:clamp(31px,8vw,42px)}
+  .dispatch-link {font-size:11px;letter-spacing:.045em;gap:.35em}
+  .dispatch-list {grid-template-columns:1fr;gap:40px}
+  .dispatch-meta {margin:17px 0 13px;font-size:11px}
+  .dispatches h3 {font-size:clamp(26px,6.75vw,32px)}
+  .dispatch h3+p {margin-top:.5em}
+}
+
+/* The full stories are one continuous issue, with a permanent link to each article. */
+.journal {
+  --paper:#fff;
+  --acc:#c63b1b;
+  --mono:"DM Mono",ui-monospace,monospace;
+  background:var(--paper);
+  color:#171815;
+}
+.journal .wrap {width:min(89%,1080px)}
+.journal header,.journal footer,.journal-index {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 25px;
+}
+.journal header {padding-block:26px;border-bottom:4px double}
+.journal .wordmark {width:clamp(112px,16vw,200px)}
+.journal h1 {font-size:clamp(46px,6vw,82px);margin:clamp(38px,5vw,70px) 0 24px;white-space:normal}
+.journal-index {justify-content:start;gap:4px 35px;margin-bottom:30px}
+.journal-index a,.journal-return {padding-block:10px}
+.journal article {border-top:1px solid;padding-block:clamp(32px,4vw,62px)}
+.journal article:last-child {padding-bottom:clamp(48px,8vw,96px)}
+.journal .dispatch-meta {margin-top:0}
+.journal h2 {
+  font-size:clamp(36px,4.1vw,62px);
+  font-weight:400;
+  line-height:1.06;
+  letter-spacing:-.023em;
+  text-wrap:balance;
+  margin-bottom:.65em;
+}
+.journal article img,.journal video {width:100%;height:auto}
+.journal figcaption {margin-top:12px;font:400 13px/1.5 var(--mono);color:#5c5f57}
+.journal .prose {max-width:680px;margin:clamp(26px,3vw,46px) auto 0}
+.journal .prose p {font:400 clamp(18px,1.5vw,21px)/1.6 Archivo,Arial,sans-serif;margin-bottom:1em;text-wrap:pretty}
+.journal .grip {display:grid;grid-template-columns:40% 1fr;gap:6%;align-items:center}
+.journal .grip .prose {margin:0}
+.journal .grip img {max-height:565px;object-fit:cover}
+.journal footer {border-color:currentColor;padding-block:24px}
+@media (max-width:760px) {
+  .journal header {padding-block:14px}
+  .journal .journal-return {font-size:11px;letter-spacing:.035em}
+  .journal .grip {display:block}
+  .journal .grip img {aspect-ratio:4/3;margin-bottom:25px}
+  .journal .dispatch-meta {margin-bottom:17px}
+  .journal-index {gap:0 24px}
+  .journal-index a {font-size:11px;letter-spacing:.035em}
+}
+@media (prefers-reduced-motion:reduce) {
+  .journal {scroll-behavior:auto}
+}

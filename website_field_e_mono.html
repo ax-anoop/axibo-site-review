@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="field/field_e.css">
   <link rel="stylesheet" href="field/field_e_drawing.css">
   <link rel="stylesheet" href="field/field_e_mono.css?v=2">
+  <link rel="stylesheet" href="field/field_e_stories.css">
   <script src="field/edition.js" defer></script>
 </head>
 <body id="top">
@@ -49,6 +50,7 @@
     <a href="#specs">Specifications</a>
     <a href="#platform">The platform</a>
     <a href="#applications">Outlook</a>
+    <a href="#stories">Stories</a>
     <button data-pricing aria-haspopup="dialog">Request pricing <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></button>
   </nav>
 </header>
@@ -226,6 +228,32 @@
     <p>A researcher might teach Junior to load a machine. A manufacturer needs that machine loaded every shift. We plan to offer the robot to developers and install complete systems for manufacturers.</p>
     <p>We expect robots for factories and homes to look quite different. We’re building the tools to manufacture both here in Waterloo.</p>
   </section>
+  <section class="wrap dispatches" id="stories" aria-labelledby="stories-title">
+    <div class="dispatch-head">
+      <h2 id="stories-title">Latest stories.</h2>
+      <a class="dispatch-link" href="website_field_e_stories.html">Read all stories <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="dispatch-list">
+      <a class="dispatch" href="website_field_e_stories.html#assembly" aria-labelledby="assembly-label">
+        <div class="dispatch-photo"><img src="stills/workbench-assembly.png" width="2162" height="1204" loading="lazy" alt="A technician holds the links of a robot joint in place while turning a screwdriver."></div>
+        <p class="dispatch-meta">Workshop <span>·</span> <time datetime="2026-12">December 2026</time></p>
+        <h3 id="assembly-label">Building a robot by hand</h3>
+        <p>Look at the hand without the screwdriver. It’s doing the part of the job we want a robot to learn.</p>
+      </a>
+      <a class="dispatch" href="website_field_e_stories.html#grippers" aria-labelledby="grippers-label">
+        <div class="dispatch-photo"><img src="stills/junior_hand-closeup.jpg" width="797" height="1200" loading="lazy" alt="The fingers and wrist of the Junior prototype."></div>
+        <p class="dispatch-meta">Engineering <span>·</span> <time datetime="2026-12">December 2026</time></p>
+        <h3 id="grippers-label">What goes on Junior’s wrist?</h3>
+        <p>A lab studying touch and a lab sorting metal parts need different tools. We want them to share the same robot.</p>
+      </a>
+      <a class="dispatch" href="website_field_e_stories.html#launch-film" aria-labelledby="film-label">
+        <div class="dispatch-photo"><img src="v3/hero_poster.jpg" width="1920" height="1080" loading="lazy" alt="A humanoid sits on a worktable in front of tall workshop windows."></div>
+        <p class="dispatch-meta">Film <span>·</span> <time datetime="2026-12">December 2026</time></p>
+        <h3 id="film-label">Five robots in 109 seconds</h3>
+        <p>From the opening shot at the worktable to the final lineup, meet the five prototypes we built in Waterloo.</p>
+      </a>
+    </div>
+  </section>
 </main>
 <footer class="wrap">
   <a href="#top" aria-label="AXIBO, back to the top"><svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg></a>
@@ -254,6 +282,13 @@
   <div class="address"><span>contact@axibo.com</span><button id="copy" aria-live="polite">Copy address</button></div>
 </dialog>
 <script>
+  // A story opened inside a review frame should leave its comparison in place.
+  if (self !== top) {
+    for (const link of document.querySelectorAll('#stories a')) {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+  }
   const views = document.querySelectorAll('.view-bar button');
   for (const button of views) {
     button.addEventListener('click', () => {
