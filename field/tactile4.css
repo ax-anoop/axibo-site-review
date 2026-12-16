@@ -1,0 +1,240 @@
+/* ==========================================================================
+   4 TACTILE VARIATIONS ON LOCKED ADAPTIVE LAB ALABASTER FOLIO
+   01 Clean  — Exact finalized Lab Alabaster (#F8F8F5) Folio
+   02 Touch  — Subtle π tactile print accents on video, Master Plan slip & CTA
+   03 Plates — #F5F4EF canvas + crisp 1.5px ink frames & 4px hard offset shadows
+   04 Card   — Full π elevated #FCFCFA stamped manifesto card + black CTA
+   ========================================================================== */
+
+.copy-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.var-num { color: var(--acc); font-weight: 500; }
+
+/* ─── 01 · ORIGINAL CLEAN (exact finalized Lab Alabaster Folio) ─── */
+[data-style="clean"] {
+  --bg: #f8f8f5;
+  --surface: #f0efe9;
+  --line: #cfcec7;
+  --line-soft: #e1e0d9;
+}
+
+/* ─── 02 · TACTILE TOUCH (subtle whisper of π print plates) ─── */
+[data-style="touch"] {
+  --bg: #f6f5f0;
+  --surface: #fcfcfa;
+  --ink: #141412;
+  --body: #3e3e3a;
+  --muted: #6c6b64;
+  --line: #c9c7be;
+  --line-soft: #dcdad1;
+}
+[data-style="touch"] .mp-strip {
+  background: #fcfcfa;
+  border: 1.5px solid #141412;
+  box-shadow: 3px 3px 0 #141412;
+  padding: 1.3cqi 1.45cqi;
+}
+[data-style="touch"] .mp-step + .mp-step { border-left-color: #dcdad1; }
+[data-style="touch"] .btn-solid {
+  border: 1.5px solid #141412;
+  box-shadow: 3px 3px 0 #141412;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.16s ease;
+}
+[data-style="touch"] .btn-solid:hover {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0 #141412;
+}
+[data-style="touch"] .btn-solid:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #141412;
+}
+[data-style="touch"] .reel-frame {
+  border: 1.5px solid #141412;
+  box-shadow: 4px 4px 0 #141412;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+[data-style="touch"] .video-block:hover .reel-frame {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 2.5px 2.5px 0 #141412;
+}
+[data-style="touch"] .video-subbar { padding-top: 0.95cqi; }
+[data-style="touch"] dialog {
+  background: #fcfcfa;
+  border: 1.5px solid #141412;
+  box-shadow: 6px 6px 0 #141412;
+}
+[data-style="touch"] .field-input { background: #fff; border: 1.5px solid #141412; }
+
+/* ─── 03 · FRAMED PLATES (balanced π Swiss print sheet) ─── */
+[data-style="plates"] {
+  --bg: #f5f4ef;
+  --surface: #fcfcfa;
+  --ink: #121210;
+  --body: #393935;
+  --muted: #65645e;
+  --line: #121210;
+  --line-soft: rgba(18, 18, 16, 0.22);
+}
+[data-style="plates"] .masthead { border-bottom: 1.5px solid #121210; }
+[data-style="plates"] main::before { background: rgba(18, 18, 16, 0.22); }
+[data-style="plates"] .mp-strip {
+  background: #fcfcfa;
+  border: 1.5px solid #121210;
+  box-shadow: 4px 4px 0 #121210;
+  padding: 1.35cqi 1.5cqi;
+}
+[data-style="plates"] .mp-head { color: #54534d; }
+[data-style="plates"] .mp-step + .mp-step { border-left-color: rgba(18, 18, 16, 0.16); }
+[data-style="plates"] .btn-solid {
+  border: 1.5px solid #121210;
+  box-shadow: 4px 4px 0 #121210;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.16s ease;
+}
+[data-style="plates"] .btn-solid:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #121210;
+}
+[data-style="plates"] .btn-solid:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #121210;
+}
+[data-style="plates"] .reel-frame {
+  border: 1.5px solid #121210;
+  box-shadow: 4px 4px 0 #121210;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+[data-style="plates"] .video-block:hover .reel-frame {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 2.5px 2.5px 0 #121210;
+}
+[data-style="plates"] .video-subbar { padding-top: 0.95cqi; color: #54534d; }
+[data-style="plates"] .stage-col { gap: 2.35cqi; }
+[data-style="plates"] .stage-lower {
+  background: #f9f8f4;
+  border: 1.5px solid #121210;
+  box-shadow: 4px 4px 0 #121210;
+  padding: 1.15cqi 1.1cqi 1.05cqi;
+  gap: 0.9cqi;
+}
+[data-style="plates"] .drawing-stage { height: 22.8cqi; }
+[data-style="plates"] .tl-dot { background: #f9f8f4; border-color: #54534d; }
+[data-style="plates"] .tl-track::before { background: rgba(18, 18, 16, 0.28); }
+[data-style="plates"] .robot-btn:first-child .tl-track::before {
+  background: linear-gradient(90deg, var(--acc), rgba(18, 18, 16, 0.28));
+}
+[data-style="plates"] dialog {
+  background: #fcfcfa;
+  border: 1.5px solid #121210;
+  box-shadow: 6px 6px 0 #121210;
+}
+[data-style="plates"] .field-input { background: #fff; border: 1.5px solid #121210; }
+
+/* ─── 04 · PRINT CARD (full π elevated #FCFCFA stamped card + solid ink-black CTA) ─── */
+[data-style="card"] {
+  --bg: #f5f4ef;
+  --surface: #fcfcfa;
+  --ink: #111110;
+  --body: #363632;
+  --muted: #62615b;
+  --line: #111110;
+  --line-soft: rgba(17, 17, 16, 0.18);
+}
+[data-style="card"] .masthead { border-bottom: 1.5px solid #111110; }
+[data-style="card"] main {
+  grid-template-columns: 42cqi minmax(0, 1fr);
+}
+[data-style="card"] main::before { display: none; }
+[data-style="card"] .copy-col { padding-right: 3.4cqi; }
+[data-style="card"] .copy-card {
+  background: #fcfcfa;
+  border: 1.5px solid #111110;
+  box-shadow: 5px 5px 0 #111110;
+  padding: 2.5cqi 2.4cqi 2.4cqi;
+}
+[data-style="card"] .copy-head { margin-top: 0; }
+[data-style="card"] h1 { font-size: clamp(31px, 3.45cqi, 66px); }
+[data-style="card"] .opening { margin-top: 2cqi; font-size: clamp(11px, 0.93cqi, 17px); line-height: 1.7; }
+[data-style="card"] .mp-strip {
+  margin-top: 2.15cqi;
+  border-top: 1px solid rgba(17, 17, 16, 0.22);
+  border-bottom: 1px solid rgba(17, 17, 16, 0.22);
+  padding: 1.2cqi 0;
+  gap: 0.95cqi;
+}
+[data-style="card"] .mp-step .t { font-size: clamp(10px, 0.83cqi, 15px); }
+[data-style="card"] .actions { margin-top: 2.1cqi; width: 100%; }
+[data-style="card"] .btn-solid {
+  background: #111110;
+  color: #ffffff;
+  border: 1.5px solid #111110;
+  box-shadow: 3.5px 3.5px 0 var(--acc);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.16s ease;
+}
+[data-style="card"] .btn-solid:hover {
+  background: var(--acc);
+  border-color: #111110;
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 2px 2px 0 #111110;
+}
+[data-style="card"] .btn-solid:active {
+  transform: translate(3.5px, 3.5px);
+  box-shadow: 0 0 0 #111110;
+}
+[data-style="card"] .stage-col { padding-left: 0; gap: 2.5cqi; }
+[data-style="card"] .reel-frame {
+  border: 1.5px solid #111110;
+  box-shadow: 5px 5px 0 #111110;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+[data-style="card"] .video-block:hover .reel-frame {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 3.5px 3.5px 0 #111110;
+}
+[data-style="card"] .video-subbar { padding-top: 1cqi; color: #55544e; }
+[data-style="card"] .drawing-stage { height: 24.4cqi; }
+[data-style="card"] .tl-dot { background: #f5f4ef; border-color: #55544e; }
+[data-style="card"] .tl-track::before { background: rgba(17, 17, 16, 0.28); }
+[data-style="card"] .robot-btn:first-child .tl-track::before {
+  background: linear-gradient(90deg, var(--acc), rgba(17, 17, 16, 0.28));
+}
+[data-style="card"] dialog {
+  background: #fcfcfa;
+  border: 1.5px solid #111110;
+  box-shadow: 6px 6px 0 #111110;
+}
+[data-style="card"] .field-input { background: #fff; border: 1.5px solid #111110; }
+[data-style="card"] dialog .btn-solid { box-shadow: 3px 3px 0 var(--acc); }
+
+/* ─── MOBILE OVERRIDES (keep exact 390x664 single-screen 100dvh fit on all 4 styles!) ─── */
+@media (max-width: 920px) {
+  [data-style="touch"] .mp-strip,
+  [data-style="plates"] .mp-strip {
+    padding: 8px 10px;
+    box-shadow: 2.5px 2.5px 0 #121210;
+  }
+  [data-style="plates"] .stage-lower {
+    padding: 8px 6px 7px;
+    box-shadow: 3px 3px 0 #121210;
+  }
+  [data-style="card"] main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  [data-style="card"] .copy-col { padding-right: 0; }
+  [data-style="card"] .copy-card {
+    padding: 13px 14px 14px;
+    box-shadow: 3.5px 3.5px 0 #111110;
+  }
+  [data-style="card"] h1 { font-size: clamp(22px, min(6.2vw, 3.8dvh), 30px); }
+  [data-style="card"] .opening { margin-top: 8px; font-size: clamp(10px, min(2.7vw, 1.58dvh), 12px); line-height: 1.44; }
+  [data-style="card"] .mp-strip { margin-top: 9px; padding: 7px 0; gap: 5px; }
+  [data-style="card"] .mp-step .t { font-size: clamp(9.2px, 2.5vw, 10.8px); }
+  [data-style="card"] .actions { margin-top: 10px; }
+  [data-style="card"] .btn-solid { height: 34px; box-shadow: 2.5px 2.5px 0 var(--acc); }
+  [data-style="card"] .drawing-stage { height: auto; }
+  [data-style="plates"] .drawing-stage { height: auto; }
+}
