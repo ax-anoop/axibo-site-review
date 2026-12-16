@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>AXIBO · Final 4 Variations (Spacing & Video Framing)</title>
+  <title>AXIBO · Vote on Final 4 Variations</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <style>
     @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -12,7 +12,8 @@
     @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
     :root{
       --bg:#f8f8f6;--card:#ffffff;--ink:#151515;--soft:#52524e;--muted:#767670;
-      --line:#e2e2dd;--acc:#D52B1E;--sans:"Archivo",-apple-system,sans-serif;--mono:"DM Mono",monospace;
+      --line:#e2e2dd;--line-strong:#c9c9c3;--acc:#D52B1E;--acc-hover:#B52217;
+      --sans:"Archivo",-apple-system,sans-serif;--mono:"DM Mono",monospace;
     }
     *{box-sizing:border-box}
     html,body{height:100%;margin:0}
@@ -22,47 +23,110 @@
       -webkit-font-smoothing:antialiased;
     }
     header{
-      display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
       padding-bottom:clamp(10px,1.5vh,16px);border-bottom:1px solid var(--line);margin-bottom:clamp(12px,1.8vh,20px);
     }
     .brand{display:inline-flex;align-items:center;gap:14px}
     .wm{width:100px;height:auto}
     h1{margin:0;font:500 clamp(16px,1.35vw,20px)/1.1 var(--sans);letter-spacing:-0.03em}
-    .hint{font:400 11.5px/1.3 var(--mono);color:var(--muted)}
+
+    .poll-summary{position:relative;text-align:right;font:400 12px/1.35 var(--mono);letter-spacing:-0.02em}
+    .poll-summary summary{cursor:pointer;list-style:none;white-space:nowrap;color:var(--ink)}
+    .poll-summary summary::-webkit-details-marker{display:none}
+    .poll-summary summary::after{
+      content:"i";display:inline-grid;place-items:center;width:1.25em;height:1.25em;
+      border:1px solid var(--line-strong);border-radius:50%;margin-left:.55em;
+      color:var(--muted);font:italic bold .85em/1 Georgia,serif;
+    }
+    .poll-summary summary:hover{color:var(--acc)}
+    .poll-summary details div{
+      position:absolute;right:0;top:calc(100% + 6px);z-index:10;background:#fff;
+      box-shadow:0 8px 28px rgba(0,0,0,.12);border:1px solid var(--line-strong);
+      padding:13px 15px;width:min(330px,90vw);font:400 13px/1.5 var(--sans);
+      text-align:left;letter-spacing:0;color:var(--soft);
+    }
+    .poll-sub{margin:3px 0 0;color:var(--muted);font-size:11px}
+
     .grid{
       flex:1;min-height:0;
       display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);
       align-items:start;
     }
-    .card{
+    article.card{
       background:var(--card);border:1px solid var(--line);
-      display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);
-      text-decoration:none;color:inherit;overflow:hidden;
-      transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+      display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);
+      overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease;
     }
-    .card:hover{border-color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.07);transform:translateY(-2px)}
-    .thumb{
+    article.card:hover{border-color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+    .thumb-link{
       aspect-ratio:16/10;width:100%;overflow:hidden;border-right:1px solid var(--line);background:#fff;
-      display:flex;align-items:center;justify-content:center;
+      display:flex;align-items:center;justify-content:center;text-decoration:none;
     }
-    .thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-    .meta{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+    .thumb-link img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .24s ease}
+    article.card:hover .thumb-link img{transform:scale(1.015)}
+
+    .meta{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+    .info-link{text-decoration:none;color:inherit;display:block}
     .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .num{font:500 10.5px/1 var(--mono);color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
     .tag{font:400 10.5px/1 var(--mono);color:var(--muted)}
-    h2{margin:4px 0 6px;font:500 clamp(19px,1.5vw,23px)/1.08 var(--sans);letter-spacing:-0.035em}
-    p{margin:0;font:400 12.5px/1.5 var(--mono);letter-spacing:-0.02em;color:var(--soft)}
-    .open{margin-top:8px;font:500 11.5px/1 var(--mono);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
-    .card:hover .open{color:var(--acc)}
+    h2{margin:5px 0 6px;font:500 clamp(19px,1.5vw,23px)/1.08 var(--sans);letter-spacing:-0.035em;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+    h2 .arrow{font:400 14px/1 var(--mono);color:var(--acc)}
+    .info-link:hover h2{color:var(--acc)}
+    .desc{margin:0;font:400 12px/1.5 var(--mono);letter-spacing:-0.02em;color:var(--soft)}
+
+    /* Voting controls per card */
+    .card-foot{
+      padding-top:10px;border-top:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .votes{display:flex;gap:6px;flex:1}
+    .votes button{
+      flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      height:36px;padding:0 10px;border:1px solid var(--line-strong);border-radius:3px;
+      background:#fff;color:#262623;font:400 12px/1 var(--mono);letter-spacing:-0.02em;
+      cursor:pointer;touch-action:manipulation;transition:border-color .15s ease,color .15s ease,background .15s ease;
+    }
+    .votes button::before{
+      content:"";height:1.15em;width:1.15em;background:currentColor;flex:none;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.65'%3E%3Cpath d='M7 10H3v11h4zm0 0 4-5 1-3h1c2 0 2.6 1.6 2.1 3.6L14 9h5.6a2 2 0 0 1 2 2.4l-1.7 8a2 2 0 0 1-2 1.6H7'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.65'%3E%3Cpath d='M7 10H3v11h4zm0 0 4-5 1-3h1c2 0 2.6 1.6 2.1 3.6L14 9h5.6a2 2 0 0 1 2 2.4l-1.7 8a2 2 0 0 1-2 1.6H7'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .votes button:last-child::before{transform:rotate(180deg)}
+    .votes button strong{font-weight:500}
+    .votes button:hover:enabled{border-color:var(--acc);color:var(--acc)}
+    .votes button:disabled{cursor:default;color:#787872}
+    .votes button[aria-busy="true"]{cursor:wait}
+    .votes button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+    .votes button:focus-visible,.thumb-link:focus-visible,.info-link:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
     footer{
       margin-top:clamp(10px,1.5vh,16px);padding-top:10px;border-top:1px solid var(--line);
       display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
       font:400 11px/1.3 var(--mono);color:var(--muted);
     }
     footer strong{color:var(--ink);font-weight:500}
-    @media(max-width:1100px){.card{grid-template-columns:1fr}.thumb{border-right:0;border-bottom:1px solid var(--line)}}
-    @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+    #vote-toast{
+      position:fixed;z-index:20;left:50%;bottom:14px;transform:translateX(-50%);
+      background:#151515;color:#fff;padding:10px 16px;font:400 12.5px/1.2 var(--mono);
+      max-width:92vw;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.22);
+    }
+    #vote-toast:empty{display:none}
+
+    @media(max-width:1120px){
+      html,body{height:auto}
+      .grid{flex:none;min-height:auto}
+      article.card{grid-template-columns:1fr;overflow:visible}
+      .thumb-link{border-right:0;border-bottom:1px solid var(--line)}
+    }
+    @media(max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .poll-summary{text-align:left}
+      .poll-summary details div{left:0;right:auto}
+    }
   </style>
+  <script src="field/final-votes.js?v=1" defer></script>
 </head>
 <body>
   <header>
@@ -74,64 +138,99 @@
         <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
         <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
       </svg>
-      <h1>Final 4 variations · wider space &amp; video framing</h1>
+      <h1>Final 4 variations · vote</h1>
     </div>
-    <div class="hint">Click any variation to open · Press 1 / 2 / 3 / 4 or ← / → inside to switch</div>
+    <div class="poll-summary">
+      <details>
+        <summary><strong id="vote-total">–</strong> votes · <strong id="browser-total">–</strong> <span id="browser-label">voting browsers tracked</span></summary>
+        <div>Only votes for these four Final variations count here. Each voting browser is counted once across all four designs. One Like or Dislike per design; votes are final.</div>
+      </details>
+      <p class="poll-sub">Click any preview to open full-size · Like or Dislike below</p>
+    </div>
   </header>
 
   <main class="grid">
-    <a class="card" href="website_final.html?view=pill">
-      <div class="thumb"><img src="field/final-pill.jpg" alt="Variation 1: Pill floating video card"></div>
+    <article class="card" data-design="pill">
+      <a class="thumb-link" href="website_final.html?view=pill">
+        <img src="field/final-pill.jpg" alt="Variation 1: Pill floating video card">
+      </a>
       <div class="meta">
-        <div>
+        <a class="info-link" href="website_final.html?view=pill">
           <div class="row"><span class="num">01 · Pill</span><span class="tag">Floating reel card</span></div>
-          <h2>Pill</h2>
-          <p>Wider horizontal split with calmer vertical spacing and a larger, refined live video bubble hovering above the robots.</p>
+          <h2>Pill <span class="arrow">↗</span></h2>
+          <p class="desc">Wider split with calmer vertical spacing and a larger, refined live video bubble hovering above the robots.</p>
+        </a>
+        <div class="card-foot">
+          <div class="votes" role="group">
+            <button type="button" disabled><span>Like</span><strong>–</strong></button>
+            <button type="button" disabled><span>Dislike</span><strong>–</strong></button>
+          </div>
         </div>
-        <span class="open">Open Pill →</span>
       </div>
-    </a>
+    </article>
 
-    <a class="card" href="website_final.html?view=strip">
-      <div class="thumb"><img src="field/final-strip.jpg" alt="Variation 2: Strip panoramic video banner"></div>
+    <article class="card" data-design="strip">
+      <a class="thumb-link" href="website_final.html?view=strip">
+        <img src="field/final-strip.jpg" alt="Variation 2: Strip panoramic video banner">
+      </a>
       <div class="meta">
-        <div>
+        <a class="info-link" href="website_final.html?view=strip">
           <div class="row"><span class="num">02 · Strip</span><span class="tag">Panoramic window</span></div>
-          <h2>Strip</h2>
-          <p>Full-column widescreen cinema strip aligned flush over the 5-robot drawing stage — architectural symmetry, zero floating box.</p>
+          <h2>Strip <span class="arrow">↗</span></h2>
+          <p class="desc">Full-column widescreen cinema strip aligned flush over the 5-robot drawing stage — zero floating box.</p>
+        </a>
+        <div class="card-foot">
+          <div class="votes" role="group">
+            <button type="button" disabled><span>Like</span><strong>–</strong></button>
+            <button type="button" disabled><span>Dislike</span><strong>–</strong></button>
+          </div>
         </div>
-        <span class="open">Open Strip →</span>
       </div>
-    </a>
+    </article>
 
-    <a class="card" href="website_final.html?view=inline">
-      <div class="thumb"><img src="field/final-inline.jpg" alt="Variation 3: Inline live video button"></div>
+    <article class="card" data-design="inline">
+      <a class="thumb-link" href="website_final.html?view=inline">
+        <img src="field/final-inline.jpg" alt="Variation 3: Inline live video button">
+      </a>
       <div class="meta">
-        <div>
+        <a class="info-link" href="website_final.html?view=inline">
           <div class="row"><span class="num">03 · Inline</span><span class="tag">Pure robot stage</span></div>
-          <h2>Inline</h2>
-          <p>Live autoplaying video preview right beside Reserve Junior (no duplicate watch link), leaving the entire right side to giant robots.</p>
+          <h2>Inline <span class="arrow">↗</span></h2>
+          <p class="desc">Live autoplaying video preview right beside Reserve Junior, leaving the entire right side to giant robots.</p>
+        </a>
+        <div class="card-foot">
+          <div class="votes" role="group">
+            <button type="button" disabled><span>Like</span><strong>–</strong></button>
+            <button type="button" disabled><span>Dislike</span><strong>–</strong></button>
+          </div>
         </div>
-        <span class="open">Open Inline →</span>
       </div>
-    </a>
+    </article>
 
-    <a class="card" href="website_final.html?view=theater">
-      <div class="thumb"><img src="field/final-theater.jpg" alt="Variation 4: Theater full-width horizontal runway"></div>
+    <article class="card" data-design="theater">
+      <a class="thumb-link" href="website_final.html?view=theater">
+        <img src="field/final-theater.jpg" alt="Variation 4: Theater full-width horizontal runway">
+      </a>
       <div class="meta">
-        <div>
+        <a class="info-link" href="website_final.html?view=theater">
           <div class="row"><span class="num">04 · Theater</span><span class="tag">Full-width runway</span></div>
-          <h2>Theater</h2>
-          <p>Maximum horizontal sweep: wide story + crisp 16:9 live film plate on top, full-screen 5-robot drawing runway across the bottom.</p>
+          <h2>Theater <span class="arrow">↗</span></h2>
+          <p class="desc">Maximum horizontal sweep: wide story + crisp 16:9 live film plate on top, full-screen 5-robot runway below.</p>
+        </a>
+        <div class="card-foot">
+          <div class="votes" role="group">
+            <button type="button" disabled><span>Like</span><strong>–</strong></button>
+            <button type="button" disabled><span>Dislike</span><strong>–</strong></button>
+          </div>
         </div>
-        <span class="open">Open Theater →</span>
       </div>
-    </a>
+    </article>
   </main>
 
   <footer>
-    <span>All four share: <strong>Pure white Drawing aesthetic</strong> · <strong>Archivo + DM Mono</strong> · <strong>Waterloo banner</strong> · <strong>Borderless Master Plan (0/1/2)</strong></span>
-    <span>No scrolling · Desktop &amp; mobile checked</span>
+    <span>Shared counts refresh every minute · Press <strong>1 / 2 / 3 / 4</strong> or <strong>← / →</strong> inside any full-size view to switch</span>
+    <span>One vote per design per browser · Votes are final</span>
   </footer>
+  <output id="vote-toast" role="status"></output>
 </body>
 </html>

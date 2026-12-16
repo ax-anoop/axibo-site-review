@@ -9,14 +9,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <link rel="preload" as="font" href="field/archivo.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="field/dm-mono-400.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="field/final.css?v=3">
+  <link rel="stylesheet" href="field/final.css?v=4">
   <script>
     (function(){
       var v = new URLSearchParams(location.search).get('view');
       document.documentElement.dataset.view = ['pill','strip','inline','theater'].indexOf(v) > -1 ? v : 'pill';
     })();
   </script>
-  <script src="field/final.js?v=3" defer></script>
+  <script src="field/final.js?v=4" defer></script>
+  <script src="field/final-votes.js?v=1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -52,6 +53,7 @@
     <a href="website_field_e_careers.html?v=3" target="_blank" rel="noopener">Careers</a>
     <button type="button" data-open="contact" aria-haspopup="dialog">Contact</button>
     <button type="button" data-open="reserve" aria-haspopup="dialog">Reserve</button>
+    <a class="nav-vote" id="vote-open" href="website_final_compare.html" aria-haspopup="dialog">Vote</a>
   </nav>
 </header>
 
@@ -330,5 +332,24 @@
     </div>
   </div>
 </dialog>
+<!-- 7. VOTE MODAL -->
+<dialog id="dlg-vote" aria-labelledby="vote-title">
+  <div class="dlg-head">
+    <span class="dlg-kicker"><svg viewBox="0 0 32 32"><use href="#leaf"/></svg>Final 4 Variations · Review</span>
+    <button type="button" class="dlg-close" data-close aria-label="Close voting dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  </div>
+  <div class="dlg-body">
+    <h2 class="dlg-title" id="vote-title">Vote on <span id="vote-design-name">Pill</span><span class="dot">.</span></h2>
+    <p class="form-note" id="vote-msg">One vote per design. Votes are final.</p>
+    <div class="votes modal-votes" role="group">
+      <button type="button" disabled><span>Like</span><strong>–</strong></button>
+      <button type="button" disabled><span>Dislike</span><strong>–</strong></button>
+    </div>
+    <div class="modal-actions">
+      <a class="btn-line" href="website_final_compare.html">Compare all four designs →</a>
+    </div>
+  </div>
+</dialog>
+<output id="vote-toast" role="status"></output>
 </body>
 </html>
