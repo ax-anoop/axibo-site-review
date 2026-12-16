@@ -1,4 +1,5 @@
 (() => {
+  const VIEWS = ['pill', 'strip', 'inline', 'theater'];
   const ROBOTS = [
     {
       name: 'Clanker',
@@ -52,6 +53,23 @@
   const q = sel => document.querySelector(sel);
   const qa = sel => [...document.querySelectorAll(sel)];
 
+  const params = new URLSearchParams(location.search);
+  let currentView = VIEWS.includes(params.get('view')) ? params.get('view') : 'pill';
+
+  function setView(v, push = false) {
+    if (!VIEWS.includes(v)) return;
+    currentView = v;
+    document.documentElement.dataset.view = v;
+    const labels = { pill: 'Pill', strip: 'Strip', inline: 'Inline', theater: 'Theater' };
+    document.title = `AXIBO · ${labels[v]}`;
+    if (push) {
+      const url = new URL(location.href);
+      url.searchParams.set('view', v);
+      history.replaceState(null, '', url);
+    }
+    syncPreviews();
+  }
+
   // Robot hover timeline + Studio Lightbox
   const timeline = q('#timeline');
   const defaultHint = timeline.innerHTML;
@@ -81,9 +99,7 @@
     const onEnter = () => {
       timeline.innerHTML = `<strong>${r.name}</strong> · ${r.height} · ${r.desc}`;
     };
-    const onLeave = () => {
-      timeline.innerHTML = defaultHint;
-    };
+    const onLeave = () => { timeline.innerHTML = defaultHint; };
     btn.addEventListener('mouseenter', onEnter);
     btn.addEventListener('focus', onEnter);
     btn.addEventListener('mouseleave', onLeave);
@@ -139,28 +155,31 @@
     st.classList.add('show');
   });
 
-  // Film preview bubble + full film modal
-  const preview = q('#reel-preview');
+  // Autoplaying video previews (only play the active variation's visible video!)
+  const previews = qa('video[data-preview]');
   const dlgFilm = q('#dlg-film');
   const fullFilm = q('#full-film');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function syncPreview() {
-    if (!preview) return;
-    if (reduced || document.hidden || q('dialog[open]')) {
-      preview.pause();
-    } else {
-      if (!preview.getAttribute('src')) preview.src = preview.dataset.src;
-      preview.muted = true;
-      preview.play().catch(() => {});
-    }
+  function syncPreviews() {
+    const anyModal = !!q('dialog[open]');
+    previews.forEach(v => {
+      const active = v.dataset.for === currentView;
+      if (!active || reduced || document.hidden || anyModal) {
+        v.pause();
+      } else {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        v.muted = true;
+        v.play().catch(() => {});
+      }
+    });
   }
 
   qa('[data-open="film"]').forEach(el => {
     el.addEventListener('click', () => {
       if (!fullFilm.getAttribute('src')) fullFilm.src = 'field/film.mp4';
       dlgFilm.showModal();
-      syncPreview();
+      syncPreviews();
       fullFilm.play().catch(() => {});
     });
   });
@@ -171,20 +190,29 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => {
       if (dlg === dlgFilm) fullFilm.pause();
-      syncPreview();
+      syncPreviews();
     });
   });
 
   document.addEventListener('keydown', e => {
-    if (!dlgStudio.open) return;
-    if (e.key === 'ArrowRight') renderStudio(activeRobot + 1);
-    if (e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
+    if (dlgStudio.open) {
+      if (e.key === 'ArrowRight') renderStudio(activeRobot + 1);
+      if (e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
+      return;
+    }
+    if (q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+    if (e.key === '1') setView('pill', true);
+    if (e.key === '2') setView('strip', true);
+    if (e.key === '3') setView('inline', true);
+    if (e.key === '4') setView('theater', true);
+    if (e.key === 'ArrowRight') setView(VIEWS[(VIEWS.indexOf(currentView) + 1) % VIEWS.length], true);
+    if (e.key === 'ArrowLeft') setView(VIEWS[(VIEWS.indexOf(currentView) + VIEWS.length - 1) % VIEWS.length], true);
   });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && dlgFilm.open) fullFilm.pause();
-    syncPreview();
+    syncPreviews();
   });
 
-  syncPreview();
+  setView(currentView, false);
 })();
