@@ -1,5 +1,12 @@
 (() => {
   const BANNERS = ['classic', 'medium', 'tall'];
+  const TONES = {
+    white: '#ffffff',
+    alabaster: '#f8f8f5',
+    paper: '#f5f3ec',
+    stone: '#f0efea'
+  };
+  const TONE_IDS = Object.keys(TONES);
 
   const ROBOTS = [
     { slug: 'junior',  name: 'Junior',  height: '4.6 ft', role: 'Research humanoid',  date: 'Jan 2027', featured: true, img: 'v3/junior_line.webp', alt: 'Orange and white research humanoid', desc: 'Our first humanoid for researchers and developers. Orders and shipping are planned for January 2027.' },
@@ -14,22 +21,40 @@
 
   const params = new URLSearchParams(location.search);
   let currentBanner = BANNERS.includes(params.get('banner')) ? params.get('banner') : 'medium';
+  let currentTone = TONE_IDS.includes(params.get('tone')) ? params.get('tone') : 'white';
+
+  function syncUrl() {
+    const url = new URL(location.href);
+    if (currentBanner !== 'medium') url.searchParams.set('banner', currentBanner);
+    else url.searchParams.delete('banner');
+    if (currentTone !== 'white') url.searchParams.set('tone', currentTone);
+    else url.searchParams.delete('tone');
+    history.replaceState(null, '', url);
+  }
 
   function setBanner(b, push = false) {
     if (!BANNERS.includes(b)) return;
     currentBanner = b;
     document.documentElement.dataset.banner = b;
     qa('[data-set-banner]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.setBanner === b));
-    if (push) {
-      const url = new URL(location.href);
-      if (b !== 'medium') url.searchParams.set('banner', b);
-      else url.searchParams.delete('banner');
-      history.replaceState(null, '', url);
-    }
+    if (push) syncUrl();
+  }
+
+  function setTone(t, push = false) {
+    if (!TONE_IDS.includes(t)) return;
+    currentTone = t;
+    document.documentElement.dataset.tone = t;
+    qa('[data-set-tone]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.setTone === t));
+    const meta = q('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', TONES[t]);
+    if (push) syncUrl();
   }
 
   qa('[data-set-banner]').forEach(btn => {
     btn.addEventListener('click', () => setBanner(btn.dataset.setBanner, true));
+  });
+  qa('[data-set-tone]').forEach(btn => {
+    btn.addEventListener('click', () => setTone(btn.dataset.setTone, true));
   });
 
   const timeline = q('#timeline');
@@ -141,7 +166,12 @@
     if (dlgStudio.open) {
       if (e.key === 'ArrowRight') renderStudio(activeRobot + 1);
       if (e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
+      return;
     }
+    if (q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+    if (e.key >= '1' && e.key <= '4') setTone(TONE_IDS[Number(e.key) - 1], true);
+    if (e.key === 'ArrowRight') setTone(TONE_IDS[(TONE_IDS.indexOf(currentTone) + 1) % TONE_IDS.length], true);
+    if (e.key === 'ArrowLeft') setTone(TONE_IDS[(TONE_IDS.indexOf(currentTone) + TONE_IDS.length - 1) % TONE_IDS.length], true);
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -150,5 +180,6 @@
   });
 
   setBanner(currentBanner, false);
+  setTone(currentTone, false);
   syncPreview();
 })();

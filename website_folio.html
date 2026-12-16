@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA" data-banner="medium">
+<html lang="en-CA" data-banner="medium" data-tone="white">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,16 +9,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <link rel="preload" as="font" href="field/archivo.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="field/dm-mono-400.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="field/folio.css?v=2">
+  <link rel="stylesheet" href="field/folio.css?v=3">
   <script>
     (function(){
       var p = new URLSearchParams(location.search);
       var b = p.get('banner');
+      var t = p.get('tone');
       if (['classic','medium','tall'].indexOf(b) > -1) document.documentElement.dataset.banner = b;
+      if (['white','alabaster','paper','stone'].indexOf(t) > -1) document.documentElement.dataset.tone = t;
       if (p.get('clean') === '1') document.documentElement.dataset.clean = '1';
     })();
   </script>
-  <script src="field/folio.js?v=2" defer></script>
+  <script src="field/folio.js?v=3" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -158,14 +160,20 @@
 </div>
 
 <div class="var-bar" role="region" aria-label="Preview controls">
-  <span>Adaptive Folio</span>
+  <div class="banner-toggle" role="group" aria-label="Surface tone">
+    <button type="button" data-set-tone="white" class="is-on">White</button>
+    <button type="button" data-set-tone="alabaster">Alabaster</button>
+    <button type="button" data-set-tone="paper">Paper</button>
+    <button type="button" data-set-tone="stone">Stone</button>
+  </div>
   <span class="var-sep" aria-hidden="true"></span>
   <div class="banner-toggle" role="group" aria-label="Video height">
     <button type="button" data-set-banner="classic">Slim</button>
     <button type="button" data-set-banner="medium" class="is-on">Med</button>
     <button type="button" data-set-banner="tall">Tall</button>
   </div>
-  <a href="website_folio_matrix.html">8-Screen Audit</a>
+  <a href="website_folio_tones.html">Compare 4</a>
+  <a href="website_folio_matrix.html">9 Screens</a>
 </div>
 
 <!-- MODALS -->

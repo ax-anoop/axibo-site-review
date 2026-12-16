@@ -29,6 +29,45 @@
 [data-banner="classic"] { --reel-cqi: 9.2cqi; }
 [data-banner="medium"]  { --reel-cqi: 12.2cqi; }
 [data-banner="tall"]    { --reel-cqi: 15.0cqi; }
+
+/* 4 CALIBRATED SURFACE TONES */
+[data-tone="white"] {
+  --bg: #ffffff;
+  --surface: #f8f8f6;
+  --ink: #151515;
+  --body: #4b4b48;
+  --muted: #767670;
+  --line: #d4d5d0;
+  --line-soft: #e6e7e2;
+}
+[data-tone="alabaster"] {
+  --bg: #f8f8f5;
+  --surface: #f0efe9;
+  --ink: #151514;
+  --body: #484844;
+  --muted: #72716b;
+  --line: #cfcec7;
+  --line-soft: #e1e0d9;
+}
+[data-tone="paper"] {
+  --bg: #f5f3ec;
+  --surface: #ece9df;
+  --ink: #161513;
+  --body: #474540;
+  --muted: #716e66;
+  --line: #cac6ba;
+  --line-soft: #ddd9ce;
+}
+[data-tone="stone"] {
+  --bg: #f0efea;
+  --surface: #e6e4dd;
+  --ink: #141413;
+  --body: #454440;
+  --muted: #6c6a64;
+  --line: #c4c2b8;
+  --line-soft: #d7d5cc;
+}
+
 [data-clean="1"] .var-bar { display: none !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -335,16 +374,16 @@ h1 {
 }
 .tl-track::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
-  background: #d4d5d0; transform: translateY(-50%);
+  background: var(--line); transform: translateY(-50%);
 }
 .robot-btn:first-child .tl-track::before {
-  left: 50%; background: linear-gradient(90deg, var(--acc), #d4d5d0);
+  left: 50%; background: linear-gradient(90deg, var(--acc), var(--line));
 }
 .robot-btn:last-child .tl-track::before { right: 50%; }
 .tl-dot {
   position: relative; z-index: 2;
   width: clamp(7px, 0.6cqi, 10px); height: clamp(7px, 0.6cqi, 10px);
-  border-radius: 50%; background: #fff; border: 1.5px solid #969790;
+  border-radius: 50%; background: var(--bg); border: 1.5px solid #969790;
   transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 .robot-btn.is-featured .tl-dot {
@@ -378,8 +417,8 @@ h1 {
 /* ─── SUBTLE PREVIEW BAR ─── */
 .var-bar {
   position: fixed; right: 20px; bottom: 14px; z-index: 15;
-  display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 12px;
-  background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 10px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line); font: 400 11px/1 var(--mono); color: var(--muted);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
