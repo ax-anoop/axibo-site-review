@@ -83,7 +83,7 @@
       preview.pause();
       return;
     }
-    if(!preview.src) preview.src='field/first-look.mp4';
+    if(!preview.src) preview.src=preview.dataset.src || 'field/first-look.mp4';
     preview.muted=true;
     preview.play().catch(()=>{});
   }

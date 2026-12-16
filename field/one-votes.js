@@ -1,10 +1,12 @@
-// Shared counts for the six one-screen designs only. Admin keys stay off the site.
+// Each design round has its own counters, storage keys and browser marker.
 (() => {
   'use strict';
   const api = 'https://abacus.jasoncameron.dev';
-  const poll = 'rvf7e09bb9e7';
+  const cinema = document.currentScript.dataset.round === 'cinema';
+  const poll = cinema ? 'rv3e068e219a' : 'rvf7e09bb9e7';
   const prefix = 'axibo:' + poll + ':';
-  const designs = ['reference', 'gallery', 'waterloo', 'drawing', 'cinema', 'junior'];
+  const designs = cinema ? ['panorama', 'marquee', 'draft', 'focus']
+    : ['reference', 'gallery', 'waterloo', 'drawing', 'cinema', 'junior'];
   const browserCounter = 'voting_browsers';
   const marker = prefix + browserCounter;
   const browserTotal = document.querySelector('#browser-total');
@@ -50,6 +52,13 @@
 
   if (browserTotal) {
     const info = browserTotal.closest('details');
+    // The vote can land before the other tab finishes counting the browser.
+    // Read that result as soon as the increment completes, even during a refresh.
+    window.addEventListener('storage', async event => {
+      if (event.key !== marker || event.newValue !== 'counted') return;
+      try { showBrowsers(await request('get', browserCounter)); }
+      catch { /* The regular refresh will retry this read. */ }
+    });
     document.addEventListener('click', event => {
       if (!info.contains(event.target)) info.open = false;
     });
@@ -61,7 +70,7 @@
     });
   }
 
-  // The six per-design keys predate the browser count. A returning voter can
+  // In the first round, the per-design keys predate the browser count. A returning voter can
   // contribute once without replaying any of those choices. No identifier leaves the device.
   async function countVotingBrowser() {
     if (navigator.onLine === false) return;
