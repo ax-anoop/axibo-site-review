@@ -19,7 +19,8 @@
   --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --serif: "Newsreader", Georgia, serif;
   --edge: clamp(20px, 2.7vw, 46px);
-  --reel-h: clamp(124px, 18.5vh, 184px);
+  --shell: 1380px;
+  --reel-h: clamp(124px, 18.5vh, 178px);
   color: var(--ink);
   background: var(--bg);
   font-family: var(--mono);
@@ -27,9 +28,9 @@
   text-rendering: optimizeLegibility;
 }
 
-[data-banner="classic"] { --reel-h: clamp(88px, 13vh, 132px); }
-[data-banner="medium"]  { --reel-h: clamp(124px, 18.5vh, 184px); }
-[data-banner="tall"]    { --reel-h: clamp(156px, 24.5vh, 232px); }
+[data-banner="classic"] { --reel-h: clamp(88px, 13vh, 128px); }
+[data-banner="medium"]  { --reel-h: clamp(124px, 18.5vh, 178px); }
+[data-banner="tall"]    { --reel-h: clamp(156px, 24.5vh, 224px); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -52,10 +53,11 @@ img, svg, video { display: block; }
 .ic { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none; }
 .dot { color: var(--acc); }
 
-/* ─── TOP BANNER (LOCKED SIZES) ─── */
+/* ─── TOP BANNER (LOCKED SIZES, BOUNDED FOR ULTRAWIDE) ─── */
 .masthead {
-  margin: 0 var(--edge);
-  height: clamp(56px, 7.6vh, 80px);
+  width: min(var(--shell), calc(100% - 2 * var(--edge)));
+  margin: 0 auto;
+  height: clamp(56px, 7.6vh, 74px);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -84,9 +86,10 @@ img, svg, video { display: block; }
 .site-nav a, .site-nav button { transition: color 0.16s ease; white-space: nowrap; }
 .site-nav a:hover, .site-nav button:hover { color: var(--acc); }
 
-/* ─── BASE ELEMENT SIZES (100% LOCKED ACROSS ALL 6 VARIATIONS) ─── */
+/* ─── BASE ELEMENT SIZES (100% LOCKED, BOUNDED FOR ULTRAWIDE) ─── */
 main {
-  margin: 0 var(--edge);
+  width: min(var(--shell), calc(100% - 2 * var(--edge)));
+  margin: 0 auto;
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
@@ -116,7 +119,7 @@ main {
 }
 
 h1 {
-  font: 500 clamp(36px, min(3.75vw, 6.2vh), 66px)/1.02 var(--sans);
+  font: 500 clamp(36px, min(3.75vw, 6.2vh), 58px)/1.02 var(--sans);
   letter-spacing: -0.052em;
   color: var(--ink);
 }
@@ -272,17 +275,17 @@ h1 {
   grid-row: 1;
   width: 100%; height: 100%; min-height: 0;
   display: flex; align-items: flex-end; justify-content: center;
-  padding: 0 clamp(2px, 0.45vw, 8px) 10px;
+  padding: 0 clamp(6px, 0.9vw, 15px) 12px;
   position: relative;
 }
 .robot-figure::after {
-  content: ""; position: absolute; bottom: 7px; left: 22%; right: 22%; height: 7px;
-  background: radial-gradient(ellipse at center, rgba(20, 20, 19, 0.14) 0%, transparent 72%);
+  content: ""; position: absolute; bottom: 9px; left: 26%; right: 26%; height: 6px;
+  background: radial-gradient(ellipse at center, rgba(20, 20, 19, 0.13) 0%, transparent 72%);
   pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .robot-figure img {
-  height: calc(100% * var(--feet) / 5.8);
-  max-width: 95%; width: auto; object-fit: contain; object-position: bottom center;
+  height: calc(88% * var(--feet) / 5.8);
+  max-width: 82%; width: auto; object-fit: contain; object-position: bottom center;
   transform-origin: bottom center;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;
   position: relative; z-index: 1;
@@ -370,10 +373,10 @@ h1 {
    6 SPACING & ALIGNMENT STUDIES (Sizes 100% locked; ONLY space & alignment change)
    ========================================================================== */
 
-/* 01 · BAND LOCK — Tight 2-row Swiss grid, vertically centered, zero dead gaps:
-   Row 1: Headline flush with video; Row 2: Copy+CTA bottom flush with timeline */
+/* 01 · BAND LOCK — Tight 2-row Swiss grid, vertically centered, zero dead gaps */
+[data-view="band"] { --shell: 1360px; }
 [data-view="band"] main {
-  grid-template-columns: minmax(380px, 458px) minmax(0, 1fr);
+  grid-template-columns: minmax(380px, 456px) minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: clamp(44px, 4.8vw, 72px);
   row-gap: clamp(20px, 2.8vh, 30px);
@@ -385,7 +388,7 @@ h1 {
 [data-view="band"] .copy-head {
   grid-column: 1; grid-row: 1;
   align-self: start;
-  margin-top: -6px; /* optical cap-height lock to video top */
+  margin-top: -6px;
 }
 [data-view="band"] .video-block {
   grid-column: 2; grid-row: 1;
@@ -407,18 +410,13 @@ h1 {
 }
 [data-view="band"] .drawing-stage {
   flex: none;
-  height: min(44vh, calc(37cqw + 78px));
+  height: min(44vh, 385px, calc(37cqw + 78px));
   min-height: 240px;
 }
 
 /* 02 · MUSEUM FRAME — Centered 1240px gallery canvas, wide outer margins, tight center gap, locked top */
-[data-view="gallery"] .masthead {
-  width: min(1240px, calc(100% - 2 * var(--edge)));
-  margin: 0 auto;
-}
+[data-view="gallery"] { --shell: 1240px; }
 [data-view="gallery"] main {
-  width: min(1240px, calc(100% - 2 * var(--edge)));
-  margin: 0 auto;
   grid-template-columns: minmax(375px, 444px) minmax(0, 1fr);
   grid-template-rows: auto;
   column-gap: clamp(32px, 3.5vw, 48px);
@@ -444,13 +442,14 @@ h1 {
 [data-view="gallery"] .stage-lower { justify-content: flex-end; gap: 12px; }
 [data-view="gallery"] .drawing-stage {
   flex: none;
-  height: min(44vh, calc(39cqw + 80px));
+  height: min(44vh, 375px, calc(39cqw + 80px));
   min-height: 240px;
 }
 
 /* 03 · HIGH ANCHOR — Both columns anchored crisply near the masthead, calm open space below */
+[data-view="topdatum"] { --shell: 1360px; }
 [data-view="topdatum"] main {
-  grid-template-columns: minmax(380px, 458px) minmax(0, 1fr);
+  grid-template-columns: minmax(380px, 456px) minmax(0, 1fr);
   column-gap: clamp(44px, 4.8vw, 72px);
   align-items: start;
   padding: clamp(28px, 4.4vh, 46px) 0 clamp(32px, 5vh, 56px);
@@ -463,19 +462,16 @@ h1 {
 [data-view="topdatum"] .stage-lower { justify-content: flex-start; gap: 12px; }
 [data-view="topdatum"] .drawing-stage {
   flex: none;
-  height: min(44vh, calc(37cqw + 78px));
+  height: min(44vh, 385px, calc(37cqw + 78px));
   min-height: 240px;
 }
 
 /* 04 · BREATHING ROOM — Wider outer margins + generous even vertical air everywhere, locked top */
-[data-view="bookends"] .masthead {
-  margin: 0 clamp(32px, 4.8vw, 76px);
-}
+[data-view="bookends"] { --shell: 1300px; }
 [data-view="bookends"] main {
-  margin: 0 clamp(32px, 4.8vw, 76px);
-  grid-template-columns: minmax(375px, 452px) minmax(0, 1fr);
+  grid-template-columns: minmax(375px, 450px) minmax(0, 1fr);
   grid-template-rows: auto;
-  column-gap: clamp(52px, 5.8vw, 90px);
+  column-gap: clamp(52px, 5.8vw, 88px);
   align-content: center;
   align-items: start;
   padding: clamp(24px, 4.2vh, 48px) 0 clamp(30px, 5vh, 56px);
@@ -496,13 +492,14 @@ h1 {
 [data-view="bookends"] .stage-lower { justify-content: flex-end; gap: 14px; }
 [data-view="bookends"] .drawing-stage {
   flex: none;
-  height: min(44vh, calc(39cqw + 80px));
+  height: min(44vh, 375px, calc(39cqw + 80px));
   min-height: 240px;
 }
 
 /* 05 · HAIRLINE FOLIO — Crisp 1px vertical architectural rule + laser-level top datum */
+[data-view="folio"] { --shell: 1380px; }
 [data-view="folio"] main {
-  grid-template-columns: minmax(410px, 505px) minmax(0, 1fr);
+  grid-template-columns: minmax(410px, 502px) minmax(0, 1fr);
   column-gap: 0;
   align-items: stretch;
   padding: 0;
@@ -526,11 +523,12 @@ h1 {
 [data-view="folio"] .stage-lower { flex: none; justify-content: flex-end; gap: 12px; }
 [data-view="folio"] .drawing-stage {
   flex: none;
-  height: min(44vh, calc(38cqw + 80px));
+  height: min(44vh, 385px, calc(38cqw + 80px));
   min-height: 240px;
 }
 
 /* 06 · WIDE STAGE — Compact centered left rail (~33%) + expansive panoramic right showcase (~67%) */
+[data-view="stage"] { --shell: 1420px; }
 [data-view="stage"] main {
   grid-template-columns: minmax(365px, 430px) minmax(0, 1fr);
   column-gap: clamp(36px, 4vw, 60px);
@@ -554,7 +552,7 @@ h1 {
 [data-view="stage"] .stage-lower { flex: none; justify-content: flex-end; gap: 12px; }
 [data-view="stage"] .drawing-stage {
   flex: none;
-  height: min(47vh, calc(39cqw + 82px));
+  height: min(47vh, 405px, calc(39cqw + 82px));
   min-height: 250px;
 }
 
@@ -662,50 +660,69 @@ dialog::backdrop { background: rgba(16, 16, 15, 0.52); backdrop-filter: blur(4px
 }
 
 @media (max-width: 920px) {
-  :root { --edge: 16px; }
-  .masthead,
-  [data-view="gallery"] .masthead,
-  [data-view="bookends"] .masthead { width: auto; margin: 0 var(--edge); height: 52px; gap: 8px; }
+  :root { --edge: 18px; }
+  html, body { height: auto; }
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .masthead { width: calc(100% - 2 * var(--edge)); margin: 0 auto; height: 54px; gap: 8px; flex: none; }
   .wordmark { width: 82px; }
   .brand-sep, .place { display: none; }
-  .site-nav { font-size: 10.5px; }
-  .site-nav > * + *::before { margin-inline: 6px; height: 10px; }
+  .site-nav { font-size: 11px; }
+  .site-nav > * + *::before { margin-inline: 7px; height: 10px; }
   [data-view] main {
-    width: auto;
-    margin: 0 var(--edge);
+    width: calc(100% - 2 * var(--edge));
+    margin: 0 auto;
+    flex: 1 0 auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    padding: 12px 0 46px;
-    row-gap: 10px;
+    grid-template-rows: auto auto;
+    padding: 22px 0 20px;
+    row-gap: 32px;
     column-gap: 0;
-    align-items: stretch;
+    align-content: start;
+    align-items: start;
   }
   [data-view="band"] .copy-col,
   [data-view="band"] .stage-col { display: flex; }
   [data-view] .copy-col {
     height: auto; max-height: none; border-right: 0; padding: 0;
-    gap: 10px; align-items: flex-start; justify-content: flex-start;
+    gap: 18px; align-items: flex-start; justify-content: flex-start;
   }
   [data-view] .copy-head { margin-top: 0; }
-  [data-view] .copy-lower { gap: 10px; flex: none; justify-content: flex-start; padding-bottom: 0; }
-  [data-view] .copy-foot { gap: 10px !important; }
-  h1 { font-size: clamp(25px, 6.6vw, 34px); }
-  .opening { font-size: 11.5px; line-height: 1.46; max-width: 100%; }
-  .mp-strip { padding: 8px 0; gap: 6px; max-width: 100%; }
+  [data-view] .copy-lower { gap: 22px; flex: none; justify-content: flex-start; padding-bottom: 0; }
+  [data-view] .copy-foot { gap: 22px !important; }
+  h1 { font-size: clamp(28px, 7.2vw, 38px); }
+  .opening { font-size: 12.5px; line-height: 1.56; max-width: 100%; }
+  .mp-strip { padding: 14px 0; gap: 10px; max-width: 100%; }
   .mp-step { padding-right: 8px; }
   .mp-step + .mp-step { padding-left: 8px; }
-  .mp-step .t { font-size: 10.5px; }
-  .btn-solid { height: 38px; font-size: 11.5px; }
+  .mp-step .t { font-size: 11px; }
+  .btn-solid { height: 42px; font-size: 12.5px; }
   .video-block { display: none; }
-  [data-view] .stage-col { height: 100%; max-height: none; padding: 0; gap: 8px; justify-content: center; }
-  [data-view] .stage-lower { gap: 8px; justify-content: center; }
-  .drawing-stage { flex: 1 1 auto !important; height: auto !important; min-height: 175px !important; max-height: calc(42vw + 74px) !important; }
-  .lineup-grid { height: min(100%, calc(39cqw + 66px)); }
-  .robot-btn { grid-template-rows: minmax(0, 1fr) 24px 18px 14px; }
+  [data-view] .stage-col { height: auto; max-height: none; padding: 0; gap: 14px; justify-content: flex-start; }
+  [data-view] .stage-lower { gap: 14px; justify-content: flex-start; }
+  .drawing-stage { flex: none !important; height: 225px !important; min-height: 210px !important; max-height: none !important; }
+  .lineup-grid { height: 100%; }
+  .robot-figure { padding: 0 4px 10px; }
+  .robot-figure img { height: calc(88% * var(--feet) / 5.8); max-width: 86%; }
+  .robot-btn { grid-template-rows: minmax(0, 1fr) 24px 18px 15px; }
   .robot-mark { height: 22px; -webkit-mask-size: calc(var(--msize) * 1.42) auto; mask-size: calc(var(--msize) * 1.42) auto; }
-  .robot-date { font-size: 9.5px; }
-  .timeline { font-size: 10px; }
-  .var-bar { left: 16px; right: 16px; bottom: 8px; justify-content: space-between; font-size: 10px; }
+  .robot-date { font-size: 10px; }
+  .timeline { font-size: 10.5px; line-height: 1.45; }
+  .hide-sm { display: none; }
+  .var-bar {
+    position: static;
+    width: calc(100% - 2 * var(--edge));
+    margin: 8px auto 24px;
+    justify-content: space-between;
+    font-size: 10px;
+    box-shadow: none;
+  }
   .banner-toggle, .var-sep { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
 }
