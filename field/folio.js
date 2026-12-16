@@ -20,14 +20,18 @@
   const qa = sel => [...document.querySelectorAll(sel)];
 
   const params = new URLSearchParams(location.search);
-  let currentBanner = BANNERS.includes(params.get('banner')) ? params.get('banner') : 'medium';
-  let currentTone = TONE_IDS.includes(params.get('tone')) ? params.get('tone') : 'white';
+  const initialTone = document.documentElement.dataset.tone || 'alabaster';
+  const initialBanner = document.documentElement.dataset.banner || 'medium';
+  let currentBanner = BANNERS.includes(params.get('banner')) ? params.get('banner') : initialBanner;
+  let currentTone = TONE_IDS.includes(params.get('tone')) ? params.get('tone') : initialTone;
+  const isClean = document.documentElement.dataset.clean === '1';
 
   function syncUrl() {
+    if (isClean) return;
     const url = new URL(location.href);
-    if (currentBanner !== 'medium') url.searchParams.set('banner', currentBanner);
+    if (currentBanner !== initialBanner) url.searchParams.set('banner', currentBanner);
     else url.searchParams.delete('banner');
-    if (currentTone !== 'white') url.searchParams.set('tone', currentTone);
+    if (currentTone !== initialTone) url.searchParams.set('tone', currentTone);
     else url.searchParams.delete('tone');
     history.replaceState(null, '', url);
   }
@@ -168,7 +172,7 @@
       if (e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
       return;
     }
-    if (q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+    if (isClean || q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
     if (e.key >= '1' && e.key <= '4') setTone(TONE_IDS[Number(e.key) - 1], true);
     if (e.key === 'ArrowRight') setTone(TONE_IDS[(TONE_IDS.indexOf(currentTone) + 1) % TONE_IDS.length], true);
     if (e.key === 'ArrowLeft') setTone(TONE_IDS[(TONE_IDS.indexOf(currentTone) + TONE_IDS.length - 1) % TONE_IDS.length], true);
