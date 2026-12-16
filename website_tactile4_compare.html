@@ -3,51 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
   <meta name="robots" content="noindex,nofollow">
-  <title>AXIBO · 4 Tactile Print Variations</title>
+  <title>AXIBO · Final Vote: Original Clean vs Tactile Touch</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <style>
     @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
     @font-face{font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
     @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
     :root{
-      --bg:#ecebe4;--card:#fcfcfa;--ink:#121210;--soft:#4d4c46;--muted:#706f68;
-      --line:#121210;--acc:#D52B1E;--sans:"Archivo",-apple-system,sans-serif;--mono:"DM Mono",monospace;
+      --bg:#f5f4ef;--card:#fcfcfa;--ink:#141412;--soft:#4d4c46;--muted:#706f68;
+      --line:#d2d0c7;--line-strong:#141412;--acc:#D52B1E;--acc-hover:#b52217;
+      --sans:"Archivo",-apple-system,sans-serif;--mono:"DM Mono",monospace;
     }
     *{box-sizing:border-box}
     body{
-      margin:0 auto;max-width:1760px;background:var(--bg);color:var(--ink);font-family:var(--sans);
-      padding:clamp(16px,2.4vh,28px) clamp(18px,3vw,42px) 48px;-webkit-font-smoothing:antialiased;
+      margin:0 auto;max-width:1680px;background:var(--bg);color:var(--ink);font-family:var(--sans);
+      padding:clamp(16px,2.8vh,32px) clamp(16px,3.2vw,44px) 52px;-webkit-font-smoothing:antialiased;
     }
     header{
-      display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
-      padding-bottom:16px;border-bottom:1.5px solid var(--line);margin-bottom:24px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px;
     }
     .brand{display:inline-flex;align-items:center;gap:14px}
-    .wm{width:100px;height:auto}
-    h1{margin:0;font:500 clamp(17px,1.4vw,22px)/1.1 var(--sans);letter-spacing:-0.03em}
-    .hint{font:400 11.5px/1.35 var(--mono);color:var(--soft)}
-    .hint strong{color:var(--ink);font-weight:500}
+    .wm{width:98px;height:auto;flex:none}
+    h1{margin:0;font:500 clamp(17px,1.5vw,23px)/1.1 var(--sans);letter-spacing:-0.03em}
+    .hint{font:400 11.5px/1.4 var(--mono);color:var(--soft)}
 
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-    .card{
-      background:var(--card);border:1.5px solid var(--line);box-shadow:4px 4px 0 var(--line);
-      display:flex;flex-direction:column;text-decoration:none;color:inherit;overflow:hidden;
-      transition:transform .14s ease,box-shadow .14s ease;
+    /* Shared live scoreboard */
+    .scoreboard{
+      background:var(--card);border:1px solid var(--line);padding:12px 16px;margin-bottom:22px;
+      display:flex;flex-direction:column;gap:8px;
     }
-    .card:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
-    .thumb{aspect-ratio:16/10;width:100%;background:#f5f4ef;border-bottom:1.5px solid var(--line);overflow:hidden}
-    .thumb img{display:block;width:100%;height:100%;object-fit:contain}
-    .meta{padding:14px 16px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-    .left{display:flex;flex-direction:column;gap:5px}
-    .row{display:flex;align-items:baseline;gap:10px}
+    .score-top{
+      display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      font:500 12px/1.2 var(--mono);letter-spacing:-0.02em;
+    }
+    .score-sides{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .dot-c,.dot-t{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+    .dot-c{background:var(--ink)}
+    .dot-t{background:var(--acc)}
+    .score-meta{color:var(--muted);font-weight:400;font-size:11.5px}
+    .bar-wrap{
+      width:100%;height:7px;background:#e6e4dc;overflow:hidden;display:flex;
+    }
+    #bar-clean{background:var(--ink);width:50%;transition:width .35s ease}
+    #bar-touch{background:var(--acc);width:50%;transition:width .35s ease}
+    #vote-toast{min-height:1.25em;font:400 11.5px/1.3 var(--mono);color:var(--acc)}
+
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.2vw,28px)}
+    .card{
+      background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;
+      overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;
+    }
+    .card:hover{border-color:var(--line-strong);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+    .card.is-touch{border:1.5px solid var(--line-strong);box-shadow:4px 4px 0 var(--line-strong)}
+    .thumb-link{
+      position:relative;display:block;aspect-ratio:16/10;width:100%;background:#f8f8f5;
+      border-bottom:1px solid var(--line);overflow:hidden;text-decoration:none;
+    }
+    .card.is-touch .thumb-link{border-bottom:1.5px solid var(--line-strong)}
+    .thumb-link img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .28s ease}
+    .thumb-link:hover img{transform:scale(1.012)}
+    .live-pill{
+      position:absolute;right:12px;bottom:12px;padding:6px 10px;
+      background:rgba(252,252,250,.94);border:1px solid var(--line-strong);color:var(--ink);
+      font:500 11px/1 var(--mono);letter-spacing:-0.015em;
+    }
+    .thumb-link:hover .live-pill{background:var(--ink);color:#fff}
+
+    .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+    .meta{display:flex;flex-direction:column;gap:5px}
+    .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+    .title-group{display:flex;align-items:baseline;gap:9px}
     .num{font:500 11.5px/1 var(--mono);color:var(--acc)}
-    h2{margin:0;font:500 18px/1.1 var(--sans);letter-spacing:-0.03em}
-    p{margin:0;font:400 12px/1.45 var(--mono);letter-spacing:-0.02em;color:var(--soft)}
-    .open{font:500 12px/1 var(--mono);color:var(--ink);white-space:nowrap}
-    .card:hover .open{color:var(--acc)}
-    @media(max-width:960px){.grid{grid-template-columns:1fr}}
+    h2{margin:0;font:500 20px/1.1 var(--sans);letter-spacing:-0.03em}
+    .open-link{font:500 11.5px/1 var(--mono);color:var(--soft);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .open-link:hover{color:var(--acc)}
+    p{margin:0;font:400 12px/1.5 var(--mono);letter-spacing:-0.02em;color:var(--soft)}
+
+    .vote-row{margin-top:auto;padding-top:4px;display:flex;align-items:center;gap:10px}
+    .vote-btn{
+      flex:1;height:46px;padding:0 16px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
+      font:500 13px/1 var(--mono);letter-spacing:-0.02em;cursor:pointer;
+      background:#ffffff;color:var(--ink);border:1.5px solid var(--line-strong);
+      box-shadow:3px 3px 0 var(--line-strong);
+      transition:transform .12s ease,box-shadow .12s ease,background .15s ease,color .15s ease;
+    }
+    .vote-btn:hover:not(:disabled){
+      background:var(--acc);color:#fff;border-color:var(--line-strong);
+      transform:translate(1.5px,1.5px);box-shadow:1.5px 1.5px 0 var(--line-strong);
+    }
+    .vote-btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--line-strong)}
+    .vote-btn[aria-pressed="true"]{
+      background:var(--acc);color:#fff;border-color:var(--line-strong);
+      box-shadow:2px 2px 0 var(--line-strong);
+    }
+    .vote-btn:disabled:not([aria-pressed="true"]){
+      opacity:.55;cursor:default;box-shadow:none;transform:none;
+    }
+    .v-num{
+      min-width:28px;height:24px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(20,20,18,.08);font-weight:500;font-size:12px;
+    }
+    .vote-btn:hover:not(:disabled) .v-num,
+    .vote-btn[aria-pressed="true"] .v-num{background:rgba(255,255,255,.22);color:#fff}
+
+    @media(max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .vote-btn{height:44px;font-size:12.5px}
+    }
   </style>
+  <script src="field/final2-votes.js?v=1" defer></script>
 </head>
 <body>
   <header>
@@ -59,43 +126,70 @@
         <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
         <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
       </svg>
-      <h1>Adaptive Alabaster Folio · 4 Tactile Print Variations</h1>
+      <h1>Final Vote · Original Clean vs Tactile Touch</h1>
     </div>
-    <div class="hint">01 = finalized clean baseline · 02–04 dial up crisp ink borders &amp; hard offset shadows · Press <strong>1–4</strong> or <strong>← / →</strong> inside</div>
+    <div class="hint">Click either preview to test live (desktop &amp; mobile) · Cast 1 vote for your pick</div>
   </header>
 
+  <section class="scoreboard" aria-label="Live shared vote tally">
+    <div class="score-top">
+      <div class="score-sides">
+        <span><i class="dot-c"></i><span id="pct-clean">Clean –</span></span>
+        <span><i class="dot-t"></i><span id="pct-touch">Tactile Touch –</span></span>
+      </div>
+      <span class="score-meta"><span id="vote-total">Loading live tally…</span> · 1 vote per browser</span>
+    </div>
+    <div class="bar-wrap" aria-hidden="true">
+      <div id="bar-clean"></div>
+      <div id="bar-touch"></div>
+    </div>
+    <div id="vote-toast" role="status" aria-live="polite"></div>
+  </section>
+
   <main class="grid">
-    <a class="card" href="website_tactile4.html?style=clean">
-      <div class="thumb"><img src="field/tactile4-01-clean.jpg?v=1" alt="01 Original Clean"></div>
-      <div class="meta">
-        <div class="left"><div class="row"><span class="num">01</span><h2>Original Clean</h2></div><p>Exact finalized Lab Alabaster (#F8F8F5) Folio — pure soft hairlines, zero shadows.</p></div>
-        <span class="open">Open →</span>
+    <article class="card">
+      <a class="thumb-link" href="website_tactile4.html?style=clean&clean=1&v=2" target="_blank" rel="noopener">
+        <img src="field/tactile4-01-clean.jpg?v=2" alt="01 Original Clean">
+        <span class="live-pill">Open live preview ↗</span>
+      </a>
+      <div class="body">
+        <div class="meta">
+          <div class="row">
+            <div class="title-group"><span class="num">01</span><h2>Original Clean</h2></div>
+            <a class="open-link" href="website_tactile4.html?style=clean&clean=1&v=2" target="_blank" rel="noopener">Open full screen ↗</a>
+          </div>
+          <p>Lab Alabaster (#F8F8F5) with soft hairlines everywhere and zero drop shadows — maximum quiet restraint.</p>
+        </div>
+        <div class="vote-row">
+          <button type="button" class="vote-btn" data-pick="clean" aria-pressed="false">
+            <span class="v-label">Vote for Original Clean</span>
+            <span class="v-num">–</span>
+          </button>
+        </div>
       </div>
-    </a>
+    </article>
 
-    <a class="card" href="website_tactile4.html?style=touch">
-      <div class="thumb"><img src="field/tactile4-02-touch.jpg?v=2" alt="02 Tactile Touch"></div>
-      <div class="meta">
-        <div class="left"><div class="row"><span class="num">02</span><h2>Tactile Touch</h2></div><p>Open layout &amp; clean flush video; crisp 1.5px ink frames &amp; hard offset shadows on just the Master Plan slip and red CTA.</p></div>
-        <span class="open">Open →</span>
+    <article class="card is-touch">
+      <a class="thumb-link" href="website_tactile4.html?style=touch&clean=1&v=2" target="_blank" rel="noopener">
+        <img src="field/tactile4-02-touch.jpg?v=2" alt="02 Tactile Touch">
+        <span class="live-pill">Open live preview ↗</span>
+      </a>
+      <div class="body">
+        <div class="meta">
+          <div class="row">
+            <div class="title-group"><span class="num">02</span><h2>Tactile Touch</h2></div>
+            <a class="open-link" href="website_tactile4.html?style=touch&clean=1&v=2" target="_blank" rel="noopener">Open full screen ↗</a>
+          </div>
+          <p>Same clean layout &amp; flush video, adding crisp 1.5px ink borders + hard offset lift on the Master Plan slip and red CTA.</p>
+        </div>
+        <div class="vote-row">
+          <button type="button" class="vote-btn" data-pick="touch" aria-pressed="false">
+            <span class="v-label">Vote for Tactile Touch</span>
+            <span class="v-num">–</span>
+          </button>
+        </div>
       </div>
-    </a>
-
-    <a class="card" href="website_tactile4.html?style=plates">
-      <div class="thumb"><img src="field/tactile4-03-plates.jpg?v=1" alt="03 Framed Plates"></div>
-      <div class="meta">
-        <div class="left"><div class="row"><span class="num">03</span><h2>Framed Plates</h2></div><p>#F5F4EF canvas with crisp ink borders &amp; 4px stamped shadows framing the film, Master Plan, CTA, and 5-robot showcase plate.</p></div>
-        <span class="open">Open →</span>
-      </div>
-    </a>
-
-    <a class="card" href="website_tactile4.html?style=card">
-      <div class="thumb"><img src="field/tactile4-04-card.jpg?v=1" alt="04 Print Card"></div>
-      <div class="meta">
-        <div class="left"><div class="row"><span class="num">04</span><h2>Print Card</h2></div><p>Full π card-on-paper look: elevated #FCFCFA stamped left card + solid ink-black Reserve button, paired with framed film &amp; grounded robots.</p></div>
-        <span class="open">Open →</span>
-      </div>
-    </a>
+    </article>
   </main>
 </body>
 </html>
