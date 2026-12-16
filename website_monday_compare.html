@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>AXIBO · Three No-Scroll Options (Monday's Spin)</title>
+  <title>AXIBO · Four No-Scroll Options (Monday's Spin)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <style>
     @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -18,51 +18,56 @@
     html,body{height:100%;margin:0}
     body{
       min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--sans);
-      display:flex;flex-direction:column;padding:clamp(16px,2.5vh,28px) clamp(18px,3vw,44px);
+      display:flex;flex-direction:column;padding:clamp(14px,2vh,22px) clamp(18px,3vw,42px);
       -webkit-font-smoothing:antialiased;
     }
     header{
       display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
-      padding-bottom:clamp(12px,2vh,20px);border-bottom:1px solid var(--line);margin-bottom:clamp(16px,2.6vh,28px);
+      padding-bottom:clamp(10px,1.5vh,16px);border-bottom:1px solid var(--line);margin-bottom:clamp(12px,1.8vh,20px);
     }
     .brand{display:inline-flex;align-items:center;gap:14px}
-    .wm{width:104px;height:auto}
-    h1{margin:0;font:600 clamp(17px,1.4vw,21px)/1.1 var(--sans);letter-spacing:-0.03em}
-    .hint{font:400 12px/1.3 var(--mono);color:var(--muted)}
+    .wm{width:100px;height:auto}
+    h1{margin:0;font:600 clamp(16px,1.35vw,20px)/1.1 var(--sans);letter-spacing:-0.03em}
+    .hint{font:400 11.5px/1.3 var(--mono);color:var(--muted)}
     .grid{
       flex:1;min-height:0;
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);
       align-items:start;
     }
     .card{
-      background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;
+      background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
       text-decoration:none;color:inherit;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+      overflow:hidden;align-items:stretch;
     }
     .card:hover{
-      border-color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.08);transform:translateY(-2px);
+      border-color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.08);transform:translateY(-2px);
     }
+    .card.is-new{border-color:var(--ink)}
     .thumb{
-      aspect-ratio:16/10;width:100%;overflow:hidden;border-bottom:1px solid var(--line);background:#fff;
+      aspect-ratio:16/10;width:100%;overflow:hidden;border-right:1px solid var(--line);background:#f4f4f0;
+      display:flex;align-items:center;justify-content:center;
     }
-    .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-    .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
-    .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-    .num{font:500 11px/1 var(--mono);color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
-    .tag{font:400 11px/1 var(--mono);color:var(--muted)}
-    h2{margin:0;font:600 22px/1.1 var(--sans);letter-spacing:-0.03em}
-    p{margin:0;font:400 13.5px/1.5 var(--sans);color:var(--soft)}
+    .thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+    .meta{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .num{font:500 10.5px/1 var(--mono);color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
+    .tag{font:400 10.5px/1 var(--mono);color:var(--muted)}
+    .badge{background:var(--acc);color:#fff;padding:3px 6px;font:500 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    h2{margin:4px 0 6px;font:600 clamp(19px,1.5vw,23px)/1.08 var(--sans);letter-spacing:-0.03em}
+    p{margin:0;font:400 13px/1.46 var(--sans);color:var(--soft)}
     .open{
-      margin-top:6px;font:500 12px/1 var(--mono);color:var(--ink);
+      margin-top:8px;font:500 11.5px/1 var(--mono);color:var(--ink);
       display:inline-flex;align-items:center;gap:6px;
     }
     .card:hover .open{color:var(--acc)}
     footer{
-      margin-top:clamp(14px,2vh,22px);padding-top:12px;border-top:1px solid var(--line);
+      margin-top:clamp(10px,1.5vh,16px);padding-top:10px;border-top:1px solid var(--line);
       display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-      font:400 11.5px/1.3 var(--mono);color:var(--muted);
+      font:400 11px/1.3 var(--mono);color:var(--muted);
     }
     footer strong{color:var(--ink);font-weight:500}
-    @media(max-width:960px){.grid{grid-template-columns:1fr}}
+    @media(max-width:1100px){.card{grid-template-columns:1fr}.thumb{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -75,45 +80,63 @@
         <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
         <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
       </svg>
-      <h1>Three no-scroll launch options</h1>
+      <h1>Four no-scroll launch options</h1>
     </div>
-    <div class="hint">Click any design to open · Press 1 / 2 / 3 or ← / → inside to switch</div>
+    <div class="hint">Click any design to open · Press 1 / 2 / 3 / 4 or ← / → inside to switch</div>
   </header>
 
   <main class="grid">
+    <a class="card is-new" href="website_monday.html?view=edition">
+      <div class="thumb"><img src="field/monday-edition.jpg" alt="Option 4: Edition v3 broadsheet front page"></div>
+      <div class="meta">
+        <div>
+          <div class="row"><span class="num">Option 04 · v3 spin</span><span class="badge">New</span></div>
+          <h2>Edition</h2>
+          <p>Inspired directly by v3: warm newsprint paper, bold masthead &amp; ear box, Newsreader italic red headline, 18 / 5 / 1 tally, crosshair film &amp; lineup plates, Master Plan, and red ticker — all strictly no-scroll.</p>
+        </div>
+        <span class="open">Open Edition →</span>
+      </div>
+    </a>
+
     <a class="card" href="website_monday.html?view=studio">
       <div class="thumb"><img src="field/monday-studio.jpg" alt="Option 1: Studio hardware elevation poster"></div>
       <div class="meta">
-        <div class="row"><span class="num">Option 01</span><span class="tag">Hardware elevation</span></div>
-        <h2>Studio</h2>
-        <p>Giant 5-robot elevation gallery with subtle architectural height ticks (4′–5.8′), live hover readout, compact autoplaying film tile, and prominent Master Plan button.</p>
+        <div>
+          <div class="row"><span class="num">Option 01</span><span class="tag">Hardware elevation</span></div>
+          <h2>Studio</h2>
+          <p>Giant 5-robot elevation gallery with subtle architectural height ticks (4′–5.8′), live hover readout, compact autoplaying film tile, and prominent Master Plan button.</p>
+        </div>
         <span class="open">Open Studio →</span>
       </div>
     </a>
 
     <a class="card" href="website_monday.html?view=manifesto">
-      <div class="thumb"><img src="field/monday-manifesto.jpg" alt="Option 2: Manifesto editorial split with interactive Master Plan rail"></div>
+      <div class="thumb"><img src="field/monday-manifesto.jpg" alt="Option 2: Manifesto editorial split"></div>
       <div class="meta">
-        <div class="row"><span class="num">Option 02</span><span class="tag">Editorial split</span></div>
-        <h2>Manifesto</h2>
-        <p>Upgrades the winning split layout: warm readable typography and interactive Master Plan (00 · 01 · 02) rail on the left; sunlit drafting-plate robot showcase + mini live reel on the right.</p>
+        <div>
+          <div class="row"><span class="num">Option 02</span><span class="tag">Editorial split</span></div>
+          <h2>Manifesto</h2>
+          <p>Upgrades the winning split layout: warm readable typography and interactive Master Plan (00 · 01 · 02) rail on the left; sunlit drafting-plate robot showcase + mini live reel on the right.</p>
+        </div>
         <span class="open">Open Manifesto →</span>
       </div>
     </a>
 
     <a class="card" href="website_monday.html?view=widescreen">
-      <div class="thumb"><img src="field/monday-widescreen.jpg" alt="Option 3: Widescreen dark cinema hero with white hardware runway"></div>
+      <div class="thumb"><img src="field/monday-widescreen.jpg" alt="Option 3: Widescreen cinema flagship"></div>
       <div class="meta">
-        <div class="row"><span class="num">Option 03</span><span class="tag">Cinema flagship</span></div>
-        <h2>Widescreen</h2>
-        <p>Full-bleed dark autoplaying launch film across the top, full-width pure-white robot runway in the middle, and a sleek 3-column footer locking Story, Master Plan (0·1·2), and Reserve Junior.</p>
+        <div>
+          <div class="row"><span class="num">Option 03</span><span class="tag">Cinema flagship</span></div>
+          <h2>Widescreen</h2>
+          <p>Full-bleed dark autoplaying launch film across the top, full-width pure-white robot runway in the middle, and a sleek 3-column footer locking Story, Master Plan (0·1·2), and Reserve Junior.</p>
+        </div>
         <span class="open">Open Widescreen →</span>
       </div>
     </a>
   </main>
 
   <footer>
-    <span>All three include: <strong>#D52B1E Canadian flag red</strong> · <strong>True robot scale (4.6′–5.8′)</strong> · <strong>Interactive Master Plan (0 / 1 / 2)</strong> · <strong>Full Our Story modal</strong></span>
+    <span>All four include: <strong>#D52B1E Canadian flag red</strong> · <strong>True robot scale (4.6′–5.8′)</strong> · <strong>Interactive Master Plan (0 / 1 / 2)</strong> · <strong>Full Our Story modal</strong></span>
     <span>No scrolling · Desktop &amp; mobile checked</span>
   </footer>
 </body>

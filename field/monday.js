@@ -1,5 +1,5 @@
 (() => {
-  const VIEWS = ['studio', 'manifesto', 'widescreen'];
+  const VIEWS = ['studio', 'manifesto', 'widescreen', 'edition'];
   const ROBOTS = [
     {
       name: 'Clanker',
@@ -60,7 +60,7 @@
     if (!VIEWS.includes(v)) return;
     currentView = v;
     document.documentElement.dataset.view = v;
-    const labels = { studio: 'Studio', manifesto: 'Manifesto', widescreen: 'Widescreen' };
+    const labels = { studio: 'Studio', manifesto: 'Manifesto', widescreen: 'Widescreen', edition: 'Edition' };
     document.title = `AXIBO · ${labels[v]}`;
     if (push) {
       const url = new URL(location.href);
@@ -130,6 +130,11 @@
     q('#ws-readout'),
     '<strong>5 prototypes · True relative scale</strong> · Planned availability · Select a robot to inspect'
   );
+  bindLineup(
+    q('.view-edition .lineup-grid'),
+    q('#ed-readout'),
+    '<strong>Planned availability</strong> · Select a robot to inspect'
+  );
 
   q('#st-prev').onclick = () => renderStudioModal(activeRobot - 1);
   q('#st-next').onclick = () => renderStudioModal(activeRobot + 1);
@@ -183,6 +188,7 @@
   const previews = qa('video[data-preview]');
   let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pauseBtn = q('#ws-pause');
+  const edPauseBtn = q('#ed-pause');
 
   function syncPreviews() {
     const anyModal = !!q('dialog[open]');
@@ -197,10 +203,18 @@
       }
     });
     if (pauseBtn) pauseBtn.textContent = userPaused ? 'Play preview' : 'Pause preview';
+    if (edPauseBtn) edPauseBtn.textContent = userPaused ? 'Play film' : 'Pause film';
   }
 
   if (pauseBtn) {
     pauseBtn.onclick = () => {
+      userPaused = !userPaused;
+      syncPreviews();
+    };
+  }
+  if (edPauseBtn) {
+    edPauseBtn.onclick = e => {
+      e.stopPropagation();
       userPaused = !userPaused;
       syncPreviews();
     };
@@ -239,6 +253,7 @@
     if (e.key === '1') setView('studio', true);
     if (e.key === '2') setView('manifesto', true);
     if (e.key === '3') setView('widescreen', true);
+    if (e.key === '4') setView('edition', true);
     if (e.key === 'ArrowRight') setView(VIEWS[(VIEWS.indexOf(currentView) + 1) % VIEWS.length], true);
     if (e.key === 'ArrowLeft') setView(VIEWS[(VIEWS.indexOf(currentView) + VIEWS.length - 1) % VIEWS.length], true);
   });

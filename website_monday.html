@@ -9,14 +9,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <link rel="preload" as="font" href="field/archivo.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="field/dm-mono-400.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="field/monday.css?v=1">
+  <link rel="preload" as="font" href="field/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="field/monday.css?v=2">
   <script>
     (function(){
       var v = new URLSearchParams(location.search).get('view');
-      document.documentElement.dataset.view = ['studio','manifesto','widescreen'].indexOf(v) > -1 ? v : 'studio';
+      document.documentElement.dataset.view = ['studio','manifesto','widescreen','edition'].indexOf(v) > -1 ? v : 'studio';
     })();
   </script>
-  <script src="field/monday.js?v=1" defer></script>
+  <script src="field/monday.js?v=2" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -52,7 +53,7 @@
     <button type="button" data-open="masterplan" aria-haspopup="dialog">Master Plan</button>
     <a href="website_field_e_careers.html?v=3" target="_blank" rel="noopener">Careers</a>
     <button type="button" data-open="contact" aria-haspopup="dialog">Contact</button>
-    <a class="nav-pill" href="website_monday_compare.html">Compare 3</a>
+    <a class="nav-pill" href="website_monday_compare.html">Compare 4</a>
     <button type="button" class="nav-cta" data-open="reserve" aria-haspopup="dialog">Reserve Junior</button>
   </nav>
 </header>
@@ -257,7 +258,7 @@
         <button type="button" data-open="story" aria-haspopup="dialog">Our Story</button>
         <a href="website_field_e_careers.html?v=3" target="_blank" rel="noopener">Careers</a>
         <button type="button" data-open="contact" aria-haspopup="dialog">Contact</button>
-        <a class="ws-compare" href="website_monday_compare.html">Compare 3</a>
+        <a class="ws-compare" href="website_monday_compare.html">Compare 4</a>
       </nav>
     </header>
     <div class="ws-hero-bottom">
@@ -332,6 +333,160 @@
       </div>
     </div>
   </footer>
+</main>
+
+<!-- ========================================================================
+     OPTION 4 · EDITION (v3 Editorial Broadsheet Front Page — Strictly No Scroll)
+     ======================================================================== -->
+<main class="view-shell view-edition" aria-label="AXIBO Edition">
+  <div class="ed-head-band">
+    <div class="ed-wrap">
+      <header class="ed-mast">
+        <div class="ed-brand-col">
+          <a href="website_monday_compare.html" aria-label="Compare all four AXIBO designs">
+            <svg class="ed-logo" viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg>
+          </a>
+          <div class="ed-mono ed-sub">Robotics · Kitchener–Waterloo, Canada</div>
+        </div>
+        <dl class="ed-ears" aria-label="Edition details">
+          <div><dt>No.</dt><dd>001</dd></div>
+          <div><dt>Edition</dt><dd>Launch</dd></div>
+          <div><dt>Shipped</dt><dd>1,000+</dd></div>
+          <div><dt>Junior</dt><dd class="is-red">Jan 2027</dd></div>
+        </dl>
+      </header>
+      <div class="ed-dateline ed-mono">
+        <nav class="ed-nav" aria-label="Edition navigation">
+          <button type="button" data-open="masterplan" aria-haspopup="dialog">Master Plan</button>
+          <button type="button" data-open="story" aria-haspopup="dialog">Our Story</button>
+          <a href="website_field_e_careers.html?v=3" target="_blank" rel="noopener">Careers</a>
+          <button type="button" data-open="contact" aria-haspopup="dialog">Contact</button>
+          <a class="ed-cmp-link" href="website_monday_compare.html">Compare 4</a>
+        </nav>
+        <span class="ed-loc">Location: Waterloo, Canada<i class="ed-caret" aria-hidden="true"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="ed-hero-title">
+    <div class="ed-wrap">
+      <h1 class="ed-h1">
+        <span class="ed-lead">Eighteen months ago, we went all in on humanoids.</span>
+        <em>We ended up building five.</em>
+      </h1>
+    </div>
+  </section>
+
+  <section class="ed-wrap ed-spread">
+    <div class="ed-col-left">
+      <figure class="ed-plate ed-film-plate">
+        <span class="ed-reg r1" aria-hidden="true"></span>
+        <span class="ed-reg r2" aria-hidden="true"></span>
+        <span class="ed-reg r3" aria-hidden="true"></span>
+        <span class="ed-reg r4" aria-hidden="true"></span>
+        <span class="ed-tag">Plate 01 · Film</span>
+        <div class="ed-vid-box" data-open="film" role="button" tabindex="0" aria-label="Play full launch film">
+          <video data-preview data-src="v3/hero.mp4" poster="v3/hero_poster.jpg" muted loop playsinline preload="none"></video>
+          <button type="button" class="ed-vid-pause" id="ed-pause">Pause film</button>
+        </div>
+        <figcaption class="ed-plate-cap ed-mono">
+          <span>From the launch film · silent loop</span>
+          <button type="button" class="ed-cap-link" data-open="film" aria-haspopup="dialog">Play with sound ▸</button>
+        </figcaption>
+      </figure>
+
+      <div class="ed-byline ed-mono">By the AXIBO engineering desk · Waterloo, Canada</div>
+      <p class="ed-copy">
+        <strong>AXIBO is a robotics company based in Waterloo, Canada.</strong> We believe the future will be filled with robots of different shapes, sizes and capabilities. After shipping over 1,000 cinema robots worldwide, we went all in on humanoids and dexterous hands — building the platform of joints, software and manufacturing behind an ecosystem of them. Our mission is to build dark factories, starting with our own.
+        <button type="button" class="inline-link" data-open="story" aria-haspopup="dialog">Read our story ↗</button>
+      </p>
+
+      <button type="button" class="ed-mp-bar" data-open="masterplan" aria-haspopup="dialog">
+        <span class="ed-mp-badge">Master Plan ↗</span>
+        <span class="ed-mp-items">
+          <span><b>0.</b>Ship robots</span>
+          <span><b>1.</b>Dark factories</span>
+          <span><b>2.</b>Deploy ecosystem</span>
+        </span>
+      </button>
+
+      <div class="ed-ctas">
+        <button type="button" class="ed-btn" data-open="film" aria-haspopup="dialog">
+          <span class="ed-tri" aria-hidden="true"></span>Watch the film · 1:49
+        </button>
+        <button type="button" class="ed-btn is-acc" data-open="reserve" aria-haspopup="dialog">
+          Reserve Junior →
+        </button>
+      </div>
+      <div class="ed-ship-note">First Junior orders and shipping planned for January 2027.</div>
+    </div>
+
+    <div class="ed-col-right">
+      <dl class="ed-nums" aria-label="Key milestones">
+        <div><dt>18</dt><dd class="ed-mono">Months</dd></div>
+        <div><dt>5</dt><dd class="ed-mono">Robots</dd></div>
+        <div><dt>1</dt><dd class="ed-mono">Platform</dd></div>
+      </dl>
+
+      <figure class="ed-plate ed-lineup-plate" aria-label="Five humanoids at relative standing scale">
+        <span class="ed-reg r1" aria-hidden="true"></span>
+        <span class="ed-reg r2" aria-hidden="true"></span>
+        <span class="ed-reg r3" aria-hidden="true"></span>
+        <span class="ed-reg r4" aria-hidden="true"></span>
+        <span class="ed-tag">Plate 02 · The Line-up</span>
+        <div class="ed-lineup-stage">
+          <div class="lineup-grid">
+            <button class="robot-btn" data-model="0" type="button" aria-label="Inspect Clanker">
+              <span class="robot-figure"><img src="v3/clanker.webp" alt="Clanker biped" width="422" height="1000"></span>
+              <span class="robot-mark">Clanker</span>
+              <span class="robot-date">Q4 2027</span>
+            </button>
+            <button class="robot-btn" data-model="1" type="button" aria-label="Inspect North">
+              <span class="robot-figure"><img src="v3/north.webp" alt="North humanoid" width="456" height="1000"></span>
+              <span class="robot-mark">North</span>
+              <span class="robot-date">2028</span>
+            </button>
+            <button class="robot-btn is-featured" data-model="2" type="button" aria-label="Inspect Junior">
+              <span class="robot-figure"><img src="v3/junior_line.webp" alt="Junior research humanoid" width="393" height="1000"></span>
+              <span class="robot-mark">Junior</span>
+              <span class="robot-date">Jan 2027</span>
+            </button>
+            <button class="robot-btn" data-model="3" type="button" aria-label="Inspect Axle">
+              <span class="robot-figure"><img src="v3/axle.webp" alt="Axle mobile humanoid" width="402" height="1000"></span>
+              <span class="robot-mark">Axle</span>
+              <span class="robot-date">Q1 2027</span>
+            </button>
+            <button class="robot-btn" data-model="4" type="button" aria-label="Inspect Clad">
+              <span class="robot-figure"><img src="v3/clad.webp" alt="Clad protected biped" width="432" height="1000"></span>
+              <span class="robot-mark">Clad</span>
+              <span class="robot-date">2028</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="ed-plate-cap ed-mono">
+          <span id="ed-readout"><strong>Planned availability</strong> · Select a robot to inspect</span>
+          <span>4.6′ — 5.8′</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="ed-ticker" aria-hidden="true">
+    <div class="ed-tk">
+      <span>Waterloo, Canada</span><span>·</span>
+      <span>1,000+ Cinema Robots Shipped</span><span>·</span>
+      <span>Five Humanoids in 18 Months</span><span>·</span>
+      <span>One Common Platform</span><span>·</span>
+      <span>Junior Ships January 2027</span><span>·</span>
+      <span>Dark Factories · Robots Building Robots</span><span>·</span>
+      <span>Waterloo, Canada</span><span>·</span>
+      <span>1,000+ Cinema Robots Shipped</span><span>·</span>
+      <span>Five Humanoids in 18 Months</span><span>·</span>
+      <span>One Common Platform</span><span>·</span>
+      <span>Junior Ships January 2027</span><span>·</span>
+      <span>Dark Factories · Robots Building Robots</span><span>·</span>
+    </div>
+  </div>
 </main>
 
 <!-- ========================================================================
