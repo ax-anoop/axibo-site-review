@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AXIBO · Adaptive Hairline Folio · 9-Screen Render Audit</title>
+  <style>
+    @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    :root{--bg:#f6f6f3;--card:#fff;--ink:#151515;--soft:#52524e;--muted:#767670;--line:#e2e2dd;--acc:#D52B1E;--sans:"Archivo",-apple-system,sans-serif;--mono:"DM Mono",monospace}
+    *{box-sizing:border-box}
+    body{margin:0 auto;max-width:1760px;background:var(--bg);color:var(--ink);font-family:var(--sans);padding:24px clamp(18px,3vw,42px) 48px;-webkit-font-smoothing:antialiased}
+    header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+    .brand{display:inline-flex;align-items:center;gap:14px}
+    h1{margin:0;font:500 clamp(18px,1.5vw,24px)/1.1 var(--sans);letter-spacing:-0.03em}
+    .back{font:500 12px/1 var(--mono);color:var(--acc);padding:7px 12px;border:1px solid var(--acc);text-decoration:none}
+    .back:hover{background:var(--acc);color:#fff}
+    .sub{margin:0 0 20px;font:400 12.5px/1.55 var(--mono);color:var(--soft);max-width:96ch}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+    .thumb{background:#e9e9e5;padding:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+    .thumb img{display:block;max-width:100%;height:auto;max-height:520px;box-shadow:0 4px 20px rgba(0,0,0,.09)}
+    .card.is-mobile .thumb img{max-height:520px;width:auto}
+    .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px}
+    .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+    h2{margin:0;font:500 16px/1.2 var(--sans);letter-spacing:-0.025em}
+    .pill{font:500 11px/1 var(--mono);color:var(--acc);background:rgba(213,43,30,.08);padding:4px 7px;white-space:nowrap}
+    .desc{margin:0;font:400 12px/1.4 var(--mono);color:var(--soft)}
+    .metrics{margin:2px 0 0;font:400 11px/1.4 var(--mono);color:var(--muted)}
+    @media(max-width:960px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>AXIBO Adaptive Hairline Folio · 9 Real-World Screen Captures</h1></div>
+    <a class="back" href="website_folio.html">Open Live Adaptive Folio →</a>
+  </header>
+  <p class="sub">Real headless Chrome renders of <strong>website_folio.html</strong> across laptops, 100% vs 125% zoom, 1080p/1440p monitors, Ky's 21:9 &amp; 34" ultrawides, and iPhone. Built with aspect-locked container scaling (<code>width: clamp(920px, min(92vw, 174dvh), 1920px)</code> + <code>cqi</code> proportional typography &amp; hardware stage).</p>
+  <main class="grid">
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-01-laptop13.jpg?v=1" alt="13" Laptop / 1280×720"></div>
+      <div class="meta">
+        <div class="row"><h2>13" Laptop / 1280×720</h2><span class="pill">1280×720</span></div>
+        <p class="desc">MacBook Air / Windows 125% scaled laptop</p>
+        <p class="metrics">Shell 1178px (92%) · h1 45px · body 11.5px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-02-zoom125.jpg?v=1" alt="16" MBP @ 125% Zoom (1382×750)"></div>
+      <div class="meta">
+        <div class="row"><h2>16" MBP @ 125% Zoom (1382×750)</h2><span class="pill">1382×750</span></div>
+        <p class="desc">Anoop's zoomed browser window (Image 1)</p>
+        <p class="metrics">Shell 1271px (92%) · h1 49px · body 12.5px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-03-mbp14.jpg?v=1" alt="14" MacBook Pro @ 100% (1512×860)"></div>
+      <div class="meta">
+        <div class="row"><h2>14" MacBook Pro @ 100% (1512×860)</h2><span class="pill">1512×860</span></div>
+        <p class="desc">Standard 14-inch MacBook Pro default display</p>
+        <p class="metrics">Shell 1391px (92%) · h1 54px · body 13.6px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-04-mbp16.jpg?v=1" alt="16" MacBook Pro @ 100% (1728×1000)"></div>
+      <div class="meta">
+        <div class="row"><h2>16" MacBook Pro @ 100% (1728×1000)</h2><span class="pill">1728×1000</span></div>
+        <p class="desc">Anoop's 100% zoom window (Image 2 fixed!)</p>
+        <p class="metrics">Shell 1590px (92%) · h1 61px · body 15.6px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-05-desktop1080.jpg?v=1" alt="24" 1080p Desktop @ 100% (1920×960)"></div>
+      <div class="meta">
+        <div class="row"><h2>24" 1080p Desktop @ 100% (1920×960)</h2><span class="pill">1920×960</span></div>
+        <p class="desc">Standard 1920×1080 office monitor</p>
+        <p class="metrics">Shell 1670px (87%) · h1 64px · body 16.4px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-06-qhd27.jpg?v=1" alt="27" 1440p / 5K @ 100% (2560×1320)"></div>
+      <div class="meta">
+        <div class="row"><h2>27" 1440p / 5K @ 100% (2560×1320)</h2><span class="pill">2560×1320</span></div>
+        <p class="desc">Studio Display / 27-inch QHD monitor</p>
+        <p class="metrics">Shell 1920px (75%) · h1 74px · body 18px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-07-ultra21.jpg?v=1" alt="Ky's 21:9 Ultrawide (2560×1000)"></div>
+      <div class="meta">
+        <div class="row"><h2>Ky's 21:9 Ultrawide (2560×1000)</h2><span class="pill">2560×1000</span></div>
+        <p class="desc">2560×1080 ultrawide browser window</p>
+        <p class="metrics">Shell 1740px (68%) · h1 67px · body 17.1px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"><img src="field/folio-m-08-ultra34.jpg?v=1" alt="34" Ultrawide (3440×1320)"></div>
+      <div class="meta">
+        <div class="row"><h2>34" Ultrawide (3440×1320)</h2><span class="pill">3440×1320</span></div>
+        <p class="desc">3440×1440 super-wide monitor</p>
+        <p class="metrics">Shell 1920px (56%) · h1 74px · body 18px · scale ✓ · ovY 0</p>
+      </div>
+    </div>
+    <div class="card is-mobile">
+      <div class="thumb"><img src="field/folio-m-09-iphone.jpg?v=1" alt="iPhone Safari (390×844)"></div>
+      <div class="meta">
+        <div class="row"><h2>iPhone Safari (390×844)</h2><span class="pill">390×844</span></div>
+        <p class="desc">Mobile portrait layout</p>
+        <p class="metrics">Mobile portrait · ox 0 · scale ✓</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
