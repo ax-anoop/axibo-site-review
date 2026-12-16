@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AXIBO · 10 Strip Variations (Timeline Order)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
+  <style>
+    @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    :root{
+      --bg:#f8f8f6;--card:#ffffff;--ink:#151515;--soft:#52524e;--muted:#767670;
+      --line:#e2e2dd;--acc:#D52B1E;--sans:"Archivo",-apple-system,sans-serif;--mono:"DM Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0 auto;max-width:1760px;background:var(--bg);color:var(--ink);font-family:var(--sans);
+      padding:clamp(16px,2.4vh,28px) clamp(18px,3vw,42px) 44px;-webkit-font-smoothing:antialiased;
+    }
+    header{
+      display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px;
+    }
+    .brand{display:inline-flex;align-items:center;gap:14px}
+    .wm{width:100px;height:auto}
+    h1{margin:0;font:500 clamp(17px,1.4vw,22px)/1.1 var(--sans);letter-spacing:-0.03em}
+    .hint{font:400 11.5px/1.35 var(--mono);color:var(--muted)}
+    .hint strong{color:var(--ink);font-weight:500}
+
+    .grid{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+    }
+    .card{
+      background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;
+      text-decoration:none;color:inherit;overflow:hidden;
+      transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+    }
+    .card:hover{border-color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.07);transform:translateY(-2px)}
+    .thumb{aspect-ratio:16/10;width:100%;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+    .thumb img{display:block;width:100%;height:100%;object-fit:contain}
+    .meta{padding:13px 16px 15px;display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+    .left{display:flex;flex-direction:column;gap:4px}
+    .row{display:flex;align-items:baseline;gap:10px}
+    .num{font:500 11.5px/1 var(--mono);color:var(--acc)}
+    h2{margin:0;font:500 18px/1.1 var(--sans);letter-spacing:-0.03em}
+    p{margin:0;font:400 12px/1.45 var(--mono);letter-spacing:-0.02em;color:var(--soft)}
+    .open{font:500 12px/1 var(--mono);color:var(--ink);white-space:nowrap}
+    .card:hover .open{color:var(--acc)}
+    @media(max-width:960px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="wm" viewBox="0 0 511 84.3" aria-label="AXIBO">
+        <polygon points="79.1,83.6 65.5,83.6 39.5,13.6 13.6,83.6 0,83.6 31.8,0.9 47.3,0.9" fill="currentColor"/>
+        <polygon points="171.7,41.5 202.2,83.6 187.1,83.6 162.9,49.2 138.8,83.6 123.6,83.6 154,41.5 125.4,0.9 140.3,0.9 162.9,33.5 185.6,0.9 200.5,0.9" fill="#D52B1E"/>
+        <rect x="251.9" y="0.9" width="12.9" height="82.7" fill="currentColor"/>
+        <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
+        <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
+      </svg>
+      <h1>10 Strip variations · robots arranged by timeline</h1>
+    </div>
+    <div class="hint">Order: <strong>Junior (Jan 2027) → Axle (Q1 2027) → Clanker (Q4 2027) → North (2028) → Clad (2028)</strong> · Press ← / → or 1–0 inside</div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="website_strip10.html?view=baseline">
+      <div class="thumb"><img src="field/strip10-01-baseline.jpg" alt="01 Baseline"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">01</span><h2>Baseline (Hatch + Dots)</h2></div><p>Exact Strip design you shared — dot grid + 45° diagonal hatch floor, now in release order.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=pure">
+      <div class="thumb"><img src="field/strip10-02-pure.jpg" alt="02 Pure White"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">02</span><h2>Pure White (No Line, No Dots)</h2></div><p>Zero floor line, zero dots — only subtle studio contact shadows under each robot on pure white.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=hairline">
+      <div class="thumb"><img src="field/strip10-03-hairline.jpg" alt="03 Single Hairline"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">03</span><h2>Single Hairline</h2></div><p>Pure white background (no dots), anchored by one razor-thin 1px ground rule instead of hatch.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=timeline">
+      <div class="thumb"><img src="field/strip10-04-timeline.jpg" alt="04 Timeline Track"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">04</span><h2>Timeline Track</h2></div><p>Actual chronological roadmap line with milestone nodes — glowing red node on Junior (Jan 2027) leading to 2028.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=dots-clean">
+      <div class="thumb"><img src="field/strip10-05-dots-clean.jpg" alt="05 Dots Only"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">05</span><h2>Dots Only (No Line)</h2></div><p>Keeps the light engineering dot grid behind the robots while removing the horizontal hatch floor completely.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=pedestal">
+      <div class="thumb"><img src="field/strip10-06-pedestal.jpg" alt="06 Soft Studio Floor"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">06</span><h2>Soft Studio Floor</h2></div><p>No dots, no hatch — a whisper-light warm studio horizon band anchors the feet and labels cleanly.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=scale">
+      <div class="thumb"><img src="field/strip10-07-scale.jpg" alt="07 Height Ruler"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">07</span><h2>Height Ruler</h2></div><p>Pure white stage with a clean 0′–5.8′ architectural elevation ruler and faint dashed height guides.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=framed">
+      <div class="thumb"><img src="field/strip10-08-framed.jpg" alt="08 Blueprint Plate"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">08</span><h2>Blueprint Plate</h2></div><p>Unifies the panoramic film strip and 5-robot dot-grid gallery inside one crisp 1px framed plate.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=tall-film">
+      <div class="thumb"><img src="field/strip10-09-tall-film.jpg" alt="09 Tall Cinema"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">09</span><h2>Tall Cinema + No Line</h2></div><p>Gives the running film strip bigger widescreen presence (~21vh), paired with pure-white no-line robots below.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="website_strip10.html?view=studio-card">
+      <div class="thumb"><img src="field/strip10-10-studio-card.jpg" alt="10 Release Columns"></div>
+      <div class="meta">
+        <div class="left"><div class="row"><span class="num">10</span><h2>Release Columns</h2></div><p>Subtle vertical hairlines separate the five releases, with a soft spotlight and red accent bar on Junior first.</p></div>
+        <span class="open">Open →</span>
+      </div>
+    </a>
+  </main>
+</body>
+</html>
