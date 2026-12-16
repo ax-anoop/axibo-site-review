@@ -53,15 +53,15 @@
   box-shadow: 0 0 0 #141412;
 }
 [data-style="touch"] .reel-frame {
-  border: 1.5px solid #141412;
-  box-shadow: 4px 4px 0 #141412;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  border: 1px solid var(--line);
+  box-shadow: none;
 }
 [data-style="touch"] .video-block:hover .reel-frame {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: 2.5px 2.5px 0 #141412;
+  border-color: #141412;
+  transform: none;
+  box-shadow: none;
 }
-[data-style="touch"] .video-subbar { padding-top: 0.95cqi; }
+[data-style="touch"] .video-subbar { padding-top: 0.72cqi; }
 [data-style="touch"] dialog {
   background: #fcfcfa;
   border: 1.5px solid #141412;
