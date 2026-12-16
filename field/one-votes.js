@@ -3,6 +3,12 @@
   'use strict';
   const api = 'https://abacus.jasoncameron.dev';
   const poll = 'rvf7e09bb9e7';
+  const prefix = 'axibo:' + poll + ':';
+  const designs = ['reference', 'gallery', 'waterloo', 'drawing', 'cinema', 'junior'];
+  const browserCounter = 'voting_browsers';
+  const marker = prefix + browserCounter;
+  const browserTotal = document.querySelector('#browser-total');
+  const voteTotal = document.querySelector('#vote-total');
   const review = document.querySelector('#review');
   const status = document.querySelector('output');
   status.textContent = '';
@@ -15,15 +21,17 @@
   }
 
   // Only retry an explicit rate limit. A lost reply to a hit may already have counted.
-  async function request(action, button) {
-    const path = '/' + action + '/' + poll + '/' + button.dataset.counter;
+  async function request(action, counter) {
+    const path = '/' + action + '/' + poll + '/' + counter;
     for (let attempt = 0; ; attempt++) {
       const response = await fetch(api + path, {
         credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+        keepalive: action === 'hit',
         signal: AbortSignal.timeout?.(12000)
       });
-      if (response.status === 429 && attempt < 2) {
-        if (action === 'hit') notify('Busy right now. Still saving your vote…');
+      if (response.status === 429) {
+        if (attempt >= 2) throw new Error('Rate limited');
+        if (action === 'hit' && counter !== browserCounter) notify('Busy right now. Still saving your vote…');
         await new Promise(resolve => setTimeout(resolve, 10500 + Math.random() * 1200));
         continue;
       }
@@ -34,12 +42,62 @@
     }
   }
 
+  function showBrowsers(value) {
+    if (!browserTotal || Number(browserTotal.textContent) > value) return;
+    browserTotal.textContent = value;
+    document.querySelector('#browser-label').textContent = value === 1 ? 'voting browser tracked' : 'voting browsers tracked';
+  }
+
+  if (browserTotal) {
+    const info = browserTotal.closest('details');
+    document.addEventListener('click', event => {
+      if (!info.contains(event.target)) info.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && info.open) {
+        info.open = false;
+        info.querySelector('summary').focus();
+      }
+    });
+  }
+
+  // The six per-design keys predate the browser count. A returning voter can
+  // contribute once without replaying any of those choices. No identifier leaves the device.
+  async function countVotingBrowser() {
+    if (navigator.onLine === false) return;
+    const claim = async () => {
+      if (localStorage.getItem(marker)) return;
+      const voted = designs.some(id => ['like', 'dislike'].includes(localStorage.getItem(prefix + id)));
+      if (!voted) return;
+      // Reserve the increment before dispatch. Abacus has no idempotency key,
+      // so we must not repeat a hit whose response was lost during navigation.
+      localStorage.setItem(marker, 'pending');
+      try {
+        const value = await request('hit', browserCounter);
+        localStorage.setItem(marker, 'counted');
+        showBrowsers(value);
+      } catch (error) {
+        if (error.message === 'Rate limited') localStorage.removeItem(marker);
+      }
+    };
+    try {
+      if (navigator.locks) await navigator.locks.request(marker, claim);
+      else await claim();
+    } catch {
+      // If persistent storage is blocked, keep the vote but skip browser counting.
+    }
+  }
+
   function showCount(button, value) {
     // Counters only increase, so a late background read cannot hide a new vote.
     const count = button.querySelector('strong');
     if (value < Number(count.textContent)) return;
     count.textContent = value;
     button.setAttribute('aria-label', button.title + ', ' + value + ' votes');
+    if (voteTotal) {
+      const sum = buttons.reduce((n, b) => n + Number(b.querySelector('strong').textContent), 0);
+      if (Number.isSafeInteger(sum)) voteTotal.textContent = sum;
+    }
   }
 
   for (const card of document.querySelectorAll('main article, #review')) {
@@ -47,7 +105,7 @@
       : new URL(card.querySelector('a').href).searchParams.get('view');
     const name = id[0].toUpperCase() + id.slice(1);
     if (review) review.querySelector('h2 span').textContent = name;
-    const key = 'axibo:' + poll + ':' + id;
+    const key = prefix + id;
     let box = card.querySelector('.votes');
     // Previously cached versions of the comparison page used a template.
     if (!box) {
@@ -72,11 +130,12 @@
     async function record(button) {
       render(); // Another tab may have finished voting while we waited.
       if (vote) return;
-      const value = await request('hit', button);
+      const value = await request('hit', button.dataset.counter);
       vote = button.dataset.vote;
       try { localStorage.setItem(key, vote); } catch { /* Keep this tab's vote. */ }
       showCount(button, value);
       notify('Vote recorded for ' + name + '.');
+      void countVotingBrowser();
     }
     for (const [i, label] of ['Like', 'Dislike'].entries()) {
       const button = box.children[i];
@@ -119,14 +178,20 @@
   let refreshing = false;
   let lastRead = 0;
   async function refresh() {
-    if (refreshing || document.hidden || (review && !review.open)) return;
+    if (refreshing || document.hidden) return;
+    void countVotingBrowser();
+    if (review && !review.open) return;
     refreshing = true;
     let failed = false;
     const queue = buttons.slice();
+    if (browserTotal) queue.unshift(browserTotal);
     async function worker() {
       while (queue.length) {
-        const button = queue.shift();
-        try { showCount(button, await request('get', button)); }
+        const item = queue.shift();
+        try {
+          if (item === browserTotal) showBrowsers(await request('get', browserCounter));
+          else showCount(item, await request('get', item.dataset.counter));
+        }
         catch { failed = true; }
       }
     }
@@ -143,9 +208,8 @@
       document.querySelector('.playback video').pause();
       if (Date.now() - lastRead > 10000) refresh();
     });
-  } else {
-    refresh();
   }
+  refresh();
   setInterval(refresh, 60000);
   window.addEventListener('online', refresh);
   document.addEventListener('visibilitychange', () => {
