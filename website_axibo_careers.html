@@ -119,7 +119,7 @@
     }
     .photo-frame img{
       width:100%;
-      aspect-ratio:3/2;
+      aspect-ratio:4/3;
       object-fit:cover;
       object-position:center center;
     }
@@ -137,7 +137,7 @@
 
     @media(max-width:1080px){
       .careers-split{grid-template-columns:1fr}
-      .photo-frame img{aspect-ratio:16/9}
+      .photo-frame img{aspect-ratio:4/3}
     }
     @media(max-width:900px){
       .wrap{width:calc(100% - 36px)}
@@ -257,11 +257,11 @@
 
       <figure class="photo-col">
         <div class="photo-frame">
-          <img id="careers-photo" src="stills/careers_set_4.jpg" alt="AXIBO engineer assembling Junior humanoid hardware on the workbench in Waterloo">
+          <img src="stills/careers-waterloo-lab.webp" alt="AXIBO engineer working on dexterous hands and robot hardware at the Waterloo workbench" width="1840" height="1376">
         </div>
         <figcaption class="photo-cap">
           <span>Waterloo hardware lab</span>
-          <span>Junior assembly</span>
+          <span>Dexterous hands &amp; hardware</span>
         </figcaption>
       </figure>
     </section>
@@ -272,18 +272,5 @@
     <a href="mailto:contact@axibo.com">contact@axibo.com</a>
   </footer>
 </div>
-<script>
-  const PICS = {
-    '1': 'stills/careers_set_1.jpg',
-    '2': 'stills/careers_set_2.jpg',
-    '3': 'stills/careers_set_3.jpg',
-    '4': 'stills/careers_set_4.jpg',
-    '5': 'stills/careers_set_5.jpg',
-    'clean': 'stills/careers-junior-bench.jpg',
-    'headphones': 'stills/careers-junior-headphones.jpg'
-  };
-  const pic = new URLSearchParams(location.search).get('pic');
-  if (pic && PICS[pic]) document.getElementById('careers-photo').src = PICS[pic];
-</script>
 </body>
 </html>
