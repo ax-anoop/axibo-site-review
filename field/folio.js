@@ -9,11 +9,36 @@
   const TONE_IDS = Object.keys(TONES);
 
   const ROBOTS = [
-    { slug: 'junior',  name: 'Junior',  height: '4.6 ft', role: 'Research humanoid',  date: 'Jan 2027', featured: true, img: 'v3/junior_line.webp', alt: 'Orange and white research humanoid', desc: 'Our first humanoid for researchers and developers. Orders and shipping are planned for January 2027.' },
-    { slug: 'axle',    name: 'Axle',    height: '5.2 ft', role: 'Mobile manipulator', date: 'Q1 2027', img: 'v3/axle.webp',    alt: 'Black humanoid upper body on a wheeled base', desc: 'Junior’s upper body on a mobile base for operating across multiple work stations.' },
-    { slug: 'clanker', name: 'Clanker', height: '5.2 ft', role: 'High-agility biped', date: 'Q4 2027', clanker: true, img: 'v3/clanker.webp', alt: 'All-black bipedal humanoid robot', desc: 'A high-agility biped designed for higher torque and dynamic locomotion.' },
-    { slug: 'north',   name: 'North',   height: '5.8 ft', role: 'Full-size humanoid', date: '2028',    img: 'v3/north.webp',   alt: 'Full-size bipedal robot in a fabric suit', desc: 'Our full-size humanoid with a soft fabric outer layer.' },
-    { slug: 'clad',    name: 'Clad',    height: '5.2 ft', role: 'Protected biped',    date: '2028',    img: 'v3/clad.webp',    alt: 'Tan humanoid with protective outer panels', desc: 'A biped with protective outer panels covering its torso, limbs and joints.' }
+    {
+      slug: 'junior', name: 'Junior', height: '4.6 ft', role: 'Research humanoid', date: 'Jan 2027', featured: true,
+      img: 'v3/junior_line.webp', alt: 'Orange and white research humanoid',
+      hover: 'First commercial humanoid for researchers and developers. Planned January 2027.',
+      desc: 'Our first commercial humanoid, built for researchers and developers. Designed around custom AXIBO electronics and an open developer stack for teleoperation, reinforcement learning, and policy training. Orders and first shipments are planned for January 2027.'
+    },
+    {
+      slug: 'axle', name: 'Axle', height: '5.2 ft', role: 'Mobile manipulator', date: 'Q1 2027',
+      img: 'v3/axle.webp', alt: 'Black humanoid upper body on a wheeled base',
+      hover: 'Junior’s upper body on a wheeled base built for multi-station industrial and lab work.',
+      desc: 'Combines Junior’s bimanual upper body with an omnidirectional mobile base. Built for labs and factory floors where reach, payload stability, and long runtime across multiple workstations matter more than bipedal legs.'
+    },
+    {
+      slug: 'clanker', name: 'Clanker', height: '5.2 ft', role: 'High-agility biped', date: 'Q4 2027', clanker: true,
+      img: 'v3/clanker.webp', alt: 'All-black bipedal humanoid robot',
+      hover: 'High-torque bipedal platform engineered for dynamic locomotion and agile control.',
+      desc: 'A high-agility bipedal humanoid engineered for higher joint torque, speed, and dynamic locomotion. Built to push full-body balance and mobility across unstructured environments.'
+    },
+    {
+      slug: 'north', name: 'North', height: '5.8 ft', role: 'Full-size humanoid', date: '2028',
+      img: 'v3/north.webp', alt: 'Full-size bipedal robot in a fabric suit',
+      hover: 'Full human-scale 5.8 ft humanoid with a soft fabric exterior for working around people.',
+      desc: 'Our full human-scale humanoid wrapped in a soft, compliant fabric exterior. Designed for human-sized workspaces and safer physical interaction alongside people.'
+    },
+    {
+      slug: 'clad', name: 'Clad', height: '5.2 ft', role: 'Protected biped', date: '2028',
+      img: 'v3/clad.webp', alt: 'Tan humanoid with protective outer panels',
+      hover: 'Armored, enclosed biped built to protect joints and hardware on harsh factory floors.',
+      desc: 'A ruggedized biped enclosed in protective outer panels covering its torso, limbs, and joints. Built for harsh industrial environments where dust, debris, and physical contact break exposed hardware.'
+    }
   ];
 
   const q = sel => document.querySelector(sel);
@@ -86,7 +111,7 @@
   qa('.robot-btn').forEach(btn => {
     const idx = Number(btn.dataset.model);
     const r = ROBOTS[idx];
-    const onEnter = () => { timeline.innerHTML = `<strong>${r.name}</strong> · ${r.date} · ${r.height} · ${r.desc}`; };
+    const onEnter = () => { timeline.innerHTML = `<strong>${r.name}</strong> · ${r.date} · ${r.height} · ${r.hover || r.desc}`; };
     const onLeave = () => { timeline.innerHTML = defaultHint; };
     btn.addEventListener('mouseenter', onEnter);
     btn.addEventListener('focus', onEnter);

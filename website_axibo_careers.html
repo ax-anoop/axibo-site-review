@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AXIBO · Careers in Waterloo, Canada</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" href="field/archivo.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="field/dm-mono-400.woff2" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    :root{
+      --bg:#f8f8f5;--surface:#f0efe9;--ink:#151514;--body:#484844;--muted:#72716b;
+      --line:#cfcec7;--line-soft:#e1e0d9;--acc:#D52B1E;--acc-hover:#B52217;
+      --sans:"Archivo",-apple-system,BlinkMacSystemFont,sans-serif;
+      --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    }
+    h1,h2,h3,p{margin:0}
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block}
+    .symbols{position:absolute;width:0;height:0;overflow:hidden}
+    .dot{color:var(--acc)}
+
+    .wrap{width:min(1260px,calc(100% - 48px));margin:0 auto}
+
+    .masthead{
+      height:72px;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand-group{display:inline-flex;align-items:center;gap:16px;min-width:0}
+    .wordmark{width:112px;height:auto;color:var(--ink);flex:none}
+    .brand-sep{width:1px;height:16px;background:var(--line);flex:none}
+    .place{
+      display:inline-flex;align-items:center;gap:7px;
+      font:400 11.5px/1 var(--mono);letter-spacing:0.045em;text-transform:uppercase;color:var(--muted);white-space:nowrap;
+    }
+    .place svg{width:13px;height:13px;color:var(--acc);flex:none}
+    .site-nav{display:inline-flex;align-items:center;font:400 13px/1 var(--mono);letter-spacing:-0.02em}
+    .site-nav > * + *::before{
+      content:"";display:inline-block;width:1px;height:12px;background:var(--line);margin-inline:18px;vertical-align:-1px;
+    }
+    .site-nav a:hover{color:var(--acc)}
+    .site-nav a[aria-current="page"]{color:var(--acc)}
+
+    main{padding:clamp(36px,6vh,68px) 0 64px}
+    .hero{
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);
+      align-items:end;padding-bottom:clamp(28px,4.5vh,46px);border-bottom:1px solid var(--line-soft);
+    }
+    h1{font:500 clamp(38px,4.4vw,62px)/1.02 var(--sans);letter-spacing:-0.05em}
+    .lead-sub{margin-top:14px;font:400 15px/1.55 var(--mono);letter-spacing:-0.02em;color:var(--ink)}
+    .about{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+    .about p{font:400 13.5px/1.72 var(--mono);letter-spacing:-0.02em;color:var(--body);max-width:56ch}
+    .btn-solid{
+      display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;
+      background:var(--acc);color:#fff;font:400 13px/1 var(--mono);letter-spacing:-0.02em;
+      transition:background .16s ease;
+    }
+    .btn-solid:hover{background:var(--acc-hover)}
+
+    .photo{
+      margin-top:clamp(26px,3.6vh,40px);width:100%;aspect-ratio:21/9;object-fit:cover;
+      border:1px solid var(--line);background:var(--surface);
+    }
+
+    .roles-sec{margin-top:clamp(40px,6vh,68px)}
+    .sec-head{
+      display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+      padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px;
+    }
+    .sec-head h2{font:500 clamp(22px,2vw,28px)/1.1 var(--sans);letter-spacing:-0.035em}
+    .sec-head span{font:400 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}
+
+    .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.8vw,38px)}
+    .team h3{
+      font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:0.06em;color:var(--acc);
+      padding-bottom:10px;border-bottom:1px solid var(--line-soft);margin-bottom:4px;
+    }
+    .role{
+      display:flex;flex-direction:column;gap:5px;padding:14px 0;border-bottom:1px solid var(--line-soft);
+      transition:color .15s ease;
+    }
+    .role strong{font:500 14.5px/1.3 var(--sans);letter-spacing:-0.02em;color:var(--ink)}
+    .role small{font:400 12px/1.5 var(--mono);letter-spacing:-0.02em;color:var(--body)}
+    .role:hover strong{color:var(--acc)}
+
+    .apply-box{
+      margin-top:44px;padding:24px 26px;background:var(--surface);border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    }
+    .apply-box h2{font:500 20px/1.15 var(--sans);letter-spacing:-0.03em;margin-bottom:6px}
+    .apply-box p{font:400 12.5px/1.55 var(--mono);color:var(--body);max-width:58ch}
+
+    footer{
+      border-top:1px solid var(--line);padding:22px 0 36px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      font:400 12.5px/1 var(--mono);color:var(--muted);
+    }
+    footer a:hover{color:var(--acc)}
+
+    @media(max-width:900px){
+      .wrap{width:calc(100% - 36px)}
+      .masthead{height:58px}
+      .wordmark{width:88px}
+      .brand-sep,.place{display:none}
+      .site-nav{font-size:11.5px}
+      .site-nav > * + *::before{margin-inline:10px}
+      .hero,.team-grid{grid-template-columns:1fr}
+      .photo{aspect-ratio:16/9}
+    }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <defs>
+    <symbol id="wm" viewBox="0 0 511 84.3">
+      <polygon points="79.1,83.6 65.5,83.6 39.5,13.6 13.6,83.6 0,83.6 31.8,0.9 47.3,0.9" fill="currentColor"/>
+      <polygon points="171.7,41.5 202.2,83.6 187.1,83.6 162.9,49.2 138.8,83.6 123.6,83.6 154,41.5 125.4,0.9 140.3,0.9 162.9,33.5 185.6,0.9 200.5,0.9" fill="var(--acc)"/>
+      <rect x="251.9" y="0.9" width="12.9" height="82.7" fill="currentColor"/>
+      <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
+      <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 32 32"><path fill="currentColor" d="m16 0 3.1 6.3 3.2-1.6-1.7 10.1 5-5.1.9 3.3 5.4-1.2-1.9 5.6 2 1.2-8.8 7 1.1 3.1-7.8-1.1.3 4.4h-1.6l.3-4.4-7.8 1.1 1.1-3.1-8.8-7 2-1.2-1.9-5.6L5.5 13l.9-3.3 5 5.1L9.7 4.7l3.2 1.6Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand-group">
+      <a href="website_axibo_final.html" aria-label="Back to AXIBO home">
+        <svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true"><use href="#wm"/></svg>
+      </a>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <div class="place">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#leaf"/></svg>
+        <span>Waterloo, Canada</span>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="website_axibo_final.html">← Home</a>
+      <a href="website_axibo_careers.html" aria-current="page">Careers</a>
+      <a href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">Openings ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Work at AXIBO<span class="dot">.</span></h1>
+        <p class="lead-sub">Help us build robots that build robots.</p>
+      </div>
+      <div class="about">
+        <p>We design, machine, and build humanoids under one roof in Waterloo, Canada. We build custom joint electronics, write shared control software, and run our own CNC shop. Our goal is a dark factory where AXIBO robots manufacture the next generation of AXIBO robots.</p>
+        <a class="btn-solid" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">See open roles on Breezy ↗</a>
+      </div>
+    </section>
+
+    <img class="photo" src="stills/workbench-assembly.png" alt="AXIBO engineer assembling robot hardware at the workbench in Waterloo" width="2162" height="1204">
+
+    <section class="roles-sec" id="roles">
+      <div class="sec-head">
+        <h2>Teams in Waterloo</h2>
+        <span>On-site · Waterloo, Canada</span>
+      </div>
+      <div class="team-grid">
+        <div class="team">
+          <h3>Hardware</h3>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Electrical Engineer, Motor Control</strong>
+            <small>Design custom boards that drive our robots' joints.</small>
+          </a>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Mechanical Engineer, Actuators</strong>
+            <small>Develop next-generation joints and actuators in house.</small>
+          </a>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Robotics Technician</strong>
+            <small>Build, wire, calibrate, and test full humanoid systems.</small>
+          </a>
+        </div>
+
+        <div class="team">
+          <h3>Software</h3>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Controls Engineer</strong>
+            <small>Write the shared controllers across our robot lineup.</small>
+          </a>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Simulation Engineer</strong>
+            <small>Build simulation pipelines and transfer policies to hardware.</small>
+          </a>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Software Engineer, Junior SDK</strong>
+            <small>Build developer tooling for teleop, RL, and policy training.</small>
+          </a>
+        </div>
+
+        <div class="team">
+          <h3>Manufacturing</h3>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>CNC Machinist</strong>
+            <small>Set up and run CNC mills producing robot hardware in house.</small>
+          </a>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>CAM Programmer</strong>
+            <small>Turn mechanical designs into fixtures and production toolpaths.</small>
+          </a>
+          <a class="role" href="https://axibo-inc.breezy.hr/" target="_blank" rel="noopener">
+            <strong>Manufacturing Engineer</strong>
+            <small>Scale repeatable assembly and machining processes for production.</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="apply-box">
+        <div>
+          <h2>Don't see your exact role?</h2>
+          <p>We hire strong builders across mechanical, electrical, controls, VLA/RL, and machining. Send us what you have built.</p>
+        </div>
+        <a class="btn-solid" href="mailto:contact@axibo.com?subject=Joining%20AXIBO">Email contact@axibo.com →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="website_axibo_final.html">← Back to AXIBO</a>
+    <a href="mailto:contact@axibo.com">contact@axibo.com</a>
+  </footer>
+</div>
+</body>
+</html>
