@@ -257,8 +257,8 @@
 
   document.addEventListener('keydown', e => {
     if (dlgStudio.open) {
-      if (q('#st-next') && e.key === 'ArrowRight') isGalleryModal ? renderGalleryPhoto(activePhoto + 1) : renderStudio(activeRobot + 1);
-      if (q('#st-prev') && e.key === 'ArrowLeft') isGalleryModal ? renderGalleryPhoto(activePhoto - 1) : renderStudio(activeRobot - 1);
+      if (q('#st-next') && (e.key === 'ArrowRight' || e.key === 'ArrowDown')) { e.preventDefault(); isGalleryModal ? renderGalleryPhoto(activePhoto + 1) : renderStudio(activeRobot + 1); }
+      if (q('#st-prev') && (e.key === 'ArrowLeft' || e.key === 'ArrowUp')) { e.preventDefault(); isGalleryModal ? renderGalleryPhoto(activePhoto - 1) : renderStudio(activeRobot - 1); }
       return;
     }
     if (isClean || q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
