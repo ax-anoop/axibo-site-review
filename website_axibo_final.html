@@ -20,8 +20,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
   <link rel="preload" as="font" href="field/archivo.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="field/dm-mono-400.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="field/folio.css?v=9">
-  <script src="field/folio.js?v=7" defer></script>
+  <link rel="stylesheet" href="field/folio.css?v=10">
+  <script src="field/folio.js?v=8" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -227,11 +227,19 @@
 
 <dialog id="dlg-studio" aria-labelledby="st-name">
   <div class="dlg-head">
-    <span class="dlg-kicker"><svg viewBox="0 0 32 32"><use href="#leaf"/></svg>Junior · First Commercial Humanoid</span>
+    <span class="dlg-kicker"><svg viewBox="0 0 32 32"><use href="#leaf"/></svg>Junior · Studio Gallery · <span id="st-counter">01 / 07</span></span>
     <button type="button" class="dlg-close" data-close aria-label="Close Junior info"><svg class="ic" viewBox="0 0 24 24"><use href="#close"/></svg></button>
   </div>
-  <div class="studio-box-stage is-single">
-    <img id="st-img" src="v3/junior_opt_a_orange.webp" alt="">
+  <div class="studio-box-stage is-gallery">
+    <button type="button" class="step-arrow" id="st-prev" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24"><use href="#left"/></svg></button>
+    <div class="studio-photo-wrap">
+      <img id="st-img" src="passd_review/after_1_front.jpg" alt="Junior front studio view">
+    </div>
+    <button type="button" class="step-arrow" id="st-next" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+  </div>
+  <div class="studio-thumbs-bar">
+    <div class="studio-thumbs" id="st-thumbs" role="tablist" aria-label="Junior studio angles"></div>
+    <span class="studio-caption" id="st-caption">Front view</span>
   </div>
   <div class="dlg-body">
     <div class="studio-box-meta">

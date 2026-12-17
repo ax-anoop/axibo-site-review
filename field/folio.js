@@ -8,6 +8,16 @@
   };
   const TONE_IDS = Object.keys(TONES);
 
+  const JUNIOR_GALLERY = [
+    { src: 'passd_review/after_1_front.jpg', label: 'Front view', alt: 'Junior humanoid front studio view' },
+    { src: 'passd_review/after_2_threequarter.jpg', label: 'Three-quarter view', alt: 'Junior humanoid three-quarter studio view' },
+    { src: 'passd_review/after_3_side_left.jpg', label: 'Left profile', alt: 'Junior humanoid left side profile' },
+    { src: 'passd_review/after_4_side_right.jpg', label: 'Right profile', alt: 'Junior humanoid right side profile' },
+    { src: 'passd_review/after_5_back.jpg', label: 'Rear & I/O panel', alt: 'Junior humanoid rear view with E-STOP and ports' },
+    { src: 'passd_review/after_6_head.jpg', label: 'Head & optics', alt: 'Junior head camera array close-up' },
+    { src: 'passd_review/after_7_hand.jpg', label: 'Hand & forearm', alt: 'Junior articulated hand and forearm close-up' }
+  ];
+
   const JUNIOR_IMGS = {
     current: 'v3/junior_line.webp',
     a: 'v3/junior_opt_a.webp',
@@ -64,8 +74,6 @@
     ROBOTS[0].img = JUNIOR_IMGS[juniorVariant];
     const jImg = q('#junior-img');
     if (jImg) jImg.src = JUNIOR_IMGS[juniorVariant];
-    const stImg = q('#st-img');
-    if (stImg) stImg.src = JUNIOR_IMGS[juniorVariant];
   }
 
   function syncUrl() {
@@ -106,15 +114,52 @@
   const timeline = q('#timeline');
   const defaultHint = timeline.innerHTML;
   const dlgStudio = q('#dlg-studio');
+  const thumbsWrap = q('#st-thumbs');
+  const isGalleryModal = !!thumbsWrap;
   let activeRobot = 0;
+  let activePhoto = 0;
+
+  function renderGalleryPhoto(pIdx) {
+    activePhoto = (pIdx + JUNIOR_GALLERY.length) % JUNIOR_GALLERY.length;
+    const item = JUNIOR_GALLERY[activePhoto];
+    const img = q('#st-img');
+    img.src = item.src;
+    img.alt = item.alt;
+    img.classList.remove('is-clanker');
+    const ctr = q('#st-counter');
+    if (ctr) ctr.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(JUNIOR_GALLERY.length).padStart(2, '0')}`;
+    const cap = q('#st-caption');
+    if (cap) cap.textContent = item.label;
+    qa('.studio-thumb').forEach((t, i) => {
+      t.classList.toggle('is-on', i === activePhoto);
+      t.setAttribute('aria-selected', i === activePhoto ? 'true' : 'false');
+    });
+    if (document.activeElement?.classList.contains('studio-thumb')) {
+      const cur = q(`.studio-thumb[data-photo="${activePhoto}"]`);
+      if (cur) cur.focus({ preventScroll: true });
+    }
+  }
+
+  if (isGalleryModal) {
+    thumbsWrap.innerHTML = JUNIOR_GALLERY.map((g, i) =>
+      `<button type="button" class="studio-thumb${i === 0 ? ' is-on' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="${g.label}" data-photo="${i}"><img src="${g.src}" alt="" loading="lazy"></button>`
+    ).join('');
+    qa('.studio-thumb').forEach(btn => {
+      btn.addEventListener('click', () => renderGalleryPhoto(Number(btn.dataset.photo)));
+    });
+  }
 
   function renderStudio(idx) {
     activeRobot = (idx + ROBOTS.length) % ROBOTS.length;
     const r = ROBOTS[activeRobot];
-    const img = q('#st-img');
-    img.src = r.img;
-    img.alt = r.alt;
-    img.classList.toggle('is-clanker', !!r.clanker);
+    if (isGalleryModal && activeRobot === 0) {
+      renderGalleryPhoto(0);
+    } else {
+      const img = q('#st-img');
+      img.src = r.img;
+      img.alt = r.alt;
+      img.classList.toggle('is-clanker', !!r.clanker);
+    }
     q('#st-name').textContent = r.name;
     q('#st-height').textContent = r.height;
     q('#st-role').textContent = r.role;
@@ -139,8 +184,8 @@
     }
   });
 
-  if (q('#st-prev')) q('#st-prev').onclick = () => renderStudio(activeRobot - 1);
-  if (q('#st-next')) q('#st-next').onclick = () => renderStudio(activeRobot + 1);
+  if (q('#st-prev')) q('#st-prev').onclick = () => isGalleryModal ? renderGalleryPhoto(activePhoto - 1) : renderStudio(activeRobot - 1);
+  if (q('#st-next')) q('#st-next').onclick = () => isGalleryModal ? renderGalleryPhoto(activePhoto + 1) : renderStudio(activeRobot + 1);
 
   const dlgMP = q('#dlg-masterplan');
   const mpItems = qa('.mp-modal-item');
@@ -212,8 +257,8 @@
 
   document.addEventListener('keydown', e => {
     if (dlgStudio.open) {
-      if (q('#st-next') && e.key === 'ArrowRight') renderStudio(activeRobot + 1);
-      if (q('#st-prev') && e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
+      if (q('#st-next') && e.key === 'ArrowRight') isGalleryModal ? renderGalleryPhoto(activePhoto + 1) : renderStudio(activeRobot + 1);
+      if (q('#st-prev') && e.key === 'ArrowLeft') isGalleryModal ? renderGalleryPhoto(activePhoto - 1) : renderStudio(activeRobot - 1);
       return;
     }
     if (isClean || q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
