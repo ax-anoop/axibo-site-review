@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AXIBO · Junior Pass D Studio Retouch Review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
+  <style>
+    @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    :root {
+      --bg: #f8f8f5;
+      --surface: #f0efe9;
+      --ink: #151514;
+      --body: #484844;
+      --muted: #72716b;
+      --line: #cfcec7;
+      --line-soft: #e1e0d9;
+      --acc: #D52B1E;
+      --acc-hover: #B52217;
+      --sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 13px/1.55 var(--mono); -webkit-font-smoothing: antialiased; }
+    h1, h2, p { margin: 0; }
+    a, button { color: inherit; font: inherit; text-decoration: none; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    img, svg { display: block; }
+
+    .wrap { width: min(1360px, calc(100vw - 40px)); margin: 0 auto; padding-bottom: 64px; }
+    .mast {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 0 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 14px; }
+    .wordmark { width: 102px; height: auto; color: var(--ink); }
+    .sep { width: 1px; height: 16px; background: var(--line); }
+    .kicker { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+
+    .controls { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-pill {
+      padding: 8px 13px; border: 1px solid var(--line); font-size: 11.5px; color: var(--body); background: var(--bg);
+      transition: all 0.15s ease;
+    }
+    .btn-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-pill.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-red {
+      padding: 8px 14px; background: var(--acc); color: #fff; font-size: 11.5px; transition: background 0.15s ease;
+    }
+    .btn-red:hover { background: var(--acc-hover); }
+
+    .intro { padding: 26px 0 22px; }
+    .intro h1 { font: 500 clamp(26px, 3vw, 38px)/1.06 var(--sans); letter-spacing: -0.045em; }
+    .intro h1 .dot { color: var(--acc); }
+    .intro p { margin-top: 8px; color: var(--body); max-width: 74ch; font-size: 12.5px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
+    .card.is-wide { grid-column: span 2; }
+    .card-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--line-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .card-title { display: inline-flex; align-items: baseline; gap: 10px; }
+    .card-num { font-size: 11px; color: var(--acc); font-weight: 500; }
+    .card-head h2 { font: 500 16px/1.2 var(--sans); letter-spacing: -0.025em; }
+    .card-tools { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); }
+    .seg button { padding: 4px 10px; color: var(--muted); transition: all 0.12s ease; }
+    .seg button.is-on { background: var(--ink); color: #fff; }
+    .dl-link { padding: 5px 10px; border: 1px solid var(--line); color: var(--ink); }
+    .dl-link:hover { border-color: var(--acc); color: var(--acc); }
+
+    /* SIDE-BY-SIDE COMPARE OR SINGLE */
+    .stage-split {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px; background: var(--line-soft);
+    }
+    .stage-split.mode-after { grid-template-columns: 1fr; }
+    .stage-split.mode-after .pane-before { display: none; }
+    .stage-split.mode-before { grid-template-columns: 1fr; }
+    .stage-split.mode-before .pane-after { display: none; }
+
+    .pane { position: relative; background: #cfd0d2; overflow: hidden; }
+    .pane img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+    .pane-tag {
+      position: absolute; top: 10px; left: 10px; padding: 4px 8px;
+      background: rgba(21, 21, 20, 0.78); color: #fff; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    .pane-after .pane-tag { background: var(--acc); }
+
+    .card-note {
+      padding: 12px 16px; border-top: 1px solid var(--line-soft);
+      font-size: 11.5px; color: var(--body); line-height: 1.5;
+    }
+
+    dialog {
+      margin: auto; padding: 0; border: 1px solid var(--ink); background: #141413;
+      max-width: 94vw; max-height: 94dvh; overflow: hidden;
+    }
+    dialog::backdrop { background: rgba(15, 15, 14, 0.78); backdrop-filter: blur(4px); }
+    dialog img { max-width: 94vw; max-height: 88dvh; width: auto; height: auto; display: block; }
+    .lb-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; color: #fff; font-size: 11.5px; border-bottom: 1px solid #2c2c2a;
+    }
+    .lb-close { padding: 4px 10px; border: 1px solid #444; color: #fff; }
+    .lb-close:hover { border-color: #fff; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .card.is-wide { grid-column: auto; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100vw - 24px); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">
+      <a href="website_axibo_final.html" aria-label="AXIBO">
+        <svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true">
+          <polygon points="79.1,83.6 65.5,83.6 39.5,13.6 13.6,83.6 0,83.6 31.8,0.9 47.3,0.9" fill="currentColor"/>
+          <polygon points="171.7,41.5 202.2,83.6 187.1,83.6 162.9,49.2 138.8,83.6 123.6,83.6 154,41.5 125.4,0.9 140.3,0.9 162.9,33.5 185.6,0.9 200.5,0.9" fill="var(--acc)"/>
+          <rect x="251.9" y="0.9" width="12.9" height="82.7" fill="currentColor"/>
+          <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
+          <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
+        </svg>
+      </a>
+      <span class="sep"></span>
+      <span class="kicker">Junior Pass D · Studio Retouch Review</span>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn-pill is-on" data-global="split">Side by side</button>
+      <button type="button" class="btn-pill" data-global="after">Fixed only</button>
+      <button type="button" class="btn-pill" data-global="before">Original only</button>
+      <a class="btn-red" href="website_axibo_final.html">Homepage ↗</a>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h1>Junior Pass D studio fixes<span class="dot">.</span></h1>
+    <p>Replaced the bulky 3-hole wrist plates with the clean flush Option A forearm cuff across all 6 full/detail angles, straightened the backward lean on both side profiles to dead-vertical standing posture, removed the dangling olive rigging strap from the back handle, cleaned off the hand QR stickers, and preserved the tack-sharp original E-STOP panel and head close-up. Click any photo to inspect full size.</p>
+  </section>
+
+  <section class="grid" id="grid"></section>
+</div>
+
+<dialog id="lb">
+  <div class="lb-bar">
+    <span id="lb-cap"></span>
+    <button type="button" class="lb-close" id="lb-close">Close</button>
+  </div>
+  <img id="lb-img" src="" alt="">
+</dialog>
+
+<script>
+const SHOTS = [
+  {
+    id: '1_front', num: '01', title: 'Front',
+    note: 'Option A flush tapered forearms/wrists, dead-straight symmetrical stance with level feet, clean screw-free upper orange chest vent, soft studio floor shadow preserved.'
+  },
+  {
+    id: '2_threequarter', num: '02', title: 'Three-quarter',
+    note: 'Both bulky 3-hole wrist adapter plates replaced with flush Option A cuffs, hand QR barcode sticker removed, upper chest vent cleaned.'
+  },
+  {
+    id: '3_side_left', num: '03', title: 'Side facing left',
+    note: 'Corrected backward swayback lean to dead-vertical standing posture (head through ankle), dangling olive rigging strap removed from back handle, flush Option A wrist cuff, barcode sticker removed.'
+  },
+  {
+    id: '4_side_right', num: '04', title: 'Side facing right',
+    note: 'Corrected backward lean to matching dead-vertical standing posture, dangling olive rigging strap removed, flush Option A wrist cuff, barcode sticker removed.'
+  },
+  {
+    id: '5_back', num: '05', title: 'Back',
+    note: 'Streamlined flush Option A lower forearms/wrists on both arms; original tack-sharp red E-STOP lettering and rear I/O panel preserved.'
+  },
+  {
+    id: '7_hand', num: '07', title: 'Hand & forearm close-up',
+    note: 'Removed bulky 3-hole peanut wrist plate, raw slotted holes, and QR barcode sticker; replaced with flush production-grade white tapered cuff matching Option A while keeping real woven fabric texture.'
+  },
+  {
+    id: '6_head', num: '06', title: 'Head close-up (untouched pristine original)', wide: true, unchanged: true,
+    note: 'Already spotless straight from camera, kept 100% untouched to preserve real optical dome reflections and brushed aluminum texture.'
+  }
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = SHOTS.map(s => `
+  <article class="card ${s.wide ? 'is-wide' : ''}">
+    <div class="card-head">
+      <div class="card-title">
+        <span class="card-num">${s.num}</span>
+        <h2>${s.title}</h2>
+      </div>
+      <div class="card-tools">
+        ${s.unchanged ? '' : `
+          <div class="seg" data-seg="${s.id}">
+            <button type="button" class="is-on" data-mode="split">Split</button>
+            <button type="button" data-mode="after">Fixed</button>
+            <button type="button" data-mode="before">Before</button>
+          </div>
+        `}
+        <a class="dl-link" href="passd_review/after_${s.id}.jpg" download="Junior_PassD_Fixed_${s.id}.jpg">Download ↓</a>
+      </div>
+    </div>
+    <div class="stage-split ${s.unchanged ? 'mode-after' : ''}" id="stage-${s.id}">
+      ${s.unchanged ? '' : `
+        <div class="pane pane-before">
+          <span class="pane-tag">Before</span>
+          <img src="passd_review/before_${s.id}.jpg" alt="${s.title} before" data-zoom="${s.title} · Before">
+        </div>
+      `}
+      <div class="pane pane-after">
+        <span class="pane-tag">${s.unchanged ? 'Pristine Original' : 'Fixed'}</span>
+        <img src="passd_review/after_${s.id}.jpg" alt="${s.title} fixed" data-zoom="${s.title} · ${s.unchanged ? 'Original' : 'Fixed'}">
+      </div>
+    </div>
+    <p class="card-note">${s.note}</p>
+  </article>
+`).join('');
+
+function setCardMode(id, mode) {
+  const st = document.getElementById('stage-' + id);
+  if (!st) return;
+  st.classList.remove('mode-after', 'mode-before');
+  if (mode === 'after') st.classList.add('mode-after');
+  if (mode === 'before') st.classList.add('mode-before');
+  const seg = document.querySelector(`[data-seg="${id}"]`);
+  if (seg) seg.querySelectorAll('button').forEach(b => b.classList.toggle('is-on', b.dataset.mode === mode));
+}
+
+document.querySelectorAll('[data-seg] button').forEach(btn => {
+  btn.addEventListener('click', () => setCardMode(btn.parentElement.dataset.seg, btn.dataset.mode));
+});
+document.querySelectorAll('[data-global]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const m = btn.dataset.global;
+    document.querySelectorAll('[data-global]').forEach(b => b.classList.toggle('is-on', b === btn));
+    SHOTS.filter(s => !s.unchanged).forEach(s => setCardMode(s.id, m));
+  });
+});
+
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-cap');
+document.querySelectorAll('[data-zoom]').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lbCap.textContent = img.dataset.zoom;
+    lb.showModal();
+  });
+});
+document.getElementById('lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+</script>
+</body>
+</html>
