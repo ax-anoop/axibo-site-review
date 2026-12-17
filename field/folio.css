@@ -325,20 +325,28 @@ h1 {
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 0.24cqi;
-  font: 400 clamp(9px, 0.72cqi, 12.5px)/1 var(--mono);
+  gap: 0.28cqi;
+  font: 500 clamp(10px, 0.78cqi, 13.5px)/1 var(--mono);
   letter-spacing: -0.02em;
-  color: var(--muted);
+  color: var(--acc);
   white-space: nowrap;
   pointer-events: none;
   z-index: 2;
   transition: color 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.junior-cue .cue-arrow { color: var(--acc); font-weight: 500; }
+.junior-cue .cue-arrow {
+  color: var(--acc);
+  font-weight: 500;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .robot-btn.is-featured:hover .junior-cue,
 .robot-btn.is-featured:focus-visible .junior-cue {
-  color: var(--ink);
+  color: var(--acc-hover);
   transform: translateX(-50%) translateY(-5px);
+}
+.robot-btn.is-featured:hover .junior-cue .cue-arrow,
+.robot-btn.is-featured:focus-visible .junior-cue .cue-arrow {
+  transform: translateX(2px);
 }
 
 .robot-figure {
@@ -615,7 +623,7 @@ dialog .btn-solid { height: 46px; padding: 0 24px; font-size: 13.5px; gap: 10px;
   .robot-figure { padding: 0 2px 7px; }
   .robot-figure::after { bottom: 5px; height: 5px; }
   .robot-figure img { height: calc(92% * var(--feet) / 5.8); max-width: 96%; }
-  .junior-cue { bottom: calc(92% * 4.6 / 5.8 + 11px); font-size: 8.5px; gap: 2px; }
+  .junior-cue { bottom: calc(92% * 4.6 / 5.8 + 10px); font-size: 9.5px; gap: 2.5px; }
   .robot-mark { height: 19px; margin-top: 2px; -webkit-mask-size: calc(var(--msize) * 1.42) auto; mask-size: calc(var(--msize) * 1.42) auto; }
   .tl-track { height: 16px; }
   .tl-dot { width: 7px; height: 7px; }
