@@ -119,9 +119,9 @@
     }
     .photo-frame img{
       width:100%;
-      aspect-ratio:4/3;
+      aspect-ratio:3/2;
       object-fit:cover;
-      object-position:42% 45%;
+      object-position:center center;
     }
     .photo-cap{
       display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -257,7 +257,7 @@
 
       <figure class="photo-col">
         <div class="photo-frame">
-          <img id="careers-photo" src="stills/careers-junior-bench.jpg?v=2" alt="AXIBO engineer assembling Junior humanoid hardware on the workbench in Waterloo">
+          <img id="careers-photo" src="stills/careers_set_4.jpg" alt="AXIBO engineer assembling Junior humanoid hardware on the workbench in Waterloo">
         </div>
         <figcaption class="photo-cap">
           <span>Waterloo hardware lab</span>
@@ -273,9 +273,17 @@
   </footer>
 </div>
 <script>
+  const PICS = {
+    '1': 'stills/careers_set_1.jpg',
+    '2': 'stills/careers_set_2.jpg',
+    '3': 'stills/careers_set_3.jpg',
+    '4': 'stills/careers_set_4.jpg',
+    '5': 'stills/careers_set_5.jpg',
+    'clean': 'stills/careers-junior-bench.jpg',
+    'headphones': 'stills/careers-junior-headphones.jpg'
+  };
   const pic = new URLSearchParams(location.search).get('pic');
-  if (pic === 'headphones') document.getElementById('careers-photo').src = 'stills/careers-junior-headphones.jpg';
-  if (pic === 'stand') document.getElementById('careers-photo').src = 'stills/careers-junior-stand.jpg';
+  if (pic && PICS[pic]) document.getElementById('careers-photo').src = PICS[pic];
 </script>
 </body>
 </html>
