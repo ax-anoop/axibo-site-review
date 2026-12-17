@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AXIBO · Junior Image Comparison</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 84'%3E%3Cpolygon points='48.7,41.5 79.2,83.6 64.1,83.6 39.9,49.2 15.8,83.6 0.6,83.6 31,41.5 2.4,0.9 17.3,0.9 39.9,33.5 62.6,0.9 77.5,0.9' fill='%23D52B1E'/%3E%3C/svg%3E">
+  <style>
+    @font-face{font-family:"Archivo";src:url(field/archivo.woff2) format("woff2");font-weight:400 600;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"DM Mono";src:url(field/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    :root {
+      --bg: #f8f8f5;
+      --surface: #f0efe9;
+      --ink: #151514;
+      --body: #484844;
+      --muted: #72716b;
+      --line: #cfcec7;
+      --line-soft: #e1e0d9;
+      --acc: #D52B1E;
+      --acc-hover: #B52217;
+      --sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 13px/1.55 var(--mono);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a, button { color: inherit; font: inherit; text-decoration: none; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    img, svg { display: block; }
+
+    .wrap {
+      width: min(1320px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding-bottom: 56px;
+    }
+    .mast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 14px; }
+    .wordmark { width: 102px; height: auto; color: var(--ink); }
+    .sep { width: 1px; height: 16px; background: var(--line); }
+    .kicker { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border: 1px solid var(--ink);
+      font-size: 12px; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .back-link:hover { background: var(--ink); color: #fff; }
+
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 0 22px;
+      flex-wrap: wrap;
+    }
+    .intro h1 {
+      font: 500 clamp(26px, 3vw, 38px)/1.06 var(--sans);
+      letter-spacing: -0.045em;
+    }
+    .intro h1 .dot { color: var(--acc); }
+    .intro p {
+      margin-top: 8px;
+      color: var(--body);
+      max-width: 68ch;
+      font-size: 12.5px;
+    }
+
+    /* LIVE LINEUP PREVIEWER */
+    .live-box {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 18px 22px 22px;
+      margin-bottom: 28px;
+    }
+    .live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--body);
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .tab-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .tab-btn .tag { color: var(--acc); margin-left: 5px; font-weight: 500; }
+    .tab-btn.is-on .tag { color: #ff8e86; }
+
+    .open-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; background: var(--acc); color: #fff;
+      font-size: 12px; transition: background 0.15s ease;
+    }
+    .open-btn:hover { background: var(--acc-hover); }
+
+    .lineup-stage {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: end;
+      padding-top: 22px;
+      overflow: hidden;
+    }
+    .r-col {
+      display: grid;
+      grid-template-rows: 225px 26px 20px 18px;
+      align-items: end;
+      justify-items: center;
+      min-width: 0;
+      min-height: 0;
+      --feet: 5.2;
+    }
+    .r-col[data-slug="north"] { --feet: 5.8; }
+    .r-col[data-slug="junior"] { --feet: 4.6; }
+    .r-fig {
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 6px 10px; position: relative;
+    }
+    .r-fig::after {
+      content: ""; position: absolute; bottom: 7px; left: 26%; right: 26%; height: 6px;
+      background: radial-gradient(ellipse at center, rgba(20, 20, 19, 0.13) 0%, transparent 72%);
+    }
+    .r-fig img {
+      height: calc(88% * var(--feet) / 5.8);
+      max-width: 96%; width: auto; object-fit: contain; object-position: bottom center;
+      position: relative; z-index: 1;
+    }
+    .r-col[data-slug="clanker"] .r-fig img { transform: rotate(-3.1deg) translate(4.5%, -0.4%); }
+    .j-cue {
+      position: absolute;
+      bottom: calc(88% * 4.6 / 5.8 + 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .j-cue span { color: var(--acc); font-weight: 500; }
+    .r-mark {
+      width: 100%; height: 22px; background: #161616; font-size: 0;
+      -webkit-mask: var(--mark) center / var(--msize) auto no-repeat;
+      mask: var(--mark) center / var(--msize) auto no-repeat;
+    }
+    .r-col[data-slug="junior"]  .r-mark { --mark: url(field/marks/junior.png);  --msize: 42%; }
+    .r-col[data-slug="axle"]    .r-mark { --mark: url(field/marks/axle.png);    --msize: 50%; }
+    .r-col[data-slug="clanker"] .r-mark { --mark: url(field/marks/clanker.png); --msize: 54%; }
+    .r-col[data-slug="north"]   .r-mark { --mark: url(field/marks/north.png);   --msize: 50%; }
+    .r-col[data-slug="clad"]    .r-mark { --mark: url(field/marks/clad.png);    --msize: 38%; }
+    .r-track { width: 100%; height: 18px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .r-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+    .r-col:first-child .r-track::before { left: 50%; background: linear-gradient(90deg, var(--acc), var(--line)); }
+    .r-col:last-child .r-track::before { right: 50%; }
+    .r-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg); border: 1.5px solid #969790; position: relative; z-index: 2; }
+    .r-col:first-child .r-dot { width: 10px; height: 10px; background: var(--acc); border-color: var(--acc); box-shadow: 0 0 0 4px rgba(213, 43, 30, 0.15); }
+    .r-date { font-size: 11px; color: var(--muted); }
+    .r-col:first-child .r-date { color: var(--acc); font-weight: 500; }
+
+    /* 4-UP CLOSEUP GRID */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease;
+    }
+    .card.is-selected { border-color: var(--acc); }
+    .card-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-num { font-size: 11px; color: var(--acc); font-weight: 500; }
+    .card-badge {
+      font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 2px 6px; border: 1px solid var(--line); color: var(--muted);
+    }
+    .card-badge.is-live { border-color: var(--acc); color: var(--acc); }
+    .card-stage {
+      background: var(--bg);
+      padding: 22px 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 410px;
+      cursor: pointer;
+    }
+    .card-stage img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .card-body {
+      padding: 14px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-body h2 {
+      font: 500 16px/1.2 var(--sans);
+      letter-spacing: -0.025em;
+    }
+    .card-body p {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--body);
+      flex: 1;
+    }
+    .card-foot {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .card-foot button { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    .card-foot button:hover { color: var(--ink); }
+    .card-foot a { color: var(--ink); font-weight: 500; }
+    .card-foot a:hover { color: var(--acc); }
+
+    @media (max-width: 1040px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100vw - 28px); }
+      .lineup-stage { padding-top: 16px; }
+      .r-col { grid-template-rows: 138px 22px 18px 16px; }
+      .cards { grid-template-columns: 1fr; }
+      .card-stage { height: 340px; }
+      .j-cue { font-size: 8.5px; bottom: calc(88% * 4.6 / 5.8 + 11px); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">
+      <a href="website_axibo_final.html" aria-label="AXIBO">
+        <svg class="wordmark" viewBox="0 0 511 84.3" aria-hidden="true">
+          <polygon points="79.1,83.6 65.5,83.6 39.5,13.6 13.6,83.6 0,83.6 31.8,0.9 47.3,0.9" fill="currentColor"/>
+          <polygon points="171.7,41.5 202.2,83.6 187.1,83.6 162.9,49.2 138.8,83.6 123.6,83.6 154,41.5 125.4,0.9 140.3,0.9 162.9,33.5 185.6,0.9 200.5,0.9" fill="var(--acc)"/>
+          <rect x="251.9" y="0.9" width="12.9" height="82.7" fill="currentColor"/>
+          <path fill="currentColor" d="M378,39.7c5.4-3.2,7.2-7.9,7.2-17.4c0-16.2-5.8-21.5-23.7-21.5h-39.9v82.7h39.9c8.5,0,14.5-1.4,18.5-4.3c5.1-3.7,7.1-9.2,7.1-20C387.1,47.6,385,42.4,378,39.7z M334.5,12h27.4c8.6,0,10.5,1.9,10.5,10.8c0,9.6-2.5,12.4-11.1,12.4h-26.8V12z M359.6,72.4h-25.1V46.3h25.1c12.6,0,14.6,1.8,14.6,13C374.2,70.6,372.2,72.4,359.6,72.4z"/>
+          <path fill="currentColor" d="M504.2,6.4C499.1,1.8,490.9,0,475.1,0c-14.7,0-22.8,1.5-27.9,5.3c-5.7,4.2-8.1,11.2-8.1,23.5v26.7c0,22.6,7.7,28.8,35.8,28.8c15,0,22.7-1.5,27.9-5.3c5.7-4.2,8.2-11.4,8.2-23.5V28.9C511,17.6,508.9,10.6,504.2,6.4z M498.1,55c0,16.1-1.3,18.2-23,18.2s-23-2-23-18.2V29.3c0-16.1,1.3-18.2,23-18.2s23,2,23,18.2V55z"/>
+        </svg>
+      </a>
+      <span class="sep"></span>
+      <span class="kicker">Junior Studio Image · 4-Way Compare</span>
+    </div>
+    <a class="back-link" href="website_axibo_final.html">Open live homepage ↗</a>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h1>Junior studio image pass<span class="dot">.</span></h1>
+      <p>Restores the missing white waist pillar, straightens the prototype stance, cleans up raw wrist brackets and exposed vent screws, and removes cutout edge haze. Toggle below to compare live inside the five-robot lineup, or open any candidate on the full homepage.</p>
+    </div>
+  </section>
+
+  <section class="live-box" aria-label="Live lineup switcher">
+    <div class="live-bar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" data-pick="current">00 Current</button>
+        <button type="button" class="tab-btn is-on" data-pick="a">01 Faithful Clean-Up <span class="tag">LIVE DEFAULT</span></button>
+        <button type="button" class="tab-btn" data-pick="b">02 Matte White Chest</button>
+        <button type="button" class="tab-btn" data-pick="c">03 Studio Hero</button>
+      </div>
+      <a class="open-btn" id="open-live" href="website_axibo_final.html?junior=a">Open full homepage with 01 →</a>
+    </div>
+
+    <div class="lineup-stage">
+      <div class="r-col" data-slug="junior">
+        <div class="r-fig">
+          <span class="j-cue"><span>&gt;</span> more info</span>
+          <img id="live-junior" src="v3/junior_opt_a.webp" alt="Junior preview">
+        </div>
+        <span class="r-mark">Junior</span>
+        <span class="r-track"><i class="r-dot"></i></span>
+        <span class="r-date">Jan 2027</span>
+      </div>
+      <div class="r-col" data-slug="axle">
+        <div class="r-fig"><img src="v3/axle.webp" alt="Axle"></div>
+        <span class="r-mark">Axle</span>
+        <span class="r-track"><i class="r-dot"></i></span>
+        <span class="r-date">Q1 2027</span>
+      </div>
+      <div class="r-col" data-slug="clanker">
+        <div class="r-fig"><img src="v3/clanker.webp" alt="Clanker"></div>
+        <span class="r-mark">Clanker</span>
+        <span class="r-track"><i class="r-dot"></i></span>
+        <span class="r-date">Q4 2027</span>
+      </div>
+      <div class="r-col" data-slug="north">
+        <div class="r-fig"><img src="v3/north.webp" alt="North"></div>
+        <span class="r-mark">North</span>
+        <span class="r-track"><i class="r-dot"></i></span>
+        <span class="r-date">2028</span>
+      </div>
+      <div class="r-col" data-slug="clad">
+        <div class="r-fig"><img src="v3/clad.webp" alt="Clad"></div>
+        <span class="r-mark">Clad</span>
+        <span class="r-track"><i class="r-dot"></i></span>
+        <span class="r-date">2028</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="Close-up studio comparison">
+    <article class="card" data-card="current">
+      <div class="card-head">
+        <span class="card-num">00 · BEFORE</span>
+        <span class="card-badge">Original cutout</span>
+      </div>
+      <div class="card-stage" data-pick="current">
+        <img src="v3/junior_line.webp" alt="Current Junior cutout">
+      </div>
+      <div class="card-body">
+        <h2>Current prototype photo</h2>
+        <p>Auto-cutout erased the white waist pillar (floating torso), left uneven stepped-back feet, raw 3-hole wrist brackets, and exposed vent screws.</p>
+        <div class="card-foot">
+          <button type="button" data-pick="current">Preview in lineup</button>
+          <a href="website_axibo_final.html?junior=current">Open full site →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card is-selected" data-card="a">
+      <div class="card-head">
+        <span class="card-num">01 · OPTION A</span>
+        <span class="card-badge is-live">Live default</span>
+      </div>
+      <div class="card-stage" data-pick="a">
+        <img src="v3/junior_opt_a.webp" alt="Option A Faithful Studio Clean-Up">
+      </div>
+      <div class="card-body">
+        <h2>Faithful studio clean-up</h2>
+        <p>Closest to real hardware. Restores the solid white waist, straightens stance and feet dead-level, keeps orange forearm tabs and brushed silver grille, removes raw brackets and screws.</p>
+        <div class="card-foot">
+          <button type="button" data-pick="a">Preview in lineup</button>
+          <a href="website_axibo_final.html?junior=a">Open full site →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-card="b">
+      <div class="card-head">
+        <span class="card-num">02 · OPTION B</span>
+        <span class="card-badge">Matte white chest</span>
+      </div>
+      <div class="card-stage" data-pick="b">
+        <img src="v3/junior_opt_b.webp" alt="Option B Production Matte White">
+      </div>
+      <div class="card-body">
+        <h2>Production matte chest</h2>
+        <p>Replaces the silver chest plate with flush molded white perforations, solid white waist, and dark matte circular chin lens. Retains a slight stepped-back left foot from the source photo.</p>
+        <div class="card-foot">
+          <button type="button" data-pick="b">Preview in lineup</button>
+          <a href="website_axibo_final.html?junior=b">Open full site →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-card="c">
+      <div class="card-head">
+        <span class="card-num">03 · OPTION C</span>
+        <span class="card-badge">Studio hero</span>
+      </div>
+      <div class="card-stage" data-pick="c">
+        <img src="v3/junior_opt_c.webp" alt="Option C Studio Hero">
+      </div>
+      <div class="card-body">
+        <h2>Studio hero flush metal</h2>
+        <p>Dead-straight symmetrical stance, crisp sculptural studio lighting, recessed chamfered aluminum chest grille, solid waist, and sleekest streamlined white wrist cuffs.</p>
+        <div class="card-foot">
+          <button type="button" data-pick="c">Preview in lineup</button>
+          <a href="website_axibo_final.html?junior=c">Open full site →</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</div>
+
+<script>
+(() => {
+  const MAP = {
+    current: { src: 'v3/junior_line.webp', label: '00 Current' },
+    a: { src: 'v3/junior_opt_a.webp', label: '01 Faithful Clean-Up' },
+    b: { src: 'v3/junior_opt_b.webp', label: '02 Matte White Chest' },
+    c: { src: 'v3/junior_opt_c.webp', label: '03 Studio Hero' }
+  };
+  const liveImg = document.getElementById('live-junior');
+  const openBtn = document.getElementById('open-live');
+  const tabs = [...document.querySelectorAll('.tab-btn')];
+  const cards = [...document.querySelectorAll('.card')];
+
+  function select(key) {
+    if (!MAP[key]) return;
+    liveImg.src = MAP[key].src;
+    openBtn.href = `website_axibo_final.html?junior=${key}`;
+    openBtn.textContent = `Open full homepage with ${MAP[key].label} →`;
+    tabs.forEach(b => b.classList.toggle('is-on', b.dataset.pick === key));
+    cards.forEach(c => c.classList.toggle('is-selected', c.dataset.card === key));
+  }
+
+  document.querySelectorAll('[data-pick]').forEach(el => {
+    el.addEventListener('click', () => select(el.dataset.pick));
+  });
+})();
+</script>
+</body>
+</html>

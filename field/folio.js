@@ -8,10 +8,17 @@
   };
   const TONE_IDS = Object.keys(TONES);
 
+  const JUNIOR_IMGS = {
+    current: 'v3/junior_line.webp',
+    a: 'v3/junior_opt_a.webp',
+    b: 'v3/junior_opt_b.webp',
+    c: 'v3/junior_opt_c.webp'
+  };
+
   const ROBOTS = [
     {
       slug: 'junior', name: 'Junior', height: '4.6 ft', role: 'Research humanoid', date: 'Jan 2027', featured: true,
-      img: 'v3/junior_line.webp', alt: 'Orange and white research humanoid',
+      img: 'v3/junior_opt_a.webp', alt: 'Orange and white research humanoid',
       hover: 'First commercial humanoid for researchers and developers. Planned January 2027.',
       desc: 'Our first commercial humanoid, built for researchers and developers. Designed around custom AXIBO electronics and an open developer stack for teleoperation, reinforcement learning, and policy training. Orders and first shipments are planned for January 2027.'
     },
@@ -50,6 +57,14 @@
   let currentBanner = BANNERS.includes(params.get('banner')) ? params.get('banner') : initialBanner;
   let currentTone = TONE_IDS.includes(params.get('tone')) ? params.get('tone') : initialTone;
   const isClean = document.documentElement.dataset.clean === '1';
+  const juniorVariant = params.get('junior');
+  if (juniorVariant && JUNIOR_IMGS[juniorVariant]) {
+    ROBOTS[0].img = JUNIOR_IMGS[juniorVariant];
+    const jImg = q('#junior-img');
+    if (jImg) jImg.src = JUNIOR_IMGS[juniorVariant];
+    const stImg = q('#st-img');
+    if (stImg) stImg.src = JUNIOR_IMGS[juniorVariant];
+  }
 
   function syncUrl() {
     if (isClean) return;
@@ -117,11 +132,13 @@
     btn.addEventListener('focus', onEnter);
     btn.addEventListener('mouseleave', onLeave);
     btn.addEventListener('blur', onLeave);
-    btn.addEventListener('click', () => { renderStudio(idx); dlgStudio.showModal(); });
+    if (!btn.classList.contains('is-passive')) {
+      btn.addEventListener('click', () => { renderStudio(idx); dlgStudio.showModal(); });
+    }
   });
 
-  q('#st-prev').onclick = () => renderStudio(activeRobot - 1);
-  q('#st-next').onclick = () => renderStudio(activeRobot + 1);
+  if (q('#st-prev')) q('#st-prev').onclick = () => renderStudio(activeRobot - 1);
+  if (q('#st-next')) q('#st-next').onclick = () => renderStudio(activeRobot + 1);
 
   const dlgMP = q('#dlg-masterplan');
   const mpItems = qa('.mp-modal-item');
@@ -193,8 +210,8 @@
 
   document.addEventListener('keydown', e => {
     if (dlgStudio.open) {
-      if (e.key === 'ArrowRight') renderStudio(activeRobot + 1);
-      if (e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
+      if (q('#st-next') && e.key === 'ArrowRight') renderStudio(activeRobot + 1);
+      if (q('#st-prev') && e.key === 'ArrowLeft') renderStudio(activeRobot - 1);
       return;
     }
     if (isClean || q('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
