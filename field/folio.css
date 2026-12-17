@@ -188,8 +188,12 @@ h1 {
   flex-direction: column;
   gap: 0.82cqi;
 }
-.opening strong,
-.opening-lead { color: var(--ink); font-weight: 500; }
+.opening strong { color: var(--ink); font-weight: 500; }
+.opening-lead { color: var(--ink); font-weight: 400; }
+.t-big { font-weight: 500; font-size: 1.09em; -webkit-text-stroke: 0.45px currentColor; }
+.t-small { font-weight: 300; font-size: 0.84em; color: var(--body); }
+.t-weird { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.2em; letter-spacing: 0; }
+.t-all { font-weight: 500; }
 .story-link {
   display: inline-flex; align-items: center; gap: 0.25cqi; color: var(--ink); font-weight: 500;
   border-bottom: 1px solid var(--line); padding-bottom: 1px;
