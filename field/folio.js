@@ -11,6 +11,8 @@
   const JUNIOR_IMGS = {
     current: 'v3/junior_line.webp',
     a: 'v3/junior_opt_a.webp',
+    a_orange: 'v3/junior_opt_a_orange.webp',
+    a_orange2: 'v3/junior_opt_a_orange2.webp',
     b: 'v3/junior_opt_b.webp',
     c: 'v3/junior_opt_c.webp'
   };
@@ -18,7 +20,7 @@
   const ROBOTS = [
     {
       slug: 'junior', name: 'Junior', height: '4.6 ft', role: 'Research humanoid', date: 'Jan 2027', featured: true,
-      img: 'v3/junior_opt_a.webp', alt: 'Orange and white research humanoid',
+      img: 'v3/junior_opt_a_orange.webp', alt: 'Orange and white research humanoid',
       hover: 'First commercial humanoid for researchers and developers. Planned January 2027.',
       desc: 'Our first commercial humanoid, built for researchers and developers. Designed around custom AXIBO electronics and an open developer stack for teleoperation, reinforcement learning, and policy training. Orders and first shipments are planned for January 2027.'
     },
