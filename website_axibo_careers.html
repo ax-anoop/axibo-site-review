@@ -121,7 +121,7 @@
       width:100%;
       aspect-ratio:4/3;
       object-fit:cover;
-      object-position:44% 45%;
+      object-position:42% 45%;
     }
     .photo-cap{
       display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -257,7 +257,7 @@
 
       <figure class="photo-col">
         <div class="photo-frame">
-          <img id="careers-photo" src="stills/careers-junior-bench.jpg" alt="AXIBO engineer assembling Junior humanoid hardware on the workbench in Waterloo">
+          <img id="careers-photo" src="stills/careers-junior-bench.jpg?v=2" alt="AXIBO engineer assembling Junior humanoid hardware on the workbench in Waterloo">
         </div>
         <figcaption class="photo-cap">
           <span>Waterloo hardware lab</span>
@@ -273,9 +273,9 @@
   </footer>
 </div>
 <script>
-  if (new URLSearchParams(location.search).get('pic') === 'stand') {
-    document.getElementById('careers-photo').src = 'stills/careers-junior-stand.jpg';
-  }
+  const pic = new URLSearchParams(location.search).get('pic');
+  if (pic === 'headphones') document.getElementById('careers-photo').src = 'stills/careers-junior-headphones.jpg';
+  if (pic === 'stand') document.getElementById('careers-photo').src = 'stills/careers-junior-stand.jpg';
 </script>
 </body>
 </html>
